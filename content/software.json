@@ -159,6 +159,7 @@
     },
     {
       "name": "AMADA",
+      "app_url": "amada/",
       "year": 2015,
       "purpose": "Explore multidimensional astronomical catalogues interactively.",
       "problem": "Inspect relationships and structure in high-dimensional catalogue data.",

@@ -7,7 +7,8 @@
     "links": [
       {"label": "Research", "url": "research.html"},
       {"label": "Publications", "url": "publications.html"},
-      {"label": "CV", "url": "assets/cv/cv.pdf"}
+      {"label": "CV", "url": "assets/cv/cv.pdf"},
+      {"label": "Open AMADA", "url": "amada/"}
     ],
     "art": {
       "src": "assets/images/backgrounds/home-nebula-contours.jpg",

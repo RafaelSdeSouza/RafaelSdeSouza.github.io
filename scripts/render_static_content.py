@@ -476,6 +476,7 @@ def render_people(data: dict) -> tuple[str, int, int]:
 
 
 SOFTWARE_ACTIONS = (
+    ("app_url", "Open app"),
     ("paper_url", "Paper"), ("docs_url", "Docs"),
     ("getting_started_url", "Get Started"), ("github_url", "GitHub"),
     ("release_url", "Release"),
@@ -494,7 +495,7 @@ def software_rows(catalogue: dict) -> tuple[str, int]:
         actions = [(label, project[field]) for field, label in SOFTWARE_ACTIONS if project.get(field)]
         if project.get("registry_url"):
             actions.append((project.get("registry_label") or "Registry", project["registry_url"]))
-        primary = next((project.get(field) for field in ("docs_url", "github_url", "paper_url", "release_url", "registry_url") if project.get(field)), None)
+        primary = next((project.get(field) for field in ("app_url", "docs_url", "github_url", "paper_url", "release_url", "registry_url") if project.get(field)), None)
         heading = esc(display)
         if primary:
             heading = f'<a href="{esc(primary)}">{heading}</a>'

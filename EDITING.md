@@ -59,6 +59,7 @@ known. Optional actions are independent:
   "logo": "assets/images/software/package-logo.png",
   "paper_url": "https://doi.org/...",
   "docs_url": "https://...",
+  "app_url": "https://...",
   "getting_started_url": "https://...",
   "github_url": "https://github.com/owner/repository",
   "release_url": "https://..."

@@ -7,7 +7,7 @@ Static HTML, CSS and JavaScript for `https://rafaelsdesouza.com.br`.
 - Visitor-facing copy and records live in `content/*.json`. Fixed Python templates
   render semantic static HTML; the site remains complete when JavaScript is disabled.
 - `content/software.json` supplies the Software catalogue. Keep `paper_url`,
-  `docs_url`, `getting_started_url`, `github_url` and `release_url` independent.
+  `docs_url`, `app_url`, `getting_started_url`, `github_url` and `release_url` independent.
   Omit unavailable actions; do not infer documentation paths from repository URLs.
 - `content/about.json` contains appointments, education, recognition and leadership.
   `content/people.json` contains mentoring and teaching. `content/site.json` owns

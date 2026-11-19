@@ -8,7 +8,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ["index.html", "research.html", "publications.html", "software.html",
          "people.html", "writing.html", "about.html", "contact.html", "coin.html",
-         "contributions.html"]
+         "contributions.html", "amada/index.html"]
 DATA = []
 
 
@@ -28,6 +28,8 @@ def local_path(source, url):
     if parts.scheme or parts.netloc or not parts.path:
         return None
     path = Path(parts.path.lstrip("/")) if parts.path.startswith("/") else Path(source).parent / unquote(parts.path)
+    if parts.path.endswith("/"):
+        path = path / "index.html"
     resolved = (ROOT / path).resolve()
     if not resolved.is_relative_to(ROOT):
         raise ValueError(f"Reference escapes the public root: {source}: {url}")
@@ -81,7 +83,7 @@ def exclusions():
     for file in ROOT.iterdir():
         if file.is_file() and not file.name.startswith((".", "_")) and file.name not in public:
             fixed.add(file.name)
-        elif file.is_dir() and not file.name.startswith((".", "_")) and file.name not in {"assets", "content", "multiradial"}:
+        elif file.is_dir() and not file.name.startswith((".", "_")) and file.name not in {"assets", "content", "multiradial", "amada"}:
             fixed.add(file.name)
     return sorted(fixed)
 

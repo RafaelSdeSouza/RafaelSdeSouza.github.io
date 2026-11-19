@@ -3,7 +3,7 @@ import tempfile
 import re
 from pathlib import Path
 from lint_public_copy import FORBIDDEN, SOFTWARE_NAMES, VisibleText, classify, lint_tree
-from public_site import ROOT, config_text, public_files
+from public_site import ROOT, config_text, local_path, public_files
 
 
 class PublicCopyTests(unittest.TestCase):
@@ -215,7 +215,10 @@ class PublicCopyTests(unittest.TestCase):
 
     def test_public_inventory_has_no_development_pages(self):
         files = public_files()
-        self.assertEqual(len([name for name in files if name.endswith('.html')]), 18)
+        self.assertEqual(len([name for name in files if name.endswith('.html')]), 19)
+        self.assertIn("amada/index.html", files)
+        self.assertEqual(local_path("index.html", "amada/"), "amada/index.html")
+        self.assertEqual(local_path("amada/index.html", "/"), "index.html")
         self.assertFalse(any(name.startswith(("design/", "docs/", "scripts/", "CV_rafael_2026/")) for name in files))
         self.assertIn("assets/cv/references.bib", files)
         self.assertIn("assets/cv/cv.pdf", files)
