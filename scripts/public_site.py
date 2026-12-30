@@ -8,7 +8,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ["index.html", "research.html", "publications.html", "software.html",
          "people.html", "writing.html", "about.html", "contact.html", "coin.html",
-         "contributions.html", "amada/index.html"]
+         "contributions.html", "amada/index.html", "harmonic-polygons/index.html"]
 DATA = []
 
 
@@ -83,7 +83,7 @@ def exclusions():
     for file in ROOT.iterdir():
         if file.is_file() and not file.name.startswith((".", "_")) and file.name not in public:
             fixed.add(file.name)
-        elif file.is_dir() and not file.name.startswith((".", "_")) and file.name not in {"assets", "content", "multiradial", "amada"}:
+        elif file.is_dir() and not file.name.startswith((".", "_")) and file.name not in {"assets", "content", "multiradial", "amada", "harmonic-polygons"}:
             fixed.add(file.name)
     return sorted(fixed)
 

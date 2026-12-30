@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Drag a point to see a triangle, a harmonic hexagon and a dodecagon change together. Follow a colour to see how two side ratios determine each shape.">
+<meta name="author" content="Rafael S. de Souza">
+<title>The shape space of harmonic polygons</title>
+<style>
+:root{--paper:white;--ink:#182332;--soft:#495765;--line:#cbd1d6;--blue:#144fb1;--red:#c52e23;--gold:#9b6300;--accent:#ae3225}
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.44 Georgia,"Times New Roman",serif;background:var(--paper);color:var(--ink)}
+main{margin:0 auto;max-width:1390px;padding:clamp(16px,3vw,46px)}
+h1,h2,p,figure{margin:0;font-weight:400}
+h1{font-size:clamp(31px,3.5vw,54px);line-height:1.16;letter-spacing:-.03em;text-wrap:balance}
+header p{font-size:clamp(17px,1.6vw,22px);margin:.4em 0 1em;max-width:60em;text-wrap:pretty}
+h2,figcaption{font-size:clamp(21px,1.8vw,27px);line-height:1.25}
+.bar,.toolbar,.readouts,.selection,.examples,.swatches{display:flex;align-items:center;flex-wrap:wrap}
+.bar{justify-content:space-between;gap:14px;padding:15px 0;border-top:1px solid;border-bottom:1px solid var(--line)}
+.bar span,.tools,.hint,.small,button{font:500 14px/1.4 system-ui,sans-serif;color:var(--soft)}
+.examples,.swatches{gap:6px}
+button{color:var(--ink);cursor:pointer;border:1px solid var(--line);background:white;border-radius:5px;min-height:38px;padding:6px 13px}
+button:hover{border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.examples button{font:18px/1.2 Georgia,serif;padding:7px 15px;white-space:nowrap}
+.bar span{margin-right:6px}
+button:focus-visible,input:focus-visible,summary:focus-visible,#map:focus-visible{outline:3px solid #4085d6;outline-offset:3px}
+.swatches button{display:inline-flex;gap:7px;align-items:center}
+.swatches button:before{content:"";display:block;width:15px;height:5px;background:var(--edge);border-radius:1px}
+.swatches button:first-of-type:before{display:none}
+.content{display:grid;grid-template-columns:32fr 68fr;gap:clamp(24px,3.2vw,53px);padding:26px 0}
+.mapblock{min-width:0}
+.shapeview{min-width:0}
+#map{display:block;width:100%;margin:6px auto;cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none;overflow:visible;max-width:490px}
+svg text{font-family:Georgia,"Times New Roman",serif;fill:var(--ink)}
+#map #dot{fill:var(--red);stroke:white;stroke-width:2.4;cursor:grab}
+#map:active #dot{cursor:grabbing}
+.readouts{display:grid;gap:8px;margin-top:10px;font-size:17px}
+.readouts label{display:grid;grid-template-columns:76px 1fr 56px;gap:9px;align-items:center}
+input[type=range]{width:100%;margin:0;min-width:40px;accent-color:var(--ink);cursor:pointer;height:22px}
+output{text-align:right;font-variant-numeric:tabular-nums}
+.hint{margin:12px 0 0;line-height:1.5}
+.selection{justify-content:space-between;gap:10px}
+.selection output{font-size:clamp(20px,2vw,28px);line-height:1.1}
+.selection h2{font-style:italic}
+.drawings{display:grid;grid-template-columns:repeat(3,1fr);align-items:start;gap:2.2%;margin:26px 0 16px}
+figure{min-width:0;text-align:center}
+figure svg{display:block;width:100%;overflow:visible;margin:10px auto 8px;max-width:330px}
+figcaption{font-size:clamp(16px,1.65vw,24px)}
+.results{min-height:3.85em;font-size:clamp(16px,1.6vw,22px);line-height:1.4;font-variant-numeric:tabular-nums}
+.results small{display:block;font-size:.78em;color:var(--soft);margin-top:4px}
+.results .factors{font-size:clamp(13px,1.13vw,16px);color:var(--soft);text-wrap:balance}
+.g{color:var(--gold)}.b{color:var(--blue)}.r{color:var(--red)}
+#read{padding-top:14px;border-top:1px solid var(--line);font-size:clamp(17px,1.35vw,20px);text-wrap:pretty}
+#read strong{font-weight:400;font-style:italic}
+footer{border-top:1px solid var(--ink);padding-top:14px;color:var(--soft);font-size:16px}
+summary{cursor:pointer;color:var(--ink);width:fit-content}
+details p{max-width:72em;padding:9px 0 1px}
+@media(max-width:1000px){.content{grid-template-columns:34fr 66fr;gap:26px}.bar{gap:10px}.examples button{font-size:16px;padding:7px 11px}.drawings{margin-top:24px}.hint{font-size:13px}.readouts label{grid-template-columns:62px 1fr 45px;gap:6px;font-size:16px}.results .factors{font-size:12px}.selection output{font-size:19px}}
+@media(max-width:795px){.content{grid-template-columns:1fr;gap:18px;padding:18px 0}.mapblock{display:grid;grid-template-columns:1.5fr 1fr;gap:0 16px;align-items:center}.mapblock h2{grid-column:1/-1}.mapblock .hint{margin-top:8px}#map{max-width:390px}.readouts label{font-size:16px;grid-template-columns:1fr 50px}.readouts input{grid-row:2;grid-column:1/-1}.shapeview{border-top:1px solid var(--line);padding-top:16px}.drawings{margin:15px 0 10px}.results{min-height:2.7em}.bar{padding:10px 0}button{min-height:35px}.bar span{display:none}}
+@media(max-width:540px){.bar{gap:8px}.examples,.swatches{justify-content:space-between;width:100%;gap:3px}.examples button{font-size:15px;padding:6px 9px;flex:1}.swatches button{font-size:13px;padding:5px 9px;gap:4px}.mapblock{grid-template-columns:1fr;gap:0}.mapblock h2{display:none}#map{width:min(100%,335px)}.readouts{grid-template-columns:repeat(2,1fr);gap:18px;margin-top:0}.readouts label{gap:2px}.hint{font-size:12px}.selection{gap:6px}.selection h2,.selection output{font-size:17px}.results small{font-size:12px}.results{font-size:14px}.results .factors{font-size:12px}figure svg{margin:6px auto 5px}figcaption{font-size:16px}#read{font-size:16px}.drawings{gap:1.5%}header p{font-size:16px;margin:.4em 0 .8em}main{padding:13px}.content{padding-top:8px}h1{font-size:29px}footer{font-size:15px}}
+@media(max-width:360px){.examples button{padding:5px 4px}.swatches button{padding:5px 4px}.results{font-size:13px}figcaption{font-size:15px}}
+@media print{.bar,input,.hint,footer{display:none}main{padding:0}.content{grid-template-columns:32fr 68fr}body{print-color-adjust:exact}}
+.tour{display:flex;align-items:center;gap:12px;margin:14px 0 6px}
+.tour p{font-size:16px;line-height:1.36;color:var(--soft);text-wrap:pretty}
+#play{flex-shrink:0;font-weight:600;line-height:1.2;background:var(--ink);color:white;border-color:var(--ink);min-width:110px;min-height:40px}
+#play:hover{background:#35485d}
+#play[data-state=playing]{background:#fff;color:var(--ink)}
+#play[data-state=playing]:before{content:"Ⅱ";font-weight:700}
+#play:before{content:"▶";margin-right:8px;font-size:12px}
+#guide{stroke:var(--red);stroke-width:1.1;stroke-dasharray:2.5 3.5}
+#byline{margin-top:18px;font:14px/1.45 system-ui,sans-serif;color:var(--soft)}
+@media(max-width:795px){.tour{grid-column:1/-1;margin:9px 0 0}.tour p{font-size:15px}}
+@media(max-width:540px){.tour{gap:10px;margin:7px 0 3px}.tour p{font-size:14px}#play{min-width:98px}.mapblock .hint{display:none}}
+@media print{.tour{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>The shape space of harmonic polygons</h1>
+<p>Drag the red point or press Play to see the three polygons change together. For each multiple of three, the same two ratios determine a unique harmonic polygon up to similarity.</p>
+</header>
+<div class="bar">
+<div class="examples" role="group" aria-label="Triangle side ratios">
+<span>Try a triangle</span>
+<button data-x=".6" data-y="1">3 : 5 : 5</button>
+<button data-x=".6" data-y=".8">3 : 4 : 5</button>
+<button data-x=".6" data-y=".6">3 : 3 : 5</button>
+<button data-x=".6666666666666666" data-y=".8333333333333334">4 : 5 : 6</button>
+<button data-x="1" data-y="1">1 : 1 : 1</button>
+</div>
+<div class="swatches" role="group" aria-label="Highlight edges">
+<span>Follow the sides</span>
+<button data-c="-1">All sides</button>
+<button data-c="0" style="--edge:#f3b300">Gold</button>
+<button data-c="1" style="--edge:#2364cf">Blue</button>
+<button data-c="2" style="--edge:#e4382b">Red</button>
+</div></div>
+<div class="content">
+<section class="mapblock">
+<h2>Triangle sides &nbsp;<i>0 &lt; a ≤ b ≤ c</i></h2>
+<svg id="map" viewBox="0 0 402 306" tabindex="0" role="group" aria-label="Select a point using the arrow keys or drag. For the same controls use the two sliders below.">
+<g id="grid"></g>
+<path d="M46 34 H382 L214 258" fill="#fff" fill-opacity=".2" stroke="#192230" stroke-width="1.7"/>
+<path d="M46 34 L214 258" fill="none" stroke="#555f68" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path id="arc" fill="none" stroke="#154faa" stroke-width="2"/>
+<g font-size="16" font-style="italic">
+<text x="13" y="17">y = b/c</text><text x="214" y="301" text-anchor="middle">x = a/c</text>
+<text x="188" y="25" text-anchor="middle">y = 1</text>
+<text x="341" y="138" transform="rotate(-53.13 341 138)">x = y</text>
+<text x="115" y="167" transform="rotate(53.13 115 167)">x + y = 1</text>
+<text x="274" y="64" style="fill:#4f5b69" text-anchor="middle">Acute</text>
+<text x="209" y="139" style="fill:#4f5b69" text-anchor="middle">Obtuse</text>
+<text x="296" y="194" style="fill:#144faa">x² + y² = 1</text>
+</g>
+<text x="376" y="21" text-anchor="end" font-size="15">Regular</text>
+<path d="M272 150.5 L315 177" stroke="#154faa" stroke-width="1.1"/>
+<g fill="white" stroke="#182332" stroke-width="1.5"><circle cx="46" cy="34" r="4"/><circle cx="214" cy="258" r="4"/></g>
+<path id="guide" d="M247.6 34V213.2" opacity="0"/>
+<g id="points"></g>
+<path id="cross" stroke="#b72b22" stroke-width="1.1" stroke-dasharray="3 4" fill="none"/>
+<circle id="dot" r="7"/>
+</svg>
+<div>
+<div class="readouts">
+<label><i>x = a/c</i><input id="xin" aria-label="x, shortest side divided by longest side" type="range" min=".002" max="1" step=".001"><output id="xout" for="xin" aria-live="off">0.600</output></label>
+<label><i>y = b/c</i><input id="yin" aria-label="y, middle side divided by longest side" type="range" min=".501" max="1" step=".001"><output id="yout" for="yin" aria-live="off">0.800</output></label>
+</div>
+<p class="hint">The dashed edge is excluded. The blue curve gives right triangles. Use the arrow keys for small steps.</p>
+</div>
+<div class="tour">
+<button type="button" id="play" aria-label="Play animation" aria-describedby="tourtext">Play</button>
+<p id="tourtext">Keep <i>x</i> = 3/5 and watch the red side pass through the centre of the triangle’s circle.</p>
+</div>
+</section>
+<section class="shapeview">
+<div class="selection"><h2 id="kind" aria-live="polite">Right triangle</h2><output id="selected" aria-live="off"></output></div>
+<div class="drawings">
+<figure><figcaption>Triangle</figcaption><svg id="n3" viewBox="-114 -114 228 228" role="img" aria-label="Triangle"></svg><div class="results" id="r3"></div></figure>
+<figure><figcaption>Hexagon</figcaption><svg id="n6" viewBox="-114 -114 228 228" role="img" aria-label="Harmonic hexagon"></svg><div class="results" id="r6"></div></figure>
+<figure><figcaption>Dodecagon</figcaption><svg id="n12" viewBox="-114 -114 228 228" role="img" aria-label="Harmonic dodecagon"></svg><div class="results" id="r12"></div></figure>
+</div>
+<div id="read"></div>
+</section>
+</div>
+<footer><details><summary>How the three shapes are constructed</summary>
+<p>Put the longest triangle side equal to one. The other sides then have lengths <i>x</i> and <i>y</i>. This explains the three boundaries of the map. We require <i>x ≤ y ≤ 1</i> and <i>x + y &gt; 1</i>. The two solid edges correspond to isosceles triangles. The excluded edge would give a straight line.</p>
+<p>To construct a harmonic <i>n</i>-gon for <i>n = 3, 6, 9, …</i>, take <i>S = 1 + x² + y²</i>, let Δ be the area of the triangle with sides <i>x, y, 1</i>, and form <i>q = [1 + x² − 2y² − i√3 (1 − x²)] / [S + 4√3 Δ]</i>. Choose any root <i>p</i> satisfying <i>p</i><sup>n/3</sup> = <i>q</i>. Start with <i>n</i> equally spaced marks <i>z</i> on the unit circle and move each one to <i>(z − p)/(1 − p̄z)</i>. A rotation puts a longest red chord on the horizontal. The three drawings have the same circumradius.</p>
+<p>Going round the circle, colour the edges gold, blue and red in turn. Each group contains <i>n/3</i> lengths. Multiplying within each group and dividing all three products by the red one recovers <i>x</i>, <i>y</i> and 1. The ratios stay fixed if we enlarge the polygon, since all three products acquire the same factor.</p>
+<p>The controls keep <i>x + y ≥ 1.002</i> to avoid nearly flat triangles at the dashed edge. Very short sides can overlap on screen. The displayed values are rounded after computing the products.</p></details><p id="byline">Rafael S. de Souza</p></footer>
+<noscript>This explorer needs JavaScript to move the point and draw the polygons. It runs entirely in your browser.</noscript>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), map=el("map"), presets=[...document.querySelectorAll("[data-x]")], colors=[...document.querySelectorAll("[data-c]")];
+const PI=Math.PI, sq=Math.sqrt, hypot=Math.hypot, clamp=(v,a,b)=>Math.max(a,Math.min(v,b));
+const names=["gold","blue","red"], paint=["#edaf06","#1956b8","#dd3022"], tags=["g","b","r"];
+const X=x=>46+336*x, Y=y=>34+448*(1-y);
+let x=.6,y=.8,mode=-1;
+// Recreate the three triangles in order, pausing at each marked point.
+// Every frame uses the exact same construction as the sliders.
+const play=el("play");
+let frame=null,elapsed=0,stamp=null;
+const travel=3000,hold=1600,period=4*(travel+hold);
+function sweep(t){
+ const stops=[1,.8,.6,.8,1],i=Math.floor((t%period)/(travel+hold));
+ const u=clamp(((t%period)-i*(travel+hold)-hold)/travel,0,1);
+ const ease=(1-Math.cos(PI*u))/2;
+ return stops[i]+(stops[i+1]-stops[i])*ease;
+}
+function playbackState(state){
+ const label=state==="playing"?"Pause":state==="paused"?"Resume":"Play";
+ play.textContent=label;
+ play.setAttribute("aria-label",label+" animation");
+ play.setAttribute("data-state",state);
+ el("guide").setAttribute("opacity",state==="idle"?0:1);
+}
+function halt(reset=true){
+ if(frame!==null) cancelAnimationFrame(frame);
+ frame=null;stamp=null;
+ if(reset) elapsed=0;
+ playbackState(reset?"idle":"paused");
+}
+function tick(now){
+ if(stamp!==null) elapsed=(elapsed+Math.min(100,now-stamp))%period;
+ stamp=now;
+ const next=sweep(elapsed);
+ if(x!==.6||Math.abs(y-next)>1e-12){x=.6;y=next;show()}
+ frame=requestAnimationFrame(tick);
+}
+play.onclick=()=>{
+ if(frame!==null){halt(false);return}
+ playbackState("playing");x=.6;y=sweep(elapsed);show();
+ frame=requestAnimationFrame(tick);
+};
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&frame!==null)halt(false)});
+playbackState("idle");
+function line(u,v,extra){return '<path d="M'+u.join(' ')+' L'+v.join(' ')+'" '+extra+'/>'}
+function txt(u,v,t){return '<text x="'+u+'" y="'+v+'" font-size="15" text-anchor="middle">'+t+'</text>'}
+function circ(p,r,c,extra=""){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+c+'" '+extra+'/>'}
+let g='';
+for(let i=0;i<=5;i++){
+ let xx=X(i/5),yy=Y(.5+i/10);
+ g+=line([xx,34],[xx,258],'stroke="#dee3e6"')+txt(xx,279,String(i/5));
+ g+=line([46,yy],[382,yy],'stroke="#dee3e6"')+txt(24,yy+5,String((5+i)/10));
+}
+el("grid").innerHTML=g+'<path d="M46 34 V258 H382" stroke="#48525a" stroke-width="1.2" fill="none"/>';
+el("arc").setAttribute("d",Array.from({length:151},(_,i)=>{let t=i*PI/600;return (i?'L':'M')+X(Math.sin(t))+' '+Y(Math.cos(t))}).join(' '));
+el("points").innerHTML=presets.map(b=>circ([X(+b.dataset.x),Y(+b.dataset.y)],3.7,"#26384c",'stroke="white" stroke-width="1"')).join("");
+const minus=(v,w)=>[v[0]-w[0],v[1]-w[1]], lengthOf=v=>hypot(...v);
+function construct(x,y,n){
+ const S=1+x*x+y*y, area4=sq((1+x+y)*(x+y-1)*(1-x+y)*(1+x-y)),den=S+sq(3)*area4;
+ const qr=(1+x*x-2*y*y)/den,qi=-sq(3)*(1-x*x)/den;
+ const r=hypot(qr,qi)**(3/n),arg=Math.atan2(qi,qr)*3/n,pr=r*Math.cos(arg),pi=r*Math.sin(arg);
+ const z=Array.from({length:n},(_,j)=>{
+   const u=Math.cos(j*2*PI/n),v=Math.sin(j*2*PI/n),a=u-pr,b=v-pi,c=1-pr*u-pi*v,d=pi*u-pr*v;
+   return [(a*c+b*d)/(c*c+d*d),(b*c-a*d)/(c*c+d*d)];
+ });
+ const e=z.map((v,i)=>minus(z[(i+1)%n],v)),s=e.map(lengthOf);
+ let k=2;
+ for(let i=5;i<n;i+=3)if(s[i]>s[k]+1e-12) k=i;
+ const [u,v]=e[k],scale=100/s[k],points=z.map(([a,b])=>[scale*(u*a+v*b),scale*(v*a-u*b)]);
+ const groups=[0,1,2].map(m=>s.filter((_,j)=>j%3===m)),prod=groups.map(s=>s.reduce((a,b)=>a*b,1));
+ return {points,s,groups,prod};
+}
+function ratio(a,b){return '<span class="g">'+a.toFixed(3)+'</span> : <span class="b">'+b.toFixed(3)+'</span> : <span class="r">1</span>'}
+function pretty(a){return a<.01?a.toPrecision(3):a.toFixed(3)}
+function draw(n,right){
+ const {points:p,s,groups,prod}=construct(x,y,n);
+ let svg=circ([0,0],100,"none",'stroke="#939ba2" stroke-width="1.05"');
+ if(n===3)svg+=circ([0,0],1.8,"#626d7a");
+ const opacity=i=>mode<0||i%3===mode?1:.16;
+ if(n===3&&right){
+   const t=p[1],a=minus(p[0],t),b=minus(p[2],t),L=Math.min(14,s[0]*30);
+   const at=(u,v)=>[0,1].map(i=>t[i]+L*(u*a[i]/s[0]+v*b[i]/s[1]));
+   svg+=line(at(1,0),at(1,1),'stroke="#283137" stroke-width="1.25"')+line(at(1,1),at(0,1),'stroke="#283137" stroke-width="1.25"');
+ }
+ p.forEach((v,i)=>{
+   const w=p[(i+1)%n],stroke=Math.min(4.7,.7+Math.min(s[i]*17,1.4+s[i]*7));
+   svg+='<g opacity="'+opacity(i)+'"><title>'+names[i%3]+' · '+pretty(s[i])+'</title>'+line(v,w,'stroke="#303035" stroke-width="'+(stroke+.55)+'"')+line(v,w,'stroke="'+paint[i%3]+'" stroke-width="'+stroke+'"')+'</g>';
+ });
+ p.forEach((v,i)=>{
+   const small=Math.min(s[(i+n-1)%n],s[i]),radius=Math.min(4.3,2+small*6,small*32);
+   svg+='<g opacity="'+Math.max(opacity(i+n-1),opacity(i))+'">'+circ(v,radius,"#222932")+circ(v,radius*.52,"#fffdf8")+'</g>';
+ });
+ el('n'+n).innerHTML=svg;
+ const A=prod[0]/prod[2],B=prod[1]/prod[2];
+ if(mode===-1){
+  el("r"+n).innerHTML=ratio(A,B)+'<small>'+(n===3?'Side ratios':'Product ratios')+'</small>';
+ }else{
+  const values=groups[mode].map(pretty);
+  const factors=n===12?values.slice(0,2).join(' × ')+'<br>× '+values.slice(2).join(' × '):values.join(' × ');
+  el("r"+n).innerHTML='<span class="'+tags[mode]+'">'+pretty(prod[mode])+'</span><div class="factors">'+(n===3?'One side':factors)+'</div>';
+ }
+}
+function show(){
+ const d=x*x+y*y-1, right=Math.abs(d)<1e-11, regular=x===1&&y===1;
+ el("dot").setAttribute("cx",X(x));el("dot").setAttribute("cy",Y(y));
+ el("cross").setAttribute("d",'M46 '+Y(y)+'H'+X(x)+'V258');
+ el("xin").value=x;el("yin").value=y;el("xout").value=x.toFixed(3);el("yout").value=y.toFixed(3);
+ let selected;
+ presets.forEach(b=>{const on=hypot(x-Number(b.dataset.x),y-Number(b.dataset.y))<1e-9;b.setAttribute('aria-pressed',String(on));if(on) selected=b});
+ colors.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.c===mode)));
+ const kind=regular?"All three regular":(right?"Right":d>0?"Acute":"Obtuse")+" triangle";
+ if(el("kind").textContent!==kind)el("kind").textContent=kind;
+ el("selected").innerHTML='<i>a : b : c</i>  =  '+(selected?selected.textContent:ratio(x,y));
+ for(let n of [3,6,12])draw(n,right);
+ if(mode===-1){
+  el("read").innerHTML=regular?"At (1, 1) we have an equilateral triangle. The hexagon and dodecagon are regular too. Every side in a given drawing has the same length.":"<strong>Read across the row.</strong> Multiply the lengths of the sides of each colour. Divide all three products by the red one. The same two ratios reappear in every drawing. Select a colour to see the factors.";
+ }else{
+  const C=names[mode],v=[x,y,1][mode];
+  el("read").innerHTML='<strong>Follow the '+C+' sides.</strong> Each circle has radius one. The values below the polygons give the '+C+' product, with the factors shown underneath. '+(mode===2?'The red product sets the scale in each polygon. Divide the gold and blue products by it to recover the coordinates.':'In each drawing, dividing by the red product gives <i>'+(mode===0?'x':'y')+'</i> = '+v.toFixed(3)+'.');
+ }
+}
+function setX(a){halt();x=clamp(a,.002,1);y=clamp(y,Math.max(x,1.002-x),1);show()}
+function setY(b){halt();y=clamp(b,.501,1);x=clamp(x,1.002-y,y);show()}
+el("xin").oninput=e=>setX(+e.target.value);el("yin").oninput=e=>setY(+e.target.value);
+presets.forEach(b=>b.onclick=()=>{halt();x=+b.dataset.x;y=+b.dataset.y;show()});
+colors.forEach(b=>b.onclick=()=>{mode=+b.dataset.c;show()});
+function move(e){
+ halt();
+ const m=new DOMPoint(e.clientX,e.clientY).matrixTransform(map.getScreenCTM().inverse());
+ for(const b of presets){
+  const a=+b.dataset.x,c=+b.dataset.y;
+  if(hypot(m.x-X(a),m.y-Y(c))<6){x=a;y=c;show();return}
+ }
+ const a=clamp((m.x-46)/336,.002,1),low=Math.max(1.002-a,a);
+ let c=clamp(1-(m.y-34)/448,low,1);
+ if(c>.992)c=1;
+ else if(c-a<.006&&a>=.501)c=a;
+ else if(a<=Math.SQRT1_2&&a+sq(1-a*a)>=1.002&&Math.abs(c-sq(1-a*a))<.009)c=sq(1-a*a);
+ x=a;y=c;show();
+}
+map.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();map.focus({preventScroll:true});map.setPointerCapture(e.pointerId);move(e)};
+map.onpointermove=e=>{if(map.hasPointerCapture(e.pointerId))move(e)};
+map.onkeydown=e=>{
+ const step=e.shiftKey ? .001 : .01;
+ const actions={ArrowLeft:()=>setX(x-step),ArrowRight:()=>setX(x+step),ArrowUp:()=>setY(y+step),ArrowDown:()=>setY(y-step)};
+ if(actions[e.key]){e.preventDefault();actions[e.key]()}
+};
+show();
+</script>
+</body>
+</html>

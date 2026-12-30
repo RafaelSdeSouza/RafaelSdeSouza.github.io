@@ -215,8 +215,10 @@ class PublicCopyTests(unittest.TestCase):
 
     def test_public_inventory_has_no_development_pages(self):
         files = public_files()
-        self.assertEqual(len([name for name in files if name.endswith('.html')]), 19)
+        self.assertEqual(len([name for name in files if name.endswith('.html')]), 20)
         self.assertIn("amada/index.html", files)
+        self.assertIn("harmonic-polygons/index.html", files)
+        self.assertEqual(local_path("index.html", "harmonic-polygons/"), "harmonic-polygons/index.html")
         self.assertEqual(local_path("index.html", "amada/"), "amada/index.html")
         self.assertEqual(local_path("amada/index.html", "/"), "index.html")
         self.assertFalse(any(name.startswith(("design/", "docs/", "scripts/", "CV_rafael_2026/")) for name in files))
