@@ -1,8 +1,8 @@
 {
-  "intro": "I am interested in how the mathematics we use to describe an observation affects what we can infer from it. Even a quantity as familiar as the radius of a galaxy can be surprisingly difficult to define.",
+  "intro": "The geometry of an observation is often part of the science itself. I develop mathematical and computational methods for studying structure, drawing on statistical inference and machine learning. Even a quantity as familiar as the radius of a galaxy can be surprisingly difficult to define.",
   "groups": [
     {
-      "title": "Statistics & computation",
+      "title": "Geometry, inference & learning",
       "sections": [
         {
           "id": "line-profiles",
@@ -204,7 +204,7 @@
       ],
       "slug": "maths",
       "diagram": "density",
-      "short": "Spectral line shapes, models for astronomical counts and the design of spectroscopic follow-up."
+      "short": "Path signatures, statistical models, active learning and matrix factorisation."
     },
     {
       "title": "Galaxies, stars & transients",

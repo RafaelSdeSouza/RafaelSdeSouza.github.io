@@ -1,39 +1,6 @@
 {
-  "lead": "Several of the statistical problems I work on arise because the quantity we want to study and the one we can measure are subtly different. An example I particularly like comes from counting globular clusters.",
+  "lead": "Geometry can enter a problem before we have fitted a model. In a galaxy with a curved tidal arm, for instance, we first need to decide what we mean by distance. This choice of representation runs through much of my work on inference and computation.",
   "items": [
-    {
-      "id": "counts",
-      "topic": "Latent variables",
-      "tag": "Bayesian inference · 2025",
-      "title": "Counting globular clusters",
-      "intro": "A galaxy can have five globular clusters. Our best estimate of their number, after allowing for the ones we missed and the foreground objects we counted by mistake, might well be five and a half.",
-      "formula": "Var(<i>Y</i>) = <i>μ</i> + <i>μ</i>²/<i>k</i> + <i>σ</i>²",
-      "body": [
-        "Ana Chies-Santos and I modelled the true count at a given stellar mass with a negative binomial distribution of mean μ and dispersion parameter k. We allowed the estimate Y to scatter about that count with an independent Gaussian error of standard deviation σ.",
-        "The first two terms give the variance among galaxies. Increase σ and the peaks near successive integers merge, although the distribution of the true counts remains unchanged."
-      ],
-      "links": [
-        {
-          "label": "Latent count model",
-          "url": "https://doi.org/10.3847/2515-5172/ae1973"
-        },
-        {
-          "label": "Earlier regression model",
-          "url": "https://doi.org/10.1093/mnras/stv1825"
-        },
-        {
-          "label": "NIMBLE and PyMC",
-          "url": "https://github.com/COINtoolbox/Generalized-Linear-Models-Tutorial/blob/master/Count/readme.md"
-        },
-        {
-          "label": "Catalogue illustration",
-          "url": "gallery.html#counts"
-        }
-      ],
-      "figure": "assets/images/observatory/counts.webp",
-      "alt": "",
-      "caption": ""
-    },
     {
       "id": "geometry",
       "topic": "Geometry",
@@ -116,6 +83,39 @@
       "figure": "assets/sconce/figure-5.png",
       "alt": "Filament reconstructions and distributions of distances in the Illustris comparison.",
       "caption": "Zhang, de Souza and Chen, Figure 5. We measured distances from each ridge sample in the fit with peculiar velocities to its nearest neighbour in the fit without them."
+    },
+    {
+      "id": "counts",
+      "topic": "Latent variables",
+      "tag": "Bayesian inference · 2025",
+      "title": "Counting globular clusters",
+      "intro": "A galaxy can have five globular clusters. Our best estimate of their number, after allowing for the ones we missed and the foreground objects we counted by mistake, might well be five and a half.",
+      "formula": "Var(<i>Y</i>) = <i>μ</i> + <i>μ</i>²/<i>k</i> + <i>σ</i>²",
+      "body": [
+        "Ana Chies-Santos and I modelled the true count at a given stellar mass with a negative binomial distribution of mean μ and dispersion parameter k. We allowed the estimate Y to scatter about that count with an independent Gaussian error of standard deviation σ.",
+        "The first two terms give the variance among galaxies. Increase σ and the peaks near successive integers merge, although the distribution of the true counts remains unchanged."
+      ],
+      "links": [
+        {
+          "label": "Latent count model",
+          "url": "https://doi.org/10.3847/2515-5172/ae1973"
+        },
+        {
+          "label": "Earlier regression model",
+          "url": "https://doi.org/10.1093/mnras/stv1825"
+        },
+        {
+          "label": "NIMBLE and PyMC",
+          "url": "https://github.com/COINtoolbox/Generalized-Linear-Models-Tutorial/blob/master/Count/readme.md"
+        },
+        {
+          "label": "Catalogue illustration",
+          "url": "gallery.html#counts"
+        }
+      ],
+      "figure": "assets/images/observatory/counts.webp",
+      "alt": "",
+      "caption": ""
     },
     {
       "id": "simulation",

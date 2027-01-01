@@ -1,8 +1,8 @@
 {
   "identity": {
     "name": "Rafael S. de Souza",
-    "role": "Astrophysicist",
-    "biography": "I came to statistics by way of astronomy. I develop methods to study the geometry of galaxies and the cosmic web, though my interest in statistics has taken me as far afield as the forests of Italy.",
+    "role": "Scientist and geometer",
+    "biography": "I am a geometer and astrophysicist drawn to the mathematics of shape and structure. My work spans applied mathematics, statistics and artificial intelligence, with a broader interest in the philosophy of science.",
     "links": [
       {
         "label": "Research Programme",
@@ -22,7 +22,7 @@
       }
     ],
     "leadership": "Founder of COIN · Chair of the ISI Astrostatistics SIG",
-    "field": "Mathematics · Statistics · Astrophysics",
+    "field": "Geometry · Mathematics · Statistics · AI · Astrophysics",
     "art": {
       "src": "assets/images/backgrounds/home-nebula-contours.jpg",
       "alt": "Astronomical artwork with nebular contours in teal and ochre"

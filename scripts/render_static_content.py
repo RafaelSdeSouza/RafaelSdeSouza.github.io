@@ -352,7 +352,7 @@ def programme_feature(programme, lookup):
       <header class="rp-intro">
         <h1 id="rp-title">Research <em>Programme</em></h1>
         <p>{esc(programme['intro'])}</p>
-        <nav class="sky-nav"><a href="methods.html">Mathematics &amp; statistics</a><a href="#directory">All 16 themes <span aria-hidden="true">↓</span></a><a href="research.html">Research archive</a></nav>
+        <nav class="sky-nav"><a href="methods.html">Mathematical methods</a><a href="#directory">All 16 themes <span aria-hidden="true">↓</span></a><a href="research.html">Research archive</a></nav>
       </header>
       <div class="rp-feature">
         <p class="rp-label">RadialPaths <span>·</span> {reference['year']} <span>·</span> {publication_status(reference)}</p>
@@ -621,7 +621,7 @@ def render_research(data: dict) -> str:
     domains = "".join(f'<li><a href="{esc(item["url"])}">{esc(item["label"])}</a></li>' for item in data["domains"])
     return f'''<span class="anchor-compat" id="research-interest-grid"></span><span class="anchor-compat" id="research-application-grid"></span><span class="anchor-compat" id="research-video-grid"></span><span class="anchor-compat" id="videos"></span>
 <header class="page-opening grid"><h1 class="slot label" style="--col:1;--span:2;--tcol:1;--tspan:2;--mcol:1;--mspan:4">Research archive</h1><div class="slot reflection" style="--col:3;--span:7;--tcol:2;--tspan:6;--mcol:1;--mspan:4">{opening}</div></header>
-<nav class="actions jump"><a href="programme.html">Research Programme</a><a href="contributions.html">Selected work</a><a href="methods.html">Mathematics &amp; statistics</a><a href="#domains">Browse by subject</a><a href="#elsewhere">Ecology</a></nav>
+<nav class="actions jump"><a href="programme.html">Research Programme</a><a href="contributions.html">Selected work</a><a href="methods.html">Mathematical methods</a><a href="#domains">Browse by subject</a><a href="#elsewhere">Ecology</a></nav>
 <span id="current-work"></span>
 {entries}
 <div class="sequence-marker" aria-label="Recent to early"><span>Recent</span><i aria-hidden="true"></i><span>Early</span></div>
@@ -930,11 +930,11 @@ def render_coin(data: dict) -> str:
 
 def ribbon():
     return """<nav class="fr-ribbon" aria-label="Research and teaching">
-    <a href="methods.html">Mathematics &amp; statistics</a><a href="contributions.html">Selected contributions</a><a href="leadership.html">Leadership</a>
+    <a href="methods.html">Mathematical methods</a><a href="contributions.html">Selected contributions</a><a href="leadership.html">Leadership</a>
     <a href="impact.html">Research in use</a><a href="talks.html">Talks &amp; seminars</a></nav>"""
 
 
-def section_open(title, text, tag="Astrophysics & astrostatistics"):
+def section_open(title, text, tag="Science across disciplines"):
     return f'<header class="fr-opening"><p class="kicker">{esc(tag)}</p><h1>{esc(title)}</h1><p>{esc(text)}</p></header>'
 
 
@@ -972,7 +972,7 @@ def render_contributions(data):
     return (section_open('Selected contributions','I chose six results for which a figure tells much of the story, from the colours of a galactic bar to the rate at which deuterium burned in the early Universe.','Research')+
         '<nav class="fr-index" aria-label="Jump to a result">'+''.join(nav)+'</nav>'+''.join(essays)+
         '<section class="fr-also"><h2>Further reading</h2>'+''.join(more)+'</section>'+
-        '<nav class="actions"><a href="methods.html">Mathematics &amp; statistics</a><a href="programme.html">All 16 themes</a><a href="research.html">Research archive</a><a href="publications.html">Publication record</a><a href="impact.html">Research in use</a></nav>')
+        '<nav class="actions"><a href="methods.html">Mathematical methods</a><a href="programme.html">All 16 themes</a><a href="research.html">Research archive</a><a href="publications.html">Publication record</a><a href="impact.html">Research in use</a></nav>')
 
 
 def render_impact(data):
@@ -1018,7 +1018,7 @@ def render_gallery(plates):
 
 
 def render_methods(data):
-    body=[section_open("Mathematics & statistics",data['lead'],"Research methods")]
+    body=[section_open("Geometry, inference & computation",data['lead'],"Research methods")]
     body.append('<nav class="fr-index" aria-label="Methods">'+''.join(f'<a href="#{r["id"]}">{esc(r["topic"])}</a>' for r in data["items"])+'</nav>')
     for row in data['items']:
         figure = f'''<figure class="fr-plate"><a href="{row['figure']}"><img src="{row['figure']}" loading="lazy" alt="{esc(row['alt'])}"></a><figcaption>{esc(row['caption'])}</figcaption></figure>'''
