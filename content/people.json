@@ -1,5 +1,5 @@
 {
-  "summary": "Current and former students · teaching",
+  "summary": "I work with students in astronomy, statistics and computing, from undergraduate research to doctoral projects. Their work spans galaxy structure, stellar populations and scientific software.",
   "groups": [
     {
       "id": "currentPhd",
@@ -7,11 +7,53 @@
       "degree": "PhD",
       "status": "Current",
       "records": [
-        {"name": "Niranjana Prashanth", "degree": "PhD", "status": "Current", "institution": "Federal University of Rio Grande do Sul", "start": 2025, "end": 2029, "years": "2025–2029", "project": "Globular-cluster spectral deconvolution in data cubes", "url": null},
-        {"name": "Suresh Parekh", "degree": "PhD", "status": "Current", "institution": "Federal University of Rio Grande do Sul", "start": 2025, "end": 2029, "years": "2025–2029", "project": "GPU-accelerated spectral fitting", "url": null},
-        {"name": "Andressa Wille", "degree": "PhD", "status": "Current", "institution": "Federal University of Rio Grande do Sul", "start": 2025, "end": 2029, "years": "2025–2029", "project": "Sub-galactic star formation across cosmic time", "url": null},
-        {"name": "Simran Singh", "degree": "PhD", "status": "Current", "institution": "University of Hertfordshire", "start": 2024, "end": 2027, "years": "2024–2027", "project": "Dynamical mapping of star formation in the Solar neighbourhood", "url": null},
-        {"name": "Mittal Shree Hari", "degree": "PhD", "status": "Current", "institution": "University of Hertfordshire", "start": 2024, "end": 2027, "years": "2024–2027", "project": "The role of the cosmic web in the evolution of galaxies", "url": null}
+        {
+          "name": "Niranjana Prashanth",
+          "degree": "PhD",
+          "status": "Current",
+          "institution": "Federal University of Rio Grande do Sul",
+          "start": 2025,
+          "years": "2025–present",
+          "url": null
+        },
+        {
+          "name": "Suresh Parekh",
+          "degree": "PhD",
+          "status": "Current",
+          "institution": "Federal University of Rio Grande do Sul",
+          "start": 2025,
+          "years": "2025–present",
+          "url": null
+        },
+        {
+          "name": "Andressa Wille",
+          "degree": "PhD",
+          "status": "Current",
+          "institution": "Federal University of Rio Grande do Sul",
+          "start": 2025,
+          "years": "2025–present",
+          "project": "SAGUI · Multiband galaxy segmentation",
+          "url": "https://doi.org/10.1093/mnras/stag1062",
+          "outcome": "Co-author of the SAGUI paper."
+        },
+        {
+          "name": "Simran Singh",
+          "degree": "PhD",
+          "status": "Current",
+          "institution": "University of Hertfordshire",
+          "start": 2024,
+          "years": "2024–present",
+          "url": null
+        },
+        {
+          "name": "Mittal Shree Hari",
+          "degree": "PhD",
+          "status": "Current",
+          "institution": "University of Hertfordshire",
+          "start": 2024,
+          "years": "2024–present",
+          "url": null
+        }
       ]
     },
     {
@@ -20,7 +62,15 @@
       "degree": "Undergraduate",
       "status": "Current",
       "records": [
-        {"name": "Bruna Lima", "degree": "Undergraduate", "status": "Current", "institution": null, "start": 2025, "end": 2027, "years": "2025–2027", "project": "SED-based multiband segmentation of galaxy bars", "url": null}
+        {
+          "name": "Bruna Lima",
+          "degree": "Undergraduate",
+          "status": "Current",
+          "institution": null,
+          "start": 2025,
+          "years": "2025–present",
+          "url": null
+        }
       ]
     },
     {
@@ -29,7 +79,17 @@
       "degree": "PhD",
       "status": "Former",
       "records": [
-        {"name": "Maria Luiza Dantas", "degree": "PhD", "status": "Former", "institution": "University of São Paulo", "start": 2016, "end": 2020, "years": "2016–2020", "project": "UV-bright red-sequence galaxies: a comparative study of UV-upturn and UV-weak systems", "url": null}
+        {
+          "name": "Maria Luiza Dantas",
+          "degree": "PhD",
+          "status": "Former",
+          "institution": "University of São Paulo",
+          "start": 2016,
+          "end": 2020,
+          "years": "2016–2020",
+          "project": "UV-bright red-sequence galaxies: a comparative study of UV-upturn and UV-weak systems",
+          "url": null
+        }
       ]
     },
     {
@@ -38,9 +98,40 @@
       "degree": "Master's",
       "status": "Former",
       "records": [
-        {"name": "Mi Chen", "degree": "Master's", "status": "Former", "institution": "Shanghai Astronomical Observatory", "start": 2022, "end": 2024, "years": "2022–2024", "project": "GPU-accelerated galaxy-profile fitting", "url": null},
-        {"name": "Quanfeng Xu", "degree": "Master's", "status": "Former", "institution": "Shanghai Astronomical Observatory", "start": 2021, "end": 2023, "years": "2021–2023", "project": "Low-rank factorisation with GPU acceleration", "url": null},
-        {"name": "Zihao Mu", "degree": "Master's", "status": "Former", "institution": "Shanghai Astronomical Observatory", "start": 2021, "end": 2023, "years": "2021–2023", "project": "Effects of galaxy morphology on quenching", "url": null}
+        {
+          "name": "Mi Chen",
+          "degree": "Master's",
+          "status": "Former",
+          "institution": "Shanghai Astronomical Observatory",
+          "start": 2022,
+          "end": 2024,
+          "years": "2022–2024",
+          "project": "GPU-accelerated galaxy-profile fitting",
+          "url": "https://doi.org/10.1016/j.ascom.2024.100825",
+          "outcome": "First author of the GalMOSS paper."
+        },
+        {
+          "name": "Quanfeng Xu",
+          "degree": "Master's",
+          "status": "Former",
+          "institution": "Shanghai Astronomical Observatory",
+          "start": 2021,
+          "end": 2023,
+          "years": "2021–2023",
+          "project": "Low-rank factorisation with GPU acceleration",
+          "url": null
+        },
+        {
+          "name": "Zihao Mu",
+          "degree": "Master's",
+          "status": "Former",
+          "institution": "Shanghai Astronomical Observatory",
+          "start": 2021,
+          "end": 2023,
+          "years": "2021–2023",
+          "project": "Effects of galaxy morphology on quenching",
+          "url": null
+        }
       ]
     },
     {
@@ -49,18 +140,136 @@
       "degree": "Undergraduate",
       "status": "Former",
       "records": [
-        {"name": "Yash Gondhalekar", "degree": "Undergraduate", "status": "Former", "institution": null, "start": 2021, "end": 2024, "years": "2021–2024", "project": "Image segmentation and masking", "outcome": "Research software published as galmask.", "url": null},
-        {"name": "Peng Chen", "degree": "Undergraduate", "status": "Former", "institution": null, "start": 2021, "end": 2022, "years": "2021–2022", "project": "Low-rank data denoising and reconstruction", "outcome": "Research software published as Yonder.", "url": null},
-        {"name": "Renan dos Santos Barbosa", "degree": "Undergraduate", "status": "Former", "institution": "University of São Paulo", "start": 2019, "end": 2019, "years": "2019", "project": "Uncertainty-aware principal components", "outcome": "Published in a refereed paper.", "url": null},
-        {"name": "Tan Hong Kiat", "degree": "Undergraduate", "status": "Former", "institution": "National University of Singapore", "start": 2019, "end": 2019, "years": "2019", "project": "MCMC analysis of ⁷Be(n,p)⁷Li", "outcome": "Published in a refereed paper.", "url": null},
-        {"name": "Yeoh Jun Kai", "degree": "Undergraduate", "status": "Former", "institution": "National University of Singapore", "start": 2018, "end": 2018, "years": "2018", "project": "Nucleosynthesis simulation visualisations", "url": null}
+        {
+          "name": "Yash Gondhalekar",
+          "degree": "Undergraduate",
+          "status": "Former",
+          "institution": null,
+          "start": 2021,
+          "end": 2024,
+          "years": "2021–2024",
+          "project": "Image segmentation and masking",
+          "outcome": "First author of the galmask paper.",
+          "url": "https://doi.org/10.3847/2515-5172/ac780b"
+        },
+        {
+          "name": "Peng Chen",
+          "degree": "Undergraduate",
+          "status": "Former",
+          "institution": null,
+          "start": 2021,
+          "end": 2022,
+          "years": "2021–2022",
+          "project": "Low-rank data denoising and reconstruction",
+          "outcome": "First author of the Yonder paper.",
+          "url": "https://doi.org/10.3847/2515-5172/ac5c57"
+        },
+        {
+          "name": "Renan dos Santos Barbosa",
+          "degree": "Undergraduate",
+          "status": "Former",
+          "institution": "University of São Paulo",
+          "start": 2019,
+          "end": 2019,
+          "years": "2019",
+          "project": "Uncertainty-aware principal components",
+          "outcome": "Published in a refereed paper.",
+          "url": null
+        },
+        {
+          "name": "Tan Hong Kiat",
+          "degree": "Undergraduate",
+          "status": "Former",
+          "institution": "National University of Singapore",
+          "start": 2019,
+          "end": 2019,
+          "years": "2019",
+          "project": "MCMC analysis of ⁷Be(n,p)⁷Li",
+          "outcome": "Published in a refereed paper.",
+          "url": null
+        },
+        {
+          "name": "Yeoh Jun Kai",
+          "degree": "Undergraduate",
+          "status": "Former",
+          "institution": "National University of Singapore",
+          "start": 2018,
+          "end": 2018,
+          "years": "2018",
+          "project": "Nucleosynthesis simulation visualisations",
+          "url": null
+        }
       ]
     }
   ],
   "teaching": [
-    {"start": 2023, "end": 2024, "years": "2023–2024", "term": "Semester A", "course": "Statistical Methods and Data Analysis", "level": "Master's", "enrolment": 50},
-    {"start": 2023, "end": 2024, "years": "2023–2024", "term": "Semester A", "course": "Machine Learning and Neural Networks", "level": "Master's", "enrolment": 300},
-    {"start": 2024, "end": 2024, "years": "2024", "term": "Semester B", "course": "Machine Learning and Neural Networks", "level": "Master's", "enrolment": 300},
-    {"start": 2023, "end": 2023, "years": "2023", "term": "Semester C", "course": "Research Methods in Data Science", "level": "Master's", "enrolment": 250}
-  ]
+    {
+      "start": 2023,
+      "end": 2024,
+      "years": "2023–2024",
+      "term": "Semester A",
+      "course": "Statistical Methods and Data Analysis",
+      "level": "Master's",
+      "enrolment": 50
+    },
+    {
+      "start": 2023,
+      "end": 2024,
+      "years": "2023–2024",
+      "term": "Semester A",
+      "course": "Machine Learning and Neural Networks",
+      "level": "Master's",
+      "enrolment": 300
+    },
+    {
+      "start": 2024,
+      "end": 2024,
+      "years": "2024",
+      "term": "Semester B",
+      "course": "Machine Learning and Neural Networks",
+      "level": "Master's",
+      "enrolment": 300
+    },
+    {
+      "start": 2023,
+      "end": 2023,
+      "years": "2023",
+      "term": "Semester C",
+      "course": "Research Methods in Data Science",
+      "level": "Master's",
+      "enrolment": 250
+    }
+  ],
+  "feature": {
+    "title": "From a master’s project to GalMOSS",
+    "body": "During her master’s research at Shanghai Astronomical Observatory, Mi Chen worked on fitting galaxy profiles with GPUs. She led our GalMOSS paper. On a single NVIDIA A100, the software fitted Sérsic profiles to 8,289 SDSS galaxies in about ten minutes.",
+    "links": [
+      {
+        "label": "Chen et al. (2024)",
+        "url": "https://doi.org/10.1016/j.ascom.2024.100825"
+      },
+      {
+        "label": "GalMOSS software",
+        "url": "software.html#galmoss"
+      }
+    ]
+  },
+  "exercise": {
+    "title": "Explore a galaxy one region at a time",
+    "body": "Open MaNGA 8932-3701 in the Galaxy Atlas and switch from region 1 to region 2. The first contains 261 spaxels and the second 118. Look for gaps in the spectra. The fraction of complete wavelength channels falls from 79% to 69%. Which spectral features can you compare reliably?",
+    "links": [
+      {
+        "label": "Compare regions 1 and 2",
+        "url": "capivara.html?field=8932-3701&region=1&compare=2&unit=mean"
+      },
+      {
+        "label": "Open MaNGA 8932-3701",
+        "url": "https://rafaelsdesouza.com.br/capivara/atlas/index.html?object=8932-3701"
+      },
+      {
+        "label": "Regional spectra",
+        "url": "https://rafaelsdesouza.com.br/capivara/articles/examples.html"
+      }
+    ]
+  }
 }

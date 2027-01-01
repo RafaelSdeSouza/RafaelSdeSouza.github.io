@@ -1,0 +1,649 @@
+{
+  "intro": "A spectral line can acquire a second peak with little change in its width. In a merging galaxy, a bright knot can sit close to one nucleus and far from another. I develop ways to measure these features and test how they affect the physical conclusions we draw.",
+  "groups": [
+    {
+      "title": "Statistics & computation",
+      "sections": [
+        {
+          "id": "line-profiles",
+          "theme": "Spectral line profiles",
+          "title": "Path signatures of spectral lines",
+          "paragraphs": [
+            "A line with two peaks can have the same width as one with a broad shoulder. In spectropath, Severin Bunk and I trace a path in the velocity–flux plane from the blue side of a line to the red. The path records the order in which the features appear.",
+            "On synthetic lines, path descriptors separated profiles with similar widths and moments. In MaNGA, grouping Hα profiles by shape revealed coherent regions within galaxies, even though the clustering received no velocity map."
+          ],
+          "examples": [
+            "deSouzaBunk2026spectropath"
+          ],
+          "records": [
+            "deSouzaBunk2026spectropath",
+            "desouza2022graphbased",
+            "2017IAUS..325..247I",
+            "2016MNRAS.461.2044S"
+          ],
+          "links": [
+            {
+              "url": "spectropath.html",
+              "label": "Compare MaNGA velocity maps"
+            },
+            {
+              "url": "https://rafaelsdesouza.com.br/spectropath/python.html",
+              "label": "spectropath tutorial"
+            },
+            {
+              "label": "Try the line experiment",
+              "url": "line-profiles.html"
+            },
+            {
+              "label": "Line profiles and examples",
+              "url": "research.html#spectropath"
+            },
+            {
+              "label": "spectropath",
+              "url": "software.html#spectropath"
+            }
+          ]
+        },
+        {
+          "id": "models",
+          "theme": "Regression & latent models",
+          "title": "Regression for counts, proportions and redshifts",
+          "paragraphs": [
+            "Galaxies of similar stellar mass can have very different numbers of globular clusters. We used negative binomial regression to describe this scatter. In our 2025 model, Ana Chies-Santos and I treated the count as a latent variable and added a Gaussian model for measurement error.",
+            "The other papers in our regression series use binomial models for star formation and metal enrichment in early haloes, and gamma regression for photometric redshifts."
+          ],
+          "examples": [
+            "deSouza_2025",
+            "2015MNRAS.453.1928D",
+            "2015A&C....10...61E",
+            "2015A&C....12...21D"
+          ],
+          "records": [
+            "deSouza_2025",
+            "asteroids",
+            "2019arXiv191206210D",
+            "2018arXiv180507435H",
+            "raf2018b",
+            "rafnuclear",
+            "rewiew",
+            "2017bmad.book.....H",
+            "2017arXiv170307607D",
+            "LOGIT",
+            "2016ASSP...42...91E",
+            "2015MNRAS.453.1928D",
+            "2015A&C....12...21D",
+            "2015A&C....10...61E",
+            "2011A&A...527A..49I"
+          ],
+          "links": [
+            {
+              "label": "Models and book",
+              "url": "research.html#probability-models"
+            }
+          ]
+        },
+        {
+          "id": "surveys",
+          "theme": "Survey design",
+          "title": "Photometric redshifts and spectroscopic follow-up",
+          "paragraphs": [
+            "A redshift estimator can perform well on held-out spectra and fail for galaxies outside the training sample. The Teddy and Happy catalogues let us test the effects of gaps in colour and magnitude coverage separately from changes in photometric error.",
+            "In active learning studies of redshifts and supernova classification, we used the information already available to choose the next targets for spectroscopy."
+          ],
+          "examples": [
+            "2018arXiv180403765I",
+            "8285192",
+            "2017MNRAS.468.4323B"
+          ],
+          "records": [
+            "2023arXiv230514421M",
+            "2019arXiv190706315M",
+            "2020arXiv201005941K",
+            "2019arXiv190701567M",
+            "2018arXiv180403765I",
+            "8285192",
+            "2017MNRAS.468.4323B",
+            "7849951",
+            "2016ASSP...42...91E",
+            "2015A&C....10...61E",
+            "2014MNRAS.443L..34K",
+            "2014ascl.soft08018D"
+          ],
+          "links": [
+            {
+              "label": "Follow-up simulations",
+              "url": "research.html#survey-calibration"
+            }
+          ]
+        },
+        {
+          "id": "computing",
+          "theme": "Image & spectral analysis",
+          "title": "Spatial scales and spectral components",
+          "paragraphs": [
+            "PowerSpectR measures how the power in an image varies with spatial frequency. It summarises the Fourier power at each radius with a median, limiting the influence of extreme values.",
+            "With SpectralUnmix, we factor a collection of spectra into a set of non-negative components and the weights of those components in each spectrum."
+          ],
+          "examples": [
+            "deSouza_2026",
+            "deSouza_2026rnaasb"
+          ],
+          "records": [
+            "deSouza2026radialpaths",
+            "deSouzaBunk2026spectropath",
+            "Wille_2026",
+            "deLima_2026",
+            "deSouza_2026",
+            "deSouza_2026rnaasb",
+            "2026arXiv260418812D",
+            "2025ascl.soft07023S",
+            "2024arXiv241215533Y",
+            "2024ascl.soft04005M",
+            "2024arXiv240407780C",
+            "2023arXiv230308627X",
+            "2023ascl.soft06013Z",
+            "desouza2022graphbased",
+            "2022ascl.soft08025C",
+            "2022ascl.soft08002D",
+            "2022arXiv2206.06787",
+            "Chen_2022",
+            "2022arXiv2206.06797",
+            "2020arXiv200613905D",
+            "2020MNRAS.491.2481B",
+            "ELBOUCHEFRY2020225",
+            "2018arXiv180206280G",
+            "2017IAUS..325..247I",
+            "2016MNRAS.461.2044S",
+            "LOGIT",
+            "2015ascl.soft12009A",
+            "2015A&C....12..100D",
+            "2015ascl.soft05013I",
+            "2015ascl.soft03006D",
+            "2014ascl.soft08018D",
+            "2014MNRAS.440..240D",
+            "2014IAUS..306..326I",
+            "2013MNRAS.430..509I"
+          ],
+          "links": [
+            {
+              "label": "PowerSpectR",
+              "url": "https://github.com/RafaelSdeSouza/PowerSpectR"
+            },
+            {
+              "label": "SpectralUnmix",
+              "url": "https://github.com/RafaelSdeSouza/SpectralUnmix"
+            },
+            {
+              "label": "Software catalogue",
+              "url": "software.html"
+            }
+          ]
+        }
+      ],
+      "slug": "maths",
+      "diagram": "density",
+      "short": "Spectral line shapes, models for astronomical counts and the design of spectroscopic follow-up."
+    },
+    {
+      "title": "Galaxies, stars & transients",
+      "sections": [
+        {
+          "id": "galaxies",
+          "theme": "Resolved galaxy structure",
+          "title": "Galaxy segmentation and radial profiles",
+          "paragraphs": [
+            "CAPIVARA groups positions in an integral-field data cube by their spectra. SAGUI extends this idea to multiband images. In four JADES galaxies, SAGUI grouped pixels with more similar spectral energy distributions than Voronoi binning did.",
+            "I developed RadialPaths to measure profiles when a single centre is ambiguous. Distances follow the source footprint. In two JADES systems, the F277W profiles changed little under small adjustments to the footprint or one-pixel shifts of the centres."
+          ],
+          "examples": [
+            "deSouza2026radialpaths",
+            "2026arXiv260418812D",
+            "2024arXiv241021962D"
+          ],
+          "records": [
+            "deSouza2026radialpaths",
+            "deSouzaBunk2026spectropath",
+            "Wille_2026",
+            "deLima_2026",
+            "deSouza_2026",
+            "deSouza_2026rnaasb",
+            "2026arXiv260418812D",
+            "2025ascl.soft07023S",
+            "2024arXiv241215533Y",
+            "2024arXiv241021962D",
+            "2024ascl.soft04005M",
+            "2024arXiv240407780C",
+            "2023arXiv230308627X",
+            "2022arXiv2206.06787",
+            "2020MNRAS.491.2481B",
+            "2018arXiv180206280G",
+            "2017arXiv170307607D"
+          ],
+          "links": [
+            {
+              "url": "sagui.html",
+              "label": "Explore SAGUI photometry"
+            },
+            {
+              "url": "https://rafaelsdesouza.com.br/sagui/articles/getting-started.html",
+              "label": "SAGUI tutorial"
+            },
+            {
+              "url": "capivara.html",
+              "label": "Explore CAPIVARA spectra"
+            },
+            {
+              "url": "https://rafaelsdesouza.com.br/capivara/articles/getting-started.html",
+              "label": "CAPIVARA tutorial"
+            },
+            {
+              "url": "radialpaths.html",
+              "label": "Explore JADES radial profiles"
+            },
+            {
+              "url": "https://rafaelsdesouza.com.br/radialpaths/tutorial/",
+              "label": "RadialPaths tutorial"
+            },
+            {
+              "label": "Compare radial coordinates",
+              "url": "#depth"
+            },
+            {
+              "label": "SAGUI maps",
+              "url": "index.html#sagui"
+            },
+            {
+              "label": "CAPIVARA atlas",
+              "url": "https://rafaelsdesouza.com.br/capivara/atlas/gallery.html"
+            }
+          ]
+        },
+        {
+          "id": "galaxy-populations",
+          "theme": "Stellar populations",
+          "title": "Stellar populations in active and stripped galaxies",
+          "paragraphs": [
+            "We compared three stellar population models for the central kiloparsec of three galaxies with active nuclei. All three models indicated recent star formation. The relative contribution of young stars increased with distance from the nucleus.",
+            "In a separate study of jellyfish galaxies, we used spatially resolved spectra to examine how stellar populations and star formation vary with galaxy mass and the degree of gas stripping."
+          ],
+          "examples": [
+            "Riffel_2026",
+            "2023MNRAS.tmp.1589A"
+          ],
+          "records": [
+            "Riffel_2026",
+            "refId0",
+            "2024arXiv240604213G",
+            "2024PrA....42..105M",
+            "2023MNRAS.tmp.1589A",
+            "Dantas2019",
+            "2016MNRAS.461.2115D"
+          ],
+          "links": [
+            {
+              "label": "Galaxy populations",
+              "url": "research.html#galaxy-populations"
+            }
+          ]
+        },
+        {
+          "id": "clusters",
+          "theme": "Globular clusters",
+          "title": "Globular cluster selection and stellar populations",
+          "paragraphs": [
+            "In two J-PLUS studies, we used twelve filters to identify globular cluster candidates around nearby late-type galaxies and estimate their stellar populations. Pedro dos Santos-Lopes led the census and Pedro Floriano led the population analysis.",
+            "Combining J-PLUS and Euclid data for NGC 2403 revealed a dependence on filter choice. Broad bands preferentially traced the metal-poor tail of the cluster distribution and narrow bands the metal-rich end. A separate study evaluated colour selection in LSST-like photometry."
+          ],
+          "examples": [
+            "2026arXiv261204422D",
+            "2026arXiv261204423F",
+            "2025arXiv251217644S"
+          ],
+          "records": [
+            "2026arXiv261204423F",
+            "2026arXiv261204422D",
+            "2025arXiv251217644S",
+            "deSouza_2025",
+            "2024arXiv240314847Z",
+            "2022arXiv220211472C",
+            "2021arXiv210302123Z",
+            "2015MNRAS.453.1928D"
+          ],
+          "links": [
+            {
+              "label": "J-PLUS studies",
+              "url": "contributions.html#jplus"
+            },
+            {
+              "label": "Cluster count models",
+              "url": "#models"
+            }
+          ]
+        },
+        {
+          "id": "milky-way",
+          "theme": "Stellar migration",
+          "title": "Stellar migration and Galactic structure",
+          "paragraphs": [
+            "We combined estimates of stellar birth radii with stellar orbits to study migration in the thin disc. About three quarters of the stars in the sample showed evidence of a change in angular momentum. In a separate analysis, lithium depletion depended more on temperature, metallicity and age than on migration direction.",
+            "Young stars trace more recent structure. Using the SPICY catalogue, we mapped a chain of 25 star-forming regions in Sagittarius with a pitch angle of about 56°, much steeper than that of the arm as a whole."
+          ],
+          "examples": [
+            "2025arXiv251215670D",
+            "Dantas2025_probing_origins_II",
+            "2025A&A...Dantas",
+            "2021arXiv210705643K"
+          ],
+          "records": [
+            "2025arXiv251215670D",
+            "Dantas2025_probing_origins_II",
+            "2025A&A...Dantas",
+            "2024MNRAS.529.2630K",
+            "2023RNAAS...7...57K",
+            "2022arXiv220604090K",
+            "2022ATel15721....1K",
+            "2020arXiv201112961K",
+            "2020arXiv200613905D",
+            "2021arXiv210705643K",
+            "rafc",
+            "2018IAUS..330..259S"
+          ],
+          "links": [
+            {
+              "label": "Galactic map and SPICY",
+              "url": "research.html#milky-way"
+            }
+          ]
+        },
+        {
+          "id": "transients",
+          "theme": "Supernovae & transients",
+          "title": "Transient discovery and supernova spectra",
+          "paragraphs": [
+            "The Fink kilonova module selects rapidly evolving events for follow-up. ELEPHANT looks for alerts with no visible host in the reference image. AT2022zod illustrates a separate challenge in interpretation. Its flare admits more than one tidal disruption scenario.",
+            "In our study of 145 Type II supernovae, we connected similar spectra in a graph. The spectra varied most around maximum light and became more alike towards the end of the plateau."
+          ],
+          "examples": [
+            "2025arXiv251202136D",
+            "2024arXiv240418165P",
+            "2022arXiv221017433B",
+            "desouza2022graphbased"
+          ],
+          "records": [
+            "2025arXiv251202136D",
+            "2023arXiv230514421M",
+            "2024arXiv240418165P",
+            "2024TNSTR3462....1P",
+            "2024TNSTR3461....1P",
+            "2024TNSAN.215....1P",
+            "2024TNSAN.220....1H",
+            "2024TNSAN.218....1D",
+            "2024TNSAN.191....1H",
+            "2024TNSAN.207....1N",
+            "2024TNSAN.199....1D",
+            "2024TNSTR2684....1P",
+            "2024TNSTR2379....1P",
+            "2024TNSTR2380....1P",
+            "2024TNSTR2381....1P",
+            "2024TNSAN.153....1P",
+            "2024TNSAN.171....1D",
+            "2024TNSAN.137....1P",
+            "2023arXiv230211480D",
+            "2022arXiv221017433B",
+            "desouza2022graphbased",
+            "dálya2021glade",
+            "universe8110561",
+            "2020AJ....159....8V",
+            "2020arXiv201005941K",
+            "sncosmo",
+            "2018arXiv180403765I",
+            "2018MNRAS.479.2374D",
+            "2017IAUS..325..247I",
+            "7849951",
+            "2016MNRAS.461.2044S",
+            "2016yCat.7275....0D",
+            "2015ascl.soft12009A",
+            "2014IAUS..306..326I",
+            "2013MNRAS.436.1555D",
+            "2013MNRAS.430..509I"
+          ],
+          "links": [
+            {
+              "label": "Supernova spectral network",
+              "url": "research.html#transients"
+            },
+            {
+              "label": "ELEPHANT",
+              "url": "software.html#elephant"
+            }
+          ]
+        }
+      ],
+      "slug": "sky",
+      "diagram": "spiral",
+      "short": "Resolved galaxy structure, star cluster populations, stellar migration and transient discovery."
+    },
+    {
+      "title": "Cosmology & nuclear astrophysics",
+      "sections": [
+        {
+          "id": "cosmology",
+          "theme": "Cosmology & cosmic structure",
+          "title": "Density ridges and the cosmic web",
+          "paragraphs": [
+            "A filament follows a ridge of high density in the galaxy distribution. SCONCE traces these ridges on the celestial sphere or in a space that combines sky position with redshift. We applied the spherical method to Sloan Digital Sky Survey galaxies and tested the three-dimensional method on Illustris simulations.",
+            "In earlier work with Dark Energy Survey weak-lensing maps, we used ridges in the projected mass distribution to locate underdense regions."
+          ],
+          "examples": [
+            "desouza2022sconce",
+            "2020MNRAS.tmp.2983M"
+          ],
+          "records": [
+            "2023ascl.soft06013Z",
+            "desouza2022sconce",
+            "2020MNRAS.tmp.2983M",
+            "sncosmo",
+            "2015A&C....13....1I",
+            "2015ascl.soft05013I",
+            "2011A&A...527A..49I",
+            "2010A&A...510A..76L",
+            "2002PhRvD..66j3502F"
+          ],
+          "links": [
+            {
+              "url": "sconce.html",
+              "label": "Explore the 3D cosmic web"
+            },
+            {
+              "url": "https://sconce-scms.readthedocs.io/en/latest/Example_SCMS.html",
+              "label": "SCONCE tutorial"
+            },
+            {
+              "label": "DES ridge map",
+              "url": "research.html#cosmology"
+            },
+            {
+              "label": "SCONCE software",
+              "url": "software.html#sconce-scms"
+            }
+          ]
+        },
+        {
+          "id": "nuclear",
+          "theme": "Nuclear astrophysics",
+          "title": "Bayesian thermonuclear reaction rates",
+          "paragraphs": [
+            "Different experiments measure the same reaction at different energies, with separate calibration uncertainties. We fitted reaction parameters and experimental effects jointly, then propagated the uncertainty into rates for primordial nucleosynthesis and stellar hydrogen burning.",
+            "For deuterium capture, D(p,γ)³He, the uncertainty in the rate was 2.2% at 0.8 billion kelvin. For ¹⁶O(p,γ)¹⁷F, our analysis reduced the estimated uncertainty to about half the previous value."
+          ],
+          "examples": [
+            "2022arXiv221014354I",
+            "2021arXiv210900049M",
+            "2019arXiv191206210D"
+          ],
+          "records": [
+            "2022arXiv221014354I",
+            "2021arXiv210900049M",
+            "2019arXiv191206210D",
+            "raf2018b",
+            "rafnuclear"
+          ],
+          "links": [
+            {
+              "label": "Reaction studies",
+              "url": "research.html#nuclear-astrophysics"
+            }
+          ]
+        },
+        {
+          "id": "first-stars",
+          "theme": "Cosmic dawn",
+          "title": "Population III stars and high-redshift supernovae",
+          "paragraphs": [
+            "In simulations of primordial haloes, we related the distribution of halo spins to stellar masses under different assumptions about feedback. We then studied how the stellar mass distribution affects the number and types of explosions a survey might detect.",
+            "In one synthetic survey, distinguishing a flat distribution from a Salpeter distribution required roughly 100–200 supernova detections. The number depended on the accuracy of the supernova classifications."
+          ],
+          "examples": [
+            "2014MNRAS.442.1640D",
+            "2013MNRAS.436.1555D",
+            "2013MNRAS.428.2109D"
+          ],
+          "records": [
+            "2018arXiv180507435H",
+            "2015aska.confE...1K",
+            "2014MNRAS.442.1640D",
+            "2014MNRAS.440..240D",
+            "2013MNRAS.436.1555D",
+            "2013MNRAS.432.3218D",
+            "2013MNRAS.428.2109D",
+            "2012A&A...545A.102D",
+            "2012IAUS..279..301I",
+            "2012grb..confE..85D",
+            "2011MNRAS.418..500I",
+            "2011A&A...533A..32D"
+          ],
+          "links": [
+            {
+              "label": "Population III forecasts",
+              "url": "research.html#first-stars"
+            }
+          ]
+        },
+        {
+          "id": "fields",
+          "theme": "Primordial magnetism",
+          "title": "Primordial magnetic fields and gas in low-mass haloes",
+          "paragraphs": [
+            "We studied the growth of seed magnetic fields in the early plasma and the effect of magnetic pressure on gas falling into dark matter haloes.",
+            "In our models, both uniform and randomly oriented primordial fields could raise the mass scale below which haloes retain less gas. The strength and coherence length of a random field affect the size of that suppression."
+          ],
+          "examples": [
+            "2011MNRAS.410.2149D",
+            "2010MNRAS.406..482R",
+            "2008PhRvD..77d3529D"
+          ],
+          "records": [
+            "2011PhLB..705..292D",
+            "2011MNRAS.415.2969D",
+            "2011MNRAS.410.2149D",
+            "2010ApSS",
+            "2010A&A...524A..74D",
+            "2010MNRAS.406..482R",
+            "2010PhRvD..81f7301D",
+            "2010JCAP...02..022D",
+            "2008PhRvD..77d3529D"
+          ],
+          "links": [
+            {
+              "label": "Magnetic pressure",
+              "url": "research.html#cosmic-magnetism"
+            }
+          ]
+        }
+      ],
+      "slug": "origins",
+      "diagram": "magnetism",
+      "short": "The cosmic web, thermonuclear rates, the first stellar populations and primordial magnetic fields."
+    },
+    {
+      "title": "Ecology, medicine & history",
+      "sections": [
+        {
+          "id": "history",
+          "theme": "Forest ecology",
+          "title": "Forest expansion in Italy since the 1930s",
+          "paragraphs": [
+            "We compared a 1936 forest map with later surveys of Italian municipalities. The analysis distinguished expansion by native trees from expansion by black locust, an invasive species.",
+            "Landscape diversity and the spatial arrangement of land cover helped explain where both types of forest expanded."
+          ],
+          "examples": [
+            "Sitzia2025"
+          ],
+          "records": [
+            "Sitzia2025",
+            "doi:10.1093/biosci/bix125"
+          ],
+          "links": [
+            {
+              "label": "Ecology study",
+              "url": "research.html#elsewhere"
+            }
+          ]
+        },
+        {
+          "id": "clinical",
+          "theme": "Clinical statistics",
+          "title": "Pregnancy outcomes after tubal reversal",
+          "paragraphs": [
+            "Gary Berger and I used generalised additive models to relate age and surgical measurements to the chance of pregnancy after tubal reversal. Tubal length was the strongest predictor of birth and ectopic pregnancy in the study. Age was the strongest predictor of miscarriage."
+          ],
+          "examples": [
+            "deSouza616508"
+          ],
+          "records": [
+            "deSouza616508"
+          ],
+          "links": []
+        },
+        {
+          "id": "collaboration",
+          "theme": "History of inference",
+          "title": "Statistical inference and citation networks in astronomy",
+          "paragraphs": [
+            "With Emille Ishida and Alberto Krone-Martins, I traced the history of astronomical inference from classical optimisation to Bayesian methods and adaptive observing.",
+            "In a separate study, we examined references from astronomy to thirteen other disciplines between 2010 and 2020. Citations to computer science grew especially rapidly over that period."
+          ],
+          "examples": [
+            "deSouza2025",
+            "Veneri_2022"
+          ],
+          "records": [
+            "deSouza2025",
+            "Veneri_2022",
+            "2020arXiv200513025F",
+            "ELBOUCHEFRY2020225",
+            "2019arXiv190306796S",
+            "rewiew",
+            "2017bmad.book.....H",
+            "Souza2016",
+            "SIGN:SIGN785"
+          ],
+          "links": [
+            {
+              "label": "COIN",
+              "url": "coin.html"
+            },
+            {
+              "label": "Writing",
+              "url": "writing.html"
+            }
+          ]
+        }
+      ],
+      "slug": "disciplines",
+      "diagram": "network",
+      "short": "Forest expansion, clinical prediction and the history of statistical inference in astronomy."
+    }
+  ],
+  "headline": "Statistical methods for astronomical observations"
+}

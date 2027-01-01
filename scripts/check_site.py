@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = [
-    "index.html", "research.html", "contributions.html", "publications.html",
+    "index.html", "programme.html", "line-profiles.html", "sconce.html", "radialpaths.html", "spectropath.html", "sagui.html", "capivara.html", "research.html", "contributions.html", "publications.html",
     "software.html", "people.html", "about.html", "writing.html", "coin.html",
     "contact.html", "cv.html", "projects.html",
 ]
@@ -97,7 +97,7 @@ def main() -> None:
         if name in PRIMARY_PAGES:
             nav = re.search(r'<nav class="[^"]*\bsite-nav\b[^"]*"[^>]*>([\s\S]*?)</nav>', text)
             labels = re.findall(r'<a[^>]*>([^<]+)</a>', nav.group(1)) if nav else []
-            if labels != ["Research", "Publications", "Software", "COIN", "Mentoring", "Writing", "Bio"]:
+            if labels != ['Research', 'Publications', 'Software', 'People &amp; Teaching', 'COIN', 'Writing', 'Bio', 'Contact']:
                 errors.append(f"{name}: incorrect primary navigation {labels}")
             if "Software Atlas" in text:
                 errors.append(f"{name}: obsolete Software Atlas label")
@@ -121,16 +121,16 @@ def main() -> None:
             json.load(handle)
 
     publications = json.loads((ROOT / "content/publications.json").read_text(encoding="utf-8"))
-    if len(publications) != 140:
-        errors.append(f"expected 140 publications, found {len(publications)}")
+    if len(publications) != 142:
+        errors.append(f"expected 142 publications, found {len(publications)}")
     publication_html = (ROOT / "publications.html").read_text(encoding="utf-8")
     rendered_publications = publication_html.count('class="catalogue-row grid publication-row"')
     if rendered_publications != len(publications):
         errors.append(f"expected {len(publications)} static publication rows, found {rendered_publications}")
     software = json.loads((ROOT / "content/software.json").read_text(encoding="utf-8"))
     software_counts = tuple(len(software[key]) for key in ("published", "systems", "development"))
-    if software_counts != (18, 6, 1):
-        errors.append(f"expected software counts 18/6/1, found {software_counts}")
+    if software_counts != (18, 6, 0):
+        errors.append(f"expected software counts 18/6/0, found {software_counts}")
     rendered_software = (ROOT / "software.html").read_text(encoding="utf-8").count('class="catalogue-row grid software-row"')
     if rendered_software != sum(software_counts):
         errors.append(f"expected {sum(software_counts)} static software rows, found {rendered_software}")
@@ -150,8 +150,8 @@ def main() -> None:
         errors.append("static Writing archive does not match content/writing.json")
 
     research = json.loads((ROOT / "content/research.json").read_text(encoding="utf-8"))
-    if len(research.get("current_questions", [])) != 2:
-        errors.append("Research must preserve the two current questions")
+    if research.get("current_questions"):
+        errors.append("Only released research may appear on the site")
     if len(research.get("domains", [])) != 6:
         errors.append("Research must preserve the six-domain index")
     research_html = (ROOT / "research.html").read_text(encoding="utf-8")
@@ -160,7 +160,7 @@ def main() -> None:
         errors.append("static Research entries do not match content/research.json")
     software_url_fields = (
         "paper_url", "docs_url", "getting_started_url", "github_url",
-        "release_url", "registry_url",
+        "release_url", "registry_url", "notebook_url", "arxiv_url",
     )
     for group in ("published", "systems", "development"):
         for project in software[group]:
@@ -193,7 +193,7 @@ def main() -> None:
                 ):
                     errors.append(f"{name}: github_url must point to a repository root")
             normalized = [
-                url.rstrip("/").split("#", 1)[0]
+                url.rstrip("/")
                 for url in urls.values()
             ]
             if len(normalized) != len(set(normalized)):
@@ -267,8 +267,8 @@ def main() -> None:
         raise SystemExit("Site checks failed:\n- " + "\n- ".join(errors))
     print("Site checks passed")
     print(f"pages checked: {len(PAGES)}")
-    print("publications: 140")
-    print("software: 18 published / 6 systems / 1 in development")
+    print("publications: 142")
+    print("software: 18 packages / 6 systems")
 
 
 if __name__ == "__main__":

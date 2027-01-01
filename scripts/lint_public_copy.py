@@ -23,7 +23,7 @@ FORBIDDEN = (
 )
 SEARCH_TERMS = ("127.0.0.1", "localhost", "design/concepts", "authored-atlas", "production unchanged",
                 "internal review", "typography", "candidate", "review", "concept", "production", "demo")
-SOFTWARE_NAMES = {"spectropath", "radialpaths", "capivara", "sagui", "resspect", "spaxnmf",
+SOFTWARE_NAMES = {"spectropath", "radialpaths", "capivara", "sagui", "resspect",
                   "cosmoabc", "dracula", "sconce", "sconce-scms", "spectralunmix", "qrpca"}
 for group in json.loads((ROOT / "content/software.json").read_text()).values():
     for project in group:

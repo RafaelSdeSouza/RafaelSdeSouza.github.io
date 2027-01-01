@@ -43,7 +43,7 @@ def collect_urls() -> list[str]:
     software = json.loads((ROOT / "content/software.json").read_text(encoding="utf-8"))
     software_url_fields = {
         "paper_url", "docs_url", "getting_started_url", "github_url",
-        "release_url", "registry_url",
+        "release_url", "registry_url", "notebook_url", "arxiv_url",
     }
     for group in ("published", "systems", "development"):
         for project in software[group]:

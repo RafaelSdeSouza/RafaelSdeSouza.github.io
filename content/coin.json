@@ -8,32 +8,155 @@
     "COIN is co-led by Emille E. O. Ishida, Alberto Krone-Martins and me."
   ],
   "links": [
-    {"label": "Visit COIN", "url": "https://cosmostatistics-initiative.org/"},
-    {"label": "Residence programmes", "url": "https://cosmostatistics-initiative.org/residence-programs/"}
+    {
+      "label": "Visit COIN",
+      "url": "https://cosmostatistics-initiative.org/"
+    },
+    {
+      "label": "Residence programmes",
+      "url": "https://cosmostatistics-initiative.org/residence-programs/"
+    }
   ],
   "residences": [
-    {"number": 1, "city": "Lisbon", "country": "Portugal", "year": 2014, "summary": "COIN Residence Programme #1", "url": null, "outputs": []},
-    {"number": 2, "city": "Isle of Wight", "country": "United Kingdom", "year": 2015, "summary": "COIN Residence Programme #2", "url": null, "outputs": []},
-    {"number": 3, "city": "Budapest", "country": "Hungary", "year": 2016, "summary": "COIN Residence Programme #3", "url": null, "outputs": []}
+    {
+      "number": 1,
+      "city": "Lisbon",
+      "country": "Portugal",
+      "year": 2014,
+      "summary": "COIN Residence Programme #1",
+      "url": null,
+      "outputs": []
+    },
+    {
+      "number": 2,
+      "city": "Isle of Wight",
+      "country": "United Kingdom",
+      "year": 2015,
+      "summary": "COIN Residence Programme #2",
+      "url": null,
+      "outputs": []
+    },
+    {
+      "number": 3,
+      "city": "Budapest",
+      "country": "Hungary",
+      "year": 2016,
+      "summary": "COIN Residence Programme #3",
+      "url": null,
+      "outputs": []
+    }
   ],
   "first_residence": {
     "label": "Lisbon · 2014",
-    "title": "The first residence",
-    "body": "At the first COIN residence, separate projects used binomial and gamma regression for primordial star formation and photometric redshifts, and approximate Bayesian computation for cosmological inference from cluster counts.",
+    "title": "From Lisbon to COSMOABC",
+    "body": "At our first residency in Lisbon, one team tackled cosmological inference from galaxy cluster counts. That project led to COSMOABC, a public tool for comparing observations with simulated catalogues. Two other teams used binomial regression for primordial star formation and gamma regression for photometric redshifts.",
     "links": [
-      {"label": "Binomial regression", "url": "https://doi.org/10.1016/j.ascom.2015.04.002"},
-      {"label": "Gamma regression", "url": "https://doi.org/10.1016/j.ascom.2015.01.002"},
-      {"label": "COSMOABC", "url": "https://doi.org/10.1016/j.ascom.2015.09.001"}
+      {
+        "label": "Binomial regression",
+        "url": "https://doi.org/10.1016/j.ascom.2015.04.002"
+      },
+      {
+        "label": "Gamma regression",
+        "url": "https://doi.org/10.1016/j.ascom.2015.01.002"
+      },
+      {
+        "label": "COSMOABC",
+        "url": "https://doi.org/10.1016/j.ascom.2015.09.001"
+      }
     ]
   },
   "projects": [
-    {"title": "SPICY — a census of young stars", "url": "https://doi.org/10.3847/1538-4365/abe465"},
-    {"title": "ELEPHANT — hostless extragalactic transients", "url": "https://doi.org/10.1051/0004-6361/202450535"},
-    {"title": "SAGUI — segmentation of multiband galaxy images", "url": "https://doi.org/10.1093/mnras/stag1062"}
+    {
+      "title": "SPICY — a census of young stars",
+      "url": "https://doi.org/10.3847/1538-4365/abe465"
+    },
+    {
+      "title": "ELEPHANT — hostless extragalactic transients",
+      "url": "https://doi.org/10.1051/0004-6361/202450535"
+    },
+    {
+      "title": "SAGUI — segmentation of multiband galaxy images",
+      "url": "https://doi.org/10.1093/mnras/stag1062"
+    }
   ],
   "project_links": [
-    {"label": "All COIN projects", "url": "https://cosmostatistics-initiative.org/projects/"},
-    {"label": "Mentoring", "url": "people.html"},
-    {"label": "Scientific organisations", "url": "about.html#service-title"}
+    {
+      "label": "All COIN projects",
+      "url": "https://cosmostatistics-initiative.org/projects/"
+    },
+    {
+      "label": "People & Teaching",
+      "url": "people.html"
+    },
+    {
+      "label": "Scientific organisations",
+      "url": "about.html#service-title"
+    }
+  ],
+  "branches": [
+    {
+      "field": "Cosmology",
+      "title": "What can cluster counts tell us?",
+      "result": "Ishida et al. (2015) compared simulated and observed catalogues to infer cosmological parameters.",
+      "links": [
+        {
+          "label": "COSMOABC",
+          "url": "https://doi.org/10.1016/j.ascom.2015.09.001"
+        },
+        {
+          "label": "Software",
+          "url": "software.html#cosmoabc"
+        }
+      ]
+    },
+    {
+      "field": "Milky Way",
+      "title": "Where are young stars forming?",
+      "result": "Kuhn et al. (2021) assembled about 120,000 candidate young stellar objects. The catalogue helped trace an unusual structure in Sagittarius.",
+      "links": [
+        {
+          "label": "SPICY catalogue",
+          "url": "https://doi.org/10.3847/1538-4365/abe465"
+        },
+        {
+          "label": "Sagittarius arm",
+          "url": "https://doi.org/10.1051/0004-6361/202141198"
+        }
+      ]
+    },
+    {
+      "field": "Transient sky",
+      "title": "Which transients have no visible host?",
+      "result": "Pessi et al. (2024) developed ELEPHANT to identify alerts with no apparent host galaxy.",
+      "links": [
+        {
+          "label": "ELEPHANT",
+          "url": "https://doi.org/10.1051/0004-6361/202450535"
+        },
+        {
+          "label": "Software",
+          "url": "software.html#elephant"
+        }
+      ]
+    },
+    {
+      "field": "Resolved galaxies",
+      "title": "How do we group the light in a JWST image?",
+      "result": "In de Souza et al. (2026), Andressa Wille and I worked with collaborators to extend spectral grouping to multiband images.",
+      "links": [
+        {
+          "label": "SAGUI",
+          "url": "https://doi.org/10.1093/mnras/stag1062"
+        },
+        {
+          "label": "Software",
+          "url": "software.html#sagui"
+        },
+        {
+          "label": "People",
+          "url": "people.html"
+        }
+      ]
+    }
   ]
 }

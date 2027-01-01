@@ -7,80 +7,133 @@ from public_site import ROOT, config_text, local_path, public_files
 
 
 class PublicCopyTests(unittest.TestCase):
-    def test_approved_home_opening_and_selection(self):
-        home = (ROOT / 'index.html').read_text()
-        opening = re.search(r'<section\b[^>]*class="[^"]*home-opening[^"]*".*?</section>', home, re.S).group()
-        self.assertNotIn('class="intro"', opening)
-        self.assertNotIn('class="appointments"', opening)
-        self.assertIn('class="identity-role">Astrophysicist</p>', opening)
-        self.assertIn('home-nebula-contours.jpg', opening)
-        self.assertIn('I am an astrophysicist working across astronomy, statistics, mathematics and computation.', opening)
-        self.assertIn('I founded the Cosmostatistics Initiative (COIN)', opening)
-        self.assertIn('<cite>Bayesian Models for Astrophysical Data</cite>', opening)
-        introduction = re.search(r'<section\b[^>]*class="home-introduction grid".*?</section>', home, re.S).group()
-        self.assertIn('I have always been drawn to the places where one way of seeing the world becomes another.', introduction)
-        self.assertIn('I study what astronomical observations can distinguish when information is incomplete', introduction)
-        self.assertIn('what structure in the data are our usual methods failing to see?', introduction)
-        self.assertNotIn('About me', introduction)
-        css = (ROOT / 'styles.css').read_text()
-        self.assertIn('.home-outlook{font:italic 400 clamp(', css)
-        self.assertIn('.home-introduction-copy{grid-row:auto;max-width:100%;font-size:18px;line-height:1.55}', css)
-        self.assertIn('Spectra as ordered geometric objects', home)
-        self.assertIn('https://doi.org/10.1016/j.ecolind.2025.113961', home)
-        self.assertIn('All 140 scholarly works', home)
+    def test_approved_home_and_scientific_figure(self):
+        home = (ROOT / "index.html").read_text()
+        self.assertIn("sagui-segmentation-mosaic.png",home)
+        self.assertIn("Recent work",home)
+        self.assertIn("Explore the Galaxy Atlas",(ROOT / "software.html").read_text())
+        self.assertIn("programme.html",home)
+        self.assertIn("All 142 scholarly works",home)
+        self.assertIn("Chair of the ISI",home)
+        self.assertIn("home-nebula-contours.jpg",home)
+        self.assertIn("Voronoi binning",(ROOT / "contributions.html").read_text())
 
-    def test_home_folio_order_and_assets(self):
+    def test_art_fiction_and_experiment(self):
+        import json
         home = (ROOT / 'index.html').read_text()
-        expected = ['home', 'introduction', 'milky-way', 'capivara', 'spectropath', 'bayesian-models']
-        positions = [home.index(f'id="{anchor}"') for anchor in expected]
-        self.assertEqual(positions, sorted(positions))
-        self.assertLess(home.index('id="bayesian-models"'), home.index('>COIN · 2014—</h2>'))
-        writing = home.index('>Writing</h2>')
-        elsewhere = home.index('>Ecology</h2>')
-        ending = home.index('<nav class="object-section grid">')
-        self.assertLess(writing, elsewhere)
-        self.assertLess(elsewhere, ending)
-        for old_layout in ('home-domain-index', 'mark-strip', 'home-personal'):
-            self.assertNotIn(old_layout, home)
-        self.assertIn('COIN · 2014—', home)
-        for asset in ('milky-way-sagittarius-arm-pia24576.jpg', 'capivara-segmentation.png', 'spectropath-toy-case.png',
-                      'book-cover-bayesian-models.jpg', 'coin-2024.png', 'beyond-the-rainbow-cover.jpg'):
-            self.assertIn(asset, home)
-        self.assertIn('A break in the Milky Way’s Sagittarius Arm', home)
-        self.assertIn('NASA/JPL-Caltech · PIA24576', home)
-        self.assertIn('https://www.jpl.nasa.gov/images/pia24576-a-break-in-the-milky-ways-sagittarius-arm/', home)
-        css = (ROOT / 'styles.css').read_text()
-        self.assertNotIn('EB Garamond', css)
-        self.assertNotIn('concept-', css)
-        self.assertIn('.home-opening .identity{', css)
-        self.assertIn('.exceptional{font:400 36px/1.15 var(--serif)}', css)
+        bio = json.loads((ROOT/'content/home.json').read_text())
+        self.assertEqual(home.count(bio['statement']),1)
+        self.assertIn('href="writing.html">Writing</a>',home.split('</header>')[0])
+        self.assertIn('id="writing"',home)
+        writing = (ROOT / 'writing.html').read_text()
+        self.assertIn('id="city-dial"',writing)
+        for work in json.loads((ROOT/'content/writing.json').read_text())['works']:
+            self.assertIn(work['title'],writing)
+            self.assertIn(work['url'],writing)
+        for name in ['index.html','research.html','programme.html']:
+            page = (ROOT/name).read_text()
+            self.assertIn('href="line-profiles.html"',page)
+            self.assertNotIn('d3.v5.',page)
+        files = public_files()
+        self.assertTrue({'line-profiles.js','line-profiles.html','assets/vendor/d3.v5.9.2.min.js'} <= files)
 
-    def test_home_uses_supplied_decorative_vocabulary(self):
+    def test_comparison_and_programme_navigation(self):
+        import json
         home = (ROOT / 'index.html').read_text()
-        self.assertNotIn('class="home-contour"', home)
-        css = (ROOT / 'styles.css').read_text()
-        assets = (
-            'rio-coast-field.png', 'coral-orbits.png', 'paper-field.png',
-            'ordered-wave.png', 'isophote-contours.png',
-        )
-        for asset in assets:
-            self.assertIn(f"assets/images/decorative/{asset}", css)
-            self.assertTrue((ROOT / 'assets' / 'images' / 'decorative' / asset).is_file())
-        self.assertNotIn('clip-path:', css[css.index('/* Home frontispiece */'):css.index('/* Archive openings')])
-        self.assertNotIn('border-radius:52%', css)
-        self.assertIn('.home-page #milky-way>figure{grid-column:2/span 4!important}', css)
-        self.assertIn('.home-page #bayesian-models::before{width:1150px;height:865px', css)
-        self.assertNotIn('.home-page .coin-section::before{width:', css)
+        data = json.loads((ROOT / 'content/home.json').read_text())
+        programme = json.loads((ROOT / 'content/programme.json').read_text())
+        page = (ROOT / 'programme.html').read_text()
+        people = (ROOT / 'people.html').read_text()
+        for scope in ('webb', 'hubble'):
+            image = data['observation'][scope]
+            self.assertTrue((ROOT / image).is_file())
+            self.assertIn(image, people)
+        self.assertNotIn(data['observation']['webb'],home)
+        self.assertNotIn(data['observation']['hubble'],home)
+        self.assertNotIn('data-compare',home)
+        self.assertIn('data-rotation',home)
+        self.assertIn('<dialog id="compare"', people)
+        self.assertIn('type="range"', people)
+        contributions = json.loads((ROOT / 'content/contributions.json').read_text())
+        self.assertEqual([item['year'][:4] for item in contributions['items'][:5]], ['2026']*5)
+        self.assertEqual(sum(len(g['sections']) for g in programme['groups']),16)
+        self.assertEqual(programme['groups'][0]['sections'][0]['id'],'line-profiles')
+        for item in data['features']:
+            self.assertIn(item['url'],home)
+            self.assertIn('2026',item['label'])
+        self.assertIn(data['observation']['credit'], people)
+        for group in programme['groups']:
+            self.assertIn('programme.html#' + group['slug'], home)
+            self.assertIn('id="' + group['slug'] + '"', page)
+            self.assertIn(group['diagram']+'.svg', home)
+
+    def test_illustrated_gallery_and_titles(self):
+        import json
+        home = (ROOT / 'index.html').read_text()
+        gallery = json.loads((ROOT/'content/home.json').read_text())['gallery']
+        self.assertEqual(len(gallery),4)
+        for plate in gallery:
+            asset = 'assets/images/observatory/'+plate['slug']+'.webp'
+            self.assertTrue((ROOT/asset).is_file())
+            self.assertIn(asset,home)
+            self.assertIn(plate['url'],home)
+        self.assertIn('Pause gallery',home)
+        self.assertIn('Previous illustration',home)
+        self.assertIn('Next illustration',home)
+
+    def test_programme_evidence(self):
+        import json
+        topics=json.loads((ROOT/'content/programme.json').read_text())
+        by_id={x['id']:x for g in topics['groups'] for x in g['sections']}
+        self.assertNotIn('deSouza2026radialpaths', by_id['models']['examples'])
+        self.assertIn('deSouza_2025',by_id['models']['examples'])
+        self.assertIn('deSouzaBunk2026spectropath',by_id['line-profiles']['examples'])
+        for t in by_id.values():
+            self.assertNotIn('?',t['title'])
+            self.assertTrue(t['examples'])
+            self.assertTrue(set(t['examples']).issubset(t['records']))
+            self.assertTrue(t['paragraphs'])
+
+    def test_depth_relief_uses_paired_synthetic_examples(self):
+        page = (ROOT / 'programme.html').read_text()
+        self.assertIn('Synthetic example', page)
+        for count in (1,2):
+            asset = f'assets/images/observatory/radial-depth-{count}.webp'
+            self.assertTrue((ROOT / asset).is_file())
+            self.assertIn(asset, page)
+            self.assertIn(f'data-centres="{count}"',page)
+
+    def test_programme_connects_publications(self):
+        import json
+        page=(ROOT / "programme.html").read_text()
+        archive=(ROOT / "publications.html").read_text()
+        data=json.loads((ROOT / "content/programme.json").read_text())
+        self.assertEqual(len(data["groups"]),4)
+        for group in data["groups"]:
+            for item in group["sections"]:
+                self.assertIn('id="'+item["id"]+'"',page)
+                self.assertIn('publications.html?topic='+item["id"],page)
+                self.assertIn('value="'+item["id"]+'"',archive)
+        self.assertNotIn('data-topics=""',archive)
+
+    def test_home_makes_room_for_scientific_programme(self):
+        page=(ROOT / "index.html").read_text()
+        for link in ("people.html","contributions.html","writing.html","programme.html","assets/cv/cv.pdf","contact.html"):
+            self.assertIn('href="'+link+'"',page)
+        self.assertIn('Open AMADA',(ROOT / 'software.html').read_text())
+        self.assertIn('From a master’s project',(ROOT / 'people.html').read_text())
+        self.assertIn('I have always been drawn',(ROOT / 'about.html').read_text())
 
     def test_research_opening_order_and_scientific_corrections(self):
         research = (ROOT / 'research.html').read_text()
-        self.assertIn('Astronomy asks us to reconstruct causes from systems we cannot manipulate and histories we cannot replay.', research)
-        self.assertIn('when observations distinguish between physical explanations', research)
+        self.assertIn('Astronomy asks us to reconstruct causes', research)
+        self.assertIn('Path signatures of spectral lines', research)
+        self.assertNotIn('class="question-pair grid"', research)
         self.assertNotIn('class="research-jumps"', research)
         self.assertNotIn('class="recurring-index"', research)
         self.assertRegex(research, r'<span>Recent</span>\s*<i[^>]*></i>\s*<span>Early</span>')
-        expected = ['current-work', 'incomplete-calibration', 'representation-completion',
-                    'spectropath', 'radialpaths', 'resolved-current', 'resolved-galaxies',
+        expected = ['current-work',
+                    'spectropath', 'radialpaths', 'resolved-current', 'jplus', 'resolved-galaxies',
                     'galaxy-populations', 'milky-way', 'transients', 'survey-calibration',
                     'nuclear-astrophysics', 'probability-models', 'cosmology',
                     'first-stars', 'cosmic-magnetism']
@@ -93,7 +146,7 @@ class PublicCopyTests(unittest.TestCase):
 
     def test_research_folio_is_static_and_uses_existing_figures(self):
         research = (ROOT / 'research.html').read_text()
-        self.assertEqual(len(re.findall(r'<article\b', research)), 15)
+        self.assertEqual(len(re.findall(r'<article\b', research)), 14)
         self.assertEqual(len(re.findall(r'<figure\b', research)), 7)
         for asset in ('spectropath-toy-case.png', 'radialpaths-multicentre-construction.png',
                       'capivara-segmentation.png', 'milky-way.png', 'book-cover-bayesian-models.jpg',
@@ -108,7 +161,8 @@ class PublicCopyTests(unittest.TestCase):
 
     def test_writing_attribution_and_exact_excerpt(self):
         excerpt = 'The hour arrives.<br>Rain has passed.<br>The air is cool and shimmering with ions.'
-        for name in ('index.html', 'writing.html'):
+        self.assertIn(excerpt, (ROOT / "index.html").read_text())
+        for name in ('writing.html',):
             text = (ROOT / name).read_text()
             # A no-wrap span may control line breaking without changing the excerpt.
             text = re.sub(r'</?span\b[^>]*>', '', text)
@@ -125,12 +179,12 @@ class PublicCopyTests(unittest.TestCase):
     def test_coin_content_is_static_and_leadership_remains_on_about(self):
         coin = (ROOT / 'coin.html').read_text()
         self.assertIn('COIN is co-led by Emille E. O. Ishida, Alberto Krone-Martins and me.', coin)
-        self.assertIn('The first residence', coin)
+        self.assertIn('From Lisbon to COSMOABC', coin)
         self.assertNotIn('data-site-list="leadership"', coin)
         about = (ROOT / 'about.html').read_text()
-        for role in ('Founder and Co-Chair', 'Vice-President for Development', '2016–2023', '2021–present', '>Member</p>'):
+        for role in ('Founder and Co-Chair', 'Vice-President for Development', '2016–2023', 'Current', '>Chair</p>'):
             self.assertIn(role, about)
-        self.assertNotIn('>Chair</p>', about)
+        self.assertNotIn('>Member</p>', about)
 
     def test_required_banned_phrases(self):
         for phrase in ("127.0.0.1", "localhost", "authored-atlas", "internal review", "typography comparison"):
@@ -144,7 +198,7 @@ class PublicCopyTests(unittest.TestCase):
         self.assertIn(appointment_rows(about_data['appointments']), about)
         self.assertRegex(about, r'<h1 class="label slot"[^>]*id="about-title">Bio</h1>')
         self.assertIn('<title>Bio — Rafael S. de Souza</title>', about)
-        self.assertIn('I am an astrophysicist whose work moves between astronomy, statistics, mathematics and computation.', about)
+        self.assertIn(about_data['opening']['biography'][0], about)
         self.assertIn('id="career"', about)
         self.assertIn('id="created-title"', about)
         self.assertIn('id="service-title"', about)
@@ -157,7 +211,7 @@ class PublicCopyTests(unittest.TestCase):
         current = re.search(r'<section class="archive-section bio-current".*?</section>', about, re.S).group()
         self.assertNotIn('Senior Lecturer', current)
         self.assertNotIn('>Visiting Professor</p>', current)
-        self.assertNotIn('chair the Astrostatistics Special Interest Group', about)
+        self.assertIn('chair the Astrostatistics Special Interest Group', about)
         self.assertEqual(about.count('class="archive-record grid appointment"'), 8)
         self.assertEqual(about.count('class="current-record grid"'), 5)
         self.assertEqual(about.count('class="archive-record grid recognition-record"') + about.count('class="recognition-book grid"'), 8)
@@ -178,8 +232,8 @@ class PublicCopyTests(unittest.TestCase):
         current = {(item['name'], item['role'], item['years']) for item in about_data['current']}
         self.assertIn(('University of Hertfordshire', 'Visiting Scholar', 'Current'), current)
         self.assertIn(('Federal University of Rio Grande do Sul', 'Visiting Scholar', '2025–present'), current)
-        self.assertIn(('ISI Astrostatistics Special Interest Group', 'Member', '2021–present'), current)
-        self.assertFalse(any(role in ('Senior Lecturer', 'Visiting Professor', 'Chair') for _, role, _ in current))
+        self.assertIn(('ISI Astrostatistics Special Interest Group', 'Chair', 'Current'), current)
+        self.assertFalse(any(role in ('Senior Lecturer', 'Visiting Professor') for _, role, _ in current))
 
         affiliations = {(item['institution'], item['role']) for item in profile_data['affiliations']}
         self.assertIn(('University of Hertfordshire', 'Visiting Scholar'), affiliations)
@@ -191,7 +245,7 @@ class PublicCopyTests(unittest.TestCase):
         self.assertIn(('Federal University of Rio Grande do Sul', 'Visiting Scholar', '2025–present'), positions)
 
         service = {(item['organisation'], item['role'], item.get('years')) for item in cv_data['service_outreach']}
-        self.assertIn(('ISI Astrostatistics Special Interest Group', 'Member', '2021–present'), service)
+        self.assertIn(('ISI Astrostatistics Special Interest Group', 'Chair', 'Current'), service)
         self.assertIn(('International Astrostatistics Association', 'Vice-President for Development', '2016–2023'), service)
 
     def test_software_headings_are_detectable(self):
@@ -215,9 +269,11 @@ class PublicCopyTests(unittest.TestCase):
 
     def test_public_inventory_has_no_development_pages(self):
         files = public_files()
-        self.assertEqual(len([name for name in files if name.endswith('.html')]), 20)
+        self.assertEqual(len([name for name in files if name.endswith('.html')]), 27)
         self.assertIn("amada/index.html", files)
         self.assertIn("harmonic-polygons/index.html", files)
+        for name in ("index.html", "programme.html", "research.html"):
+            self.assertNotIn("harmonic-polygons/", (ROOT/name).read_text())
         self.assertEqual(local_path("index.html", "harmonic-polygons/"), "harmonic-polygons/index.html")
         self.assertEqual(local_path("index.html", "amada/"), "amada/index.html")
         self.assertEqual(local_path("amada/index.html", "/"), "index.html")

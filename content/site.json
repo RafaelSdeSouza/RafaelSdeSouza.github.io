@@ -2,20 +2,83 @@
   "name": "Rafael S. de Souza",
   "canonical_root": "https://rafaelsdesouza.com.br",
   "navigation": [
-    {"label": "Research", "url": "research.html", "page": "research"},
-    {"label": "Publications", "url": "publications.html", "page": "publications"},
-    {"label": "Software", "url": "software.html", "page": "software"},
-    {"label": "COIN", "url": "coin.html", "page": "coin"},
-    {"label": "Mentoring", "url": "people.html", "page": "people"},
-    {"label": "Writing", "url": "writing.html", "page": "writing"},
-    {"label": "Bio", "url": "about.html", "page": "about"}
+    {
+      "label": "Research",
+      "url": "programme.html",
+      "page": "programme"
+    },
+    {
+      "label": "Publications",
+      "url": "publications.html",
+      "page": "publications"
+    },
+    {
+      "label": "Software",
+      "url": "software.html",
+      "page": "software"
+    },
+    {
+      "label": "People & Teaching",
+      "url": "people.html",
+      "page": "people"
+    },
+    {
+      "label": "COIN",
+      "url": "coin.html",
+      "page": "coin"
+    },
+    {
+      "label": "Writing",
+      "url": "writing.html",
+      "page": "writing"
+    },
+    {
+      "label": "Bio",
+      "url": "about.html",
+      "page": "about"
+    },
+    {
+      "label": "Contact",
+      "url": "contact.html",
+      "page": "contact"
+    }
   ],
   "footer_links": [
-    {"label": "CV", "url": "assets/cv/cv.pdf"},
-    {"label": "ADS", "profile_key": "ads"},
-    {"label": "ORCID", "profile_key": "orcid"},
-    {"label": "Google Scholar", "profile_key": "scholar"},
-    {"label": "GitHub", "profile_key": "github"},
-    {"label": "Contact", "url": "contact.html"}
+    {
+      "label": "Research archive",
+      "url": "research.html"
+    },
+    {
+      "label": "Selected work",
+      "url": "contributions.html"
+    },
+    {
+      "label": "Writing",
+      "url": "writing.html"
+    },
+    {
+      "label": "CV",
+      "url": "assets/cv/cv.pdf"
+    },
+    {
+      "label": "ADS",
+      "profile_key": "ads"
+    },
+    {
+      "label": "ORCID",
+      "profile_key": "orcid"
+    },
+    {
+      "label": "Google Scholar",
+      "profile_key": "scholar"
+    },
+    {
+      "label": "GitHub",
+      "profile_key": "github"
+    },
+    {
+      "label": "Contact",
+      "url": "contact.html"
+    }
   ]
 }

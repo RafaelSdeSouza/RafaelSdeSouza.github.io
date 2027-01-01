@@ -87,10 +87,8 @@ def validate_research(data: dict) -> None:
     source = "content/research.json"
     if not isinstance(data.get("opening"), list) or not data["opening"]:
         raise ContentError(f"{source}: opening must contain at least one paragraph")
-    questions = data.get("current_questions", [])
-    unique_ids(questions, source)
-    for item in questions:
-        required(item, ("title", "status", "body"), source, item["id"])
+    if data.get("current_questions"):
+        raise ContentError(f"{source}: unpublished projects must be kept out of public content")
     entries = [*data.get("current_work", []), *data.get("trajectory", [])]
     unique_ids(entries, source)
     for item in entries:
@@ -143,7 +141,7 @@ def validate_all(content_dir: Path = CONTENT) -> dict[str, int]:
     if len(mentoring) != 15:
         raise ContentError(f"content/people.json: expected 15 mentoring records, found {len(mentoring)}")
     for person in mentoring:
-        required(person, ("name", "degree", "status", "project"), "content/people.json", person.get("name", "record"))
+        required(person, ("name", "degree", "status"), "content/people.json", person.get("name", "record"))
         if not person.get("years") and person.get("start") in (None, ""):
             raise ContentError(f"content/people.json: {person['name']}: missing years or start")
         if person.get("url"):
@@ -172,11 +170,13 @@ def validate_all(content_dir: Path = CONTENT) -> dict[str, int]:
         if item.get("figure"):
             validate_asset(item["figure"].get("src"), "content/contributions.json", item["title"])
 
+    if software.get("development") or read_json("programme.json",content_dir).get("developing"):
+        raise ContentError("Only released projects belong in the public catalogue and programme.")
     projects = [project for group in ("published", "systems", "development") for project in software.get(group, [])]
-    if len(projects) != 25:
-        raise ContentError(f"content/software.json: expected 25 projects, found {len(projects)}")
+    if len(projects) != 24:
+        raise ContentError(f"content/software.json: expected 24 projects, found {len(projects)}")
     for project in projects:
-        required(project, ("name", "purpose", "problem", "status"), "content/software.json", project.get("name", "project"))
+        required(project, ("name", "purpose", "problem", "status", "getting_started_url", "tutorial_label"), "content/software.json", project.get("name", "project"))
         if project.get("year") not in (None, ""):
             try:
                 int(project["year"])
@@ -186,11 +186,22 @@ def validate_all(content_dir: Path = CONTENT) -> dict[str, int]:
                 ) from error
         validate_asset(project.get("logo"), "content/software.json", f"{project['name']} logo")
 
-    if len(publications) != 140:
-        raise ContentError(f"content/publications.json: expected 140 works, found {len(publications)}")
+    if len(publications) != 142:
+        raise ContentError(f"content/publications.json: expected 142 works, found {len(publications)}")
 
+    catalogue = {item['id'] for item in publications}
+    topics = [t for group in read_json('programme.json',content_dir)['groups'] for t in group['sections']]
+    unique_ids(topics,'content/programme.json')
+    assigned = set()
+    for topic in topics:
+        keys = set(topic['records'])
+        if not keys or not set(topic['examples']) <= keys or not keys <= catalogue:
+            raise ContentError("Check programme references for "+topic['id'])
+        assigned |= keys
+    if catalogue != assigned:
+        raise ContentError("Assign the following works to at least one research theme: "+str(catalogue-assigned))
     nav_labels = [item.get("label") for item in site.get("navigation", [])]
-    expected_nav = ["Research", "Publications", "Software", "COIN", "Mentoring", "Writing", "Bio"]
+    expected_nav = ['Research', 'Publications', 'Software', 'People & Teaching', 'COIN', 'Writing', 'Bio', 'Contact']
     if nav_labels != expected_nav:
         raise ContentError(f"content/site.json: primary navigation must be {expected_nav}")
     for item in site["navigation"]:

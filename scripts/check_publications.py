@@ -14,7 +14,7 @@ from bib_to_publications import build_publications
 ROOT = Path(__file__).resolve().parents[1]
 BIB_PATH = ROOT / "assets" / "cv" / "references.bib"
 JSON_PATH = ROOT / "content" / "publications.json"
-EXPECTED_COUNT = 140
+EXPECTED_COUNT = 142
 
 
 def normalized_doi(record: dict[str, object]) -> str:
@@ -40,6 +40,7 @@ def main() -> int:
     keys = {str(item["id"]) for item in publications}
     required_keys = {
         "deSouza2026radialpaths",
+        "2026arXiv261204422D", "2026arXiv261204423F",
         "deSouzaBunk2026spectropath",
         "deSouza_2026rnaasb",
         "deLima_2026",
@@ -88,9 +89,9 @@ def main() -> int:
         fail("content/publications.json is stale; regenerate it from references.bib")
 
     print("Publication reconciliation passed")
-    print("old unique scholarly works: 138")
+    print("old unique scholarly works: 140")
     print("newly added scholarly works: 2")
-    print("final unique scholarly works: 140")
+    print("final unique scholarly works: 142")
     print("removed scholarly works: 0")
     return 0
 

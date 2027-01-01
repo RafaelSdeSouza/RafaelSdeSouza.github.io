@@ -1,0 +1,215 @@
+[
+  {
+    "repo": "COINtoolbox/crp8_segmentation",
+    "version": "9c4b884a2bc9759b68fa90cc813286b401184960",
+    "files": [
+      {
+        "path": "results/deliveries/sagui_n20_student_bundle/flux_per_region_mad_sky/SED_flux_wide_sagui10_mad_sky.csv",
+        "local": "sagui/SED_flux_wide_sagui10_mad_sky.csv",
+        "blob": "fc83524e463f71b454e2fe7a2b91ed158175df8d"
+      },
+      {
+        "path": "results/deliveries/sagui_n20_student_bundle/flux_per_region_mad_sky/SED_flux_wide_sagui11_mad_sky.csv",
+        "local": "sagui/SED_flux_wide_sagui11_mad_sky.csv",
+        "blob": "86da88a2d95b49cdd3925963a8a2e471b7efb691"
+      },
+      {
+        "path": "results/deliveries/sagui_n20_student_bundle/flux_per_region_mad_sky/SED_flux_wide_sagui1_2_3_mad_sky.csv",
+        "local": "sagui/SED_flux_wide_sagui1_2_3_mad_sky.csv",
+        "blob": "94652330a8b1c74d8445ba8516f8c401565811fa"
+      },
+      {
+        "path": "results/deliveries/sagui_n20_student_bundle/flux_per_region_mad_sky/SED_flux_wide_sagui4_mad_sky.csv",
+        "local": "sagui/SED_flux_wide_sagui4_mad_sky.csv",
+        "blob": "24d4f7a844e2d41c12af6537e56364d5c85b9d42"
+      },
+      {
+        "path": "results/deliveries/sagui_n20_student_bundle/flux_per_region_mad_sky/SED_flux_wide_sagui5_6_mad_sky.csv",
+        "local": "sagui/SED_flux_wide_sagui5_6_mad_sky.csv",
+        "blob": "0a46f2877242e91536b426b51940f38033942034"
+      },
+      {
+        "path": "results/deliveries/sagui_n20_student_bundle/flux_per_region_mad_sky/SED_flux_wide_sagui7_mad_sky.csv",
+        "local": "sagui/SED_flux_wide_sagui7_mad_sky.csv",
+        "blob": "71cfce5cbd37eee7187ab04daaf17aea64bb1b96"
+      },
+      {
+        "path": "results/deliveries/sagui_n20_student_bundle/flux_per_region_mad_sky/SED_flux_wide_sagui8_mad_sky.csv",
+        "local": "sagui/SED_flux_wide_sagui8_mad_sky.csv",
+        "blob": "86ada25ebc0d72ca75df46ccd493c2ae43c6acee"
+      },
+      {
+        "path": "results/deliveries/sagui_n20_student_bundle/flux_per_region_mad_sky/SED_flux_wide_sagui9_mad_sky.csv",
+        "local": "sagui/SED_flux_wide_sagui9_mad_sky.csv",
+        "blob": "0a488b0d70b9442ba8f1ac640773ce56d10ddf35"
+      },
+      {
+        "path": "results/deliveries/sagui_n20_student_bundle/segmentation_fits/sagui10.fits",
+        "local": "sagui/sagui10.fits",
+        "blob": "6940bb374fd31bc8a130bf73f35bcbad4cbf5422"
+      },
+      {
+        "path": "results/deliveries/sagui_n20_student_bundle/segmentation_fits/sagui11.fits",
+        "local": "sagui/sagui11.fits",
+        "blob": "da5c8885eac5021689a72beb977c60f7ac0f49fe"
+      },
+      {
+        "path": "results/deliveries/sagui_n20_student_bundle/segmentation_fits/sagui1_2_3.fits",
+        "local": "sagui/sagui1_2_3.fits",
+        "blob": "a751721140b3fe25d72f4edbae8ff1d01b8d57c0"
+      },
+      {
+        "path": "results/deliveries/sagui_n20_student_bundle/segmentation_fits/sagui4.fits",
+        "local": "sagui/sagui4.fits",
+        "blob": "1fdfb07e858e517345201468cfea8d7585784877"
+      },
+      {
+        "path": "results/deliveries/sagui_n20_student_bundle/segmentation_fits/sagui5_6.fits",
+        "local": "sagui/sagui5_6.fits",
+        "blob": "b7f5c1bcbf6a5f865832988c5af10e0ff5aaed5d"
+      },
+      {
+        "path": "results/deliveries/sagui_n20_student_bundle/segmentation_fits/sagui7.fits",
+        "local": "sagui/sagui7.fits",
+        "blob": "8dadc9390b8221cc121b4aa44f9277d0df4f0c6e"
+      },
+      {
+        "path": "results/deliveries/sagui_n20_student_bundle/segmentation_fits/sagui8.fits",
+        "local": "sagui/sagui8.fits",
+        "blob": "e0e3f58b76efb8fade369921e772d7378ef42f5b"
+      },
+      {
+        "path": "results/deliveries/sagui_n20_student_bundle/segmentation_fits/sagui9.fits",
+        "local": "sagui/sagui9.fits",
+        "blob": "1d1ef9ec28265a39cbb41cadc98cb47e1a43f5b0"
+      }
+    ]
+  },
+  {
+    "repo": "RafaelSdeSouza/capivara",
+    "version": "23c920d3066b18d01b0a0b067fec626d22d63cda",
+    "files": [
+      {
+        "path": "inst/atlas/objects/10214-9102.json",
+        "local": "capivara/10214-9102.json",
+        "blob": "b9814aa46465b0dc8a860c4b23281497b9dd062f"
+      },
+      {
+        "path": "inst/atlas/objects/10218-12703.json",
+        "local": "capivara/10218-12703.json",
+        "blob": "81d10c96204dc2f4ecb3b8a57db80aba27229773"
+      },
+      {
+        "path": "inst/atlas/objects/10221-6101.json",
+        "local": "capivara/10221-6101.json",
+        "blob": "0b9ac251d15444852ec222797036819b0f078546"
+      },
+      {
+        "path": "inst/atlas/objects/10503-12704.json",
+        "local": "capivara/10503-12704.json",
+        "blob": "efd9cd70fab04e8a90d6370d92437c63d8651b01"
+      },
+      {
+        "path": "inst/atlas/objects/11004-12701.json",
+        "local": "capivara/11004-12701.json",
+        "blob": "a015e23da1ebaabc650c78b99640b5fff4168a9a"
+      },
+      {
+        "path": "inst/atlas/objects/11006-12702.json",
+        "local": "capivara/11006-12702.json",
+        "blob": "016ab809c1ad0ecfa5bbd7d08afd8aa52befd4b5"
+      },
+      {
+        "path": "inst/atlas/objects/11014-3704.json",
+        "local": "capivara/11014-3704.json",
+        "blob": "8cee8851ae57121f55efd7ca09afbf6ace6becf4"
+      },
+      {
+        "path": "inst/atlas/objects/11830-6103.json",
+        "local": "capivara/11830-6103.json",
+        "blob": "c678a9f44f3adf43ef455953d0945e59de3cfe41"
+      },
+      {
+        "path": "inst/atlas/objects/11832-12704.json",
+        "local": "capivara/11832-12704.json",
+        "blob": "99d24ebf49f8afc9eaf03ceb76c4cd1bda246b2d"
+      },
+      {
+        "path": "inst/atlas/objects/11982-6104.json",
+        "local": "capivara/11982-6104.json",
+        "blob": "c7bdbd758fea90f6f6ae47fa2e6119239c3482f3"
+      },
+      {
+        "path": "inst/atlas/objects/12069-12704.json",
+        "local": "capivara/12069-12704.json",
+        "blob": "26f78316c17cbbc90bc24439f12199ae2708c6f7"
+      },
+      {
+        "path": "inst/atlas/objects/8333-12703.json",
+        "local": "capivara/8333-12703.json",
+        "blob": "21e5bf66ce1a4b4d8e883d8de6f0dc407c59d28e"
+      },
+      {
+        "path": "inst/atlas/objects/8602-12705.json",
+        "local": "capivara/8602-12705.json",
+        "blob": "59ff2acae88ed02ecf264463ce321bef987cdc3a"
+      },
+      {
+        "path": "inst/atlas/objects/8932-3701.json",
+        "local": "capivara/8932-3701.json",
+        "blob": "950958cda6f3be3ca8738fdf80a2fa8226265f3d"
+      },
+      {
+        "path": "inst/atlas/objects/9869-9102.json",
+        "local": "capivara/9869-9102.json",
+        "blob": "8a169f3b750858c38138649de0654a85ef5abba5"
+      },
+      {
+        "path": "inst/atlas/objects/collection.json",
+        "local": "capivara/collection.json",
+        "blob": "02ee46964eda89c94b669718a211624f6d0d8373"
+      }
+    ]
+  },
+  {
+    "repo": "RafaelSdeSouza/sagui",
+    "version": "56fd3ea776d7c00e056368498da9412bd58b84bb",
+    "files": [
+      {
+        "path": "outputs/website_sedfit/sagui8_region8_bagpipes_model_photometry.csv",
+        "local": "sagui/bagpipes.csv",
+        "blob": "1ec38e88f6f9a6add459950ff100b94d5c4acd34"
+      },
+      {
+        "path": "images/examples/target_snr/sagui10/sagui10_target_snr_candidates.csv",
+        "local": "sagui/snr_candidates.csv",
+        "blob": "e48723b8480cd32e1fa2a2ee8e3923c467bbce15"
+      },
+      {
+        "path": "images/examples/target_snr/sagui10/sagui10_target_snr_selection.csv",
+        "local": "sagui/snr_selection.csv",
+        "blob": "fc8f07558c55264e79081ee22e2e99177b0363a6"
+      },
+      {
+        "path": "images/examples/target_snr/sagui10/sagui10_target_snr_05.png",
+        "local": "sagui/snr_05.png",
+        "blob": "a4f813ef85fdc2226841877d290f57a7c5b94a0e"
+      },
+      {
+        "path": "images/examples/target_snr/sagui10/sagui10_target_snr_10.png",
+        "local": "sagui/snr_10.png",
+        "blob": "d7c4ed123748c991188026329fd6fd2b04fe4e0d"
+      },
+      {
+        "path": "images/examples/target_snr/sagui10/sagui10_target_snr_15.png",
+        "local": "sagui/snr_15.png",
+        "blob": "087ac3d7b6765e659fa10251f28e629e8c696aed"
+      },
+      {
+        "path": "images/examples/target_snr/sagui10/sagui10_target_snr_20.png",
+        "local": "sagui/snr_20.png",
+        "blob": "76bda2447f35bd5c2f13a48930948d3153ab08ff"
+      }
+    ]
+  }
+]

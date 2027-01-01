@@ -1,5 +1,75 @@
 [
   {
+    "id": "2026arXiv261204423F",
+    "year": 2026,
+    "month": 12,
+    "type": "paper",
+    "facets": [
+      "preprint"
+    ],
+    "bibtexType": "article",
+    "title": "J-Plus: Time Capsules Buried in Neighboring Gardens – II. The Stellar Populations of Globular Clusters in Nearby Late-Type Galaxies",
+    "authors": "Floriano, Pedro and Chies-Santos, Ana L. and Bonatto, Charles J. and dos Santos-Lopes, Pedro and Coelho, Paula and Caso, Juan P. and Pacheco, Thayse and Schweder-Souza, Nicholas and Niranjana, P. and Gutiérrez-Soto, L. A. and Canossa-Gosteinski, Marco A. and Machado-Pereira, Eduardo and de Souza, R. S. and Domínguez Sánchez, Helena and López-Sanjuan, C. and Vázquez Ramió, H. and Cenarro, A. J. and Marín-Franch, A. and Angulo, R. E. and Ederoclite, A. and Cristóbal-Hornillos, D. and Dupke, R. A. and Hernández-Monteagudo, C. and Moles, M. and Sodré, Jr., L. and Varela, J.",
+    "venue": "The Astrophysical Journal",
+    "publisher": "",
+    "volume": "",
+    "number": "",
+    "pages": "",
+    "eid": "",
+    "isbn": "",
+    "firstAuthor": false,
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.48550/arXiv.2612.04423"
+      },
+      {
+        "label": "ADS",
+        "url": "https://ui.adsabs.harvard.edu/abs/2026arXiv261204423F"
+      },
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2612.04423"
+      }
+    ],
+    "bibtex": "@ARTICLE{2026arXiv261204423F,\n       author = {{Floriano}, Pedro and {Chies-Santos}, Ana L. and {Bonatto}, Charles J. and {dos Santos-Lopes}, Pedro and {Coelho}, Paula and {Caso}, Juan P. and {Pacheco}, Thayse and {Schweder-Souza}, Nicholas and {Niranjana}, P. and {Guti{\\'e}rrez-Soto}, L.~A. and {Canossa-Gosteinski}, Marco A. and {Machado-Pereira}, Eduardo and {\\textbf{{de Souza}, R.~S.}} and {Dom{\\'i}nguez S{\\'a}nchez}, Helena and {L{\\'o}pez-Sanjuan}, C. and {V{\\'a}zquez Rami{\\'o}}, H. and {Cenarro}, A.~J. and {Mar{\\'i}n-Franch}, A. and {Angulo}, R.~E. and {Ederoclite}, A. and {Crist{\\'o}bal-Hornillos}, D. and {Dupke}, R.~A. and {Hern{\\'a}ndez-Monteagudo}, C. and {Moles}, M. and {Sodr{\\'e}}, Jr., L. and {Varela}, J.},\n        title = {{J-Plus}: Time Capsules Buried in Neighboring Gardens -- {II}. The Stellar Populations of Globular Clusters in Nearby Late-Type Galaxies},\n      journal = {The Astrophysical Journal},\n         year = {2026},\n        month = dec,\n         note = {Accepted for publication},\n          doi = {10.48550/arXiv.2612.04423},\narchivePrefix = {arXiv},\n       eprint = {2612.04423},\n primaryClass = {astro-ph.GA},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2026arXiv261204423F}\n}"
+  },
+  {
+    "id": "2026arXiv261204422D",
+    "year": 2026,
+    "month": 12,
+    "type": "paper",
+    "facets": [
+      "preprint"
+    ],
+    "bibtexType": "article",
+    "title": "J-PLUS: Time Capsules Buried in Neighboring Gardens – I. A Census of Globular Clusters in Nearby Late-Type Galaxies",
+    "authors": "dos Santos-Lopes, Pedro and Chies-Santos, Ana L. and Caso, Juan P. and Bonatto, Charles J. and Floriano, Pedro and Schweder-Souza, Nicholas and Pacheco, Thayse A. and de Souza, R. S. and Niranjana, P. and Coelho, Paula R. T. and Gutiérrez-Soto, L. A. and de Barbosa, Gabriel K. and Martínez-Delgado, David and Canossa-Gosteinski, Marco A. and Machado-Pereira, Eduardo and Klock-Miranda, Nicole Louise and da Silveira, Eduardo G. and López-Sanjuan, C. and Jiménez Teja, Yolanda and Lomelí-Núñez, L. and Alvarez-Candal, A. and Vázquez Ramió, H. and Cenarro, A. J. and Marín-Franch, A. and Angulo, R. E. and Ederoclite, A. and Cristóbal-Hornillos, D. and Dupke, R. A. and Hernández-Monteagudo, C. and Moles, M. and Sodré, Jr., L. and Varela, J.",
+    "venue": "The Astrophysical Journal",
+    "publisher": "",
+    "volume": "",
+    "number": "",
+    "pages": "",
+    "eid": "",
+    "isbn": "",
+    "firstAuthor": false,
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.48550/arXiv.2612.04422"
+      },
+      {
+        "label": "ADS",
+        "url": "https://ui.adsabs.harvard.edu/abs/2026arXiv261204422D"
+      },
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2612.04422"
+      }
+    ],
+    "bibtex": "@ARTICLE{2026arXiv261204422D,\n       author = {{dos Santos-Lopes}, Pedro and {Chies-Santos}, Ana L. and {Caso}, Juan P. and {Bonatto}, Charles J. and {Floriano}, Pedro and {Schweder-Souza}, Nicholas and {Pacheco}, Thayse A. and {\\textbf{{de Souza}, R.~S.}} and {Niranjana}, P. and {Coelho}, Paula R.~T. and {Guti{\\'e}rrez-Soto}, L.~A. and {de Barbosa}, Gabriel K. and {Mart{\\'i}nez-Delgado}, David and {Canossa-Gosteinski}, Marco A. and {Machado-Pereira}, Eduardo and {Klock-Miranda}, Nicole Louise and {da Silveira}, Eduardo G. and {L{\\'o}pez-Sanjuan}, C. and {Jim{\\'e}nez Teja}, Yolanda and {Lomel{\\'i}-N{\\'u}{\\~n}ez}, L. and {Alvarez-Candal}, A. and {V{\\'a}zquez Rami{\\'o}}, H. and {Cenarro}, A.~J. and {Mar{\\'i}n-Franch}, A. and {Angulo}, R.~E. and {Ederoclite}, A. and {Crist{\\'o}bal-Hornillos}, D. and {Dupke}, R.~A. and {Hern{\\'a}ndez-Monteagudo}, C. and {Moles}, M. and {Sodr{\\'e}}, Jr., L. and {Varela}, J.},\n        title = {{J-PLUS}: Time Capsules Buried in Neighboring Gardens -- {I}. A Census of Globular Clusters in Nearby Late-Type Galaxies},\n      journal = {The Astrophysical Journal},\n         year = {2026},\n        month = dec,\n         note = {Accepted for publication},\n          doi = {10.48550/arXiv.2612.04422},\narchivePrefix = {arXiv},\n       eprint = {2612.04422},\n primaryClass = {astro-ph.GA},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2026arXiv261204422D}\n}"
+  },
+  {
     "id": "deSouza2026radialpaths",
     "year": 2026,
     "month": 8,
@@ -125,8 +195,13 @@
     "eid": "",
     "isbn": "",
     "firstAuthor": false,
-    "links": [],
-    "bibtex": "@ARTICLE{2025arXiv251217644S,\n       author = {{Schweder-Souza}, Nicholas and {Chies-Santos}, Ana L. and {\\textbf{{de Souza}, R.~S.}} and {Dage}, Kristen C. and {Bonatto}, Charles J. and {Caso}, Juan P. and {Cantiello}, Michele and {dos Santos-Lopes}, Pedro and {Floriano}, Pedro and {Pacheco}, Thayse A. and {Rhode}, Katherine L. and {Barmby}, Pauline and {P.}, Niranjana and {Ordenes-Brice{\\~n}o}, Yasna and {Saifollahi}, Teymoor and {Machado}, Rubens E.~G. and {Gschwend}, Julia},\n        title = \"{The contribution of the color space in LSST-like photometry for the selection of extragalactic globular cluster candidates}\",\njournal = {ApJ},\n     keywords = {Astrophysics of Galaxies},\nyear = {2026},\nmonth = {jun},\npublisher = {The American Astronomical Society},\nvolume = {1005},\nnumber = {1},\npages = {96}\n}"
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.3847/1538-4357/ae7321"
+      }
+    ],
+    "bibtex": "@ARTICLE{2025arXiv251217644S,\n  doi = {10.3847/1538-4357/ae7321},\n       author = {{Schweder-Souza}, Nicholas and {Chies-Santos}, Ana L. and {\\textbf{{de Souza}, R.~S.}} and {Dage}, Kristen C. and {Bonatto}, Charles J. and {Caso}, Juan P. and {Cantiello}, Michele and {dos Santos-Lopes}, Pedro and {Floriano}, Pedro and {Pacheco}, Thayse A. and {Rhode}, Katherine L. and {Barmby}, Pauline and {P.}, Niranjana and {Ordenes-Brice{\\~n}o}, Yasna and {Saifollahi}, Teymoor and {Machado}, Rubens E.~G. and {Gschwend}, Julia},\n        title = \"{The contribution of the color space in LSST-like photometry for the selection of extragalactic globular cluster candidates}\",\njournal = {ApJ},\n     keywords = {Astrophysics of Galaxies},\nyear = {2026},\nmonth = {jun},\npublisher = {The American Astronomical Society},\nvolume = {1005},\nnumber = {1},\npages = {96}\n}"
   },
   {
     "id": "Wille_2026",
@@ -477,6 +552,10 @@
       {
         "label": "ADS",
         "url": "https://ui.adsabs.harvard.edu/abs/2025ascl.soft07023S"
+      },
+      {
+        "label": "ASCL",
+        "url": "https://ascl.net/2507.023"
       }
     ],
     "bibtex": "@software{2025ascl.soft07023S,\n       author = {{\\textbf{{de Souza}, R.~S.}} and {Dahmer-Hahn}, Luis G. and {Shen}, Shiyin and {Chies-Santos}, Ana L. and {Chen}, Mi and {Rahna}, P.~T. and {Coelho}, Paula and {Riffel}, Rog{\\'e}rio and {Ye}, Renhao and {Tahmasebzadeh}, Behzad},\n        title = \"{Capivara: Scalable spectral-based segmentation package}\",\n howpublished = {Astrophysics Source Code Library, record ascl:2507.023},\n         year = 2025,\n        month = jul,\n          eid = {ascl:2507.023},\narchivePrefix = {ascl},\n       eprint = {2507.023},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2025ascl.soft07023S},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}"
@@ -1192,6 +1271,10 @@
       {
         "label": "ADS",
         "url": "https://ui.adsabs.harvard.edu/abs/2024ascl.soft04005M"
+      },
+      {
+        "label": "ASCL",
+        "url": "https://ascl.net/2404.005"
       }
     ],
     "bibtex": "@software{2024ascl.soft04005M,\n       author = {{Mi}, Chen and {\\textbf{{de Souza}, R.~S.}} and {Xu}, Quanfeng and {Shen}, Shiyin and {Chies-Santos}, Ana L. and {Ye}, Renhao and {Canossa-Gosteinski}, Marco A. and {Cong}, Yanping},\n        title = \"{GalMOSS: GPU-accelerated galaxy surface brightness fitting via gradient descent}\",\n howpublished = {Astrophysics Source Code Library, record ascl:2404.005},\n         year = 2024,\n        month = apr,\n          eid = {ascl:2404.005},\narchivePrefix = {ascl},\n       eprint = {2404.005},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024ascl.soft04005M},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}"
@@ -1351,6 +1434,10 @@
       {
         "label": "ADS",
         "url": "https://ui.adsabs.harvard.edu/abs/2023ascl.soft06013Z"
+      },
+      {
+        "label": "ASCL",
+        "url": "https://ascl.net/2306.013"
       }
     ],
     "bibtex": "@software{2023ascl.soft06013Z,\n       author = {{Zhang}, Yikun and {de Souza}, Rafael S. and {Chen}, Yen-Chi},\n        title = \"{SCONCE-SCMS: Spherical and conic cosmic web finders with extended SCMS algorithms}\",\n     keywords = {Software},\n howpublished = {Astrophysics Source Code Library, record ascl:2306.013},\n         year = 2023,\n        month = jun,\n          eid = {ascl:2306.013},\n        pages = {ascl:2306.013},\narchivePrefix = {ascl},\n       eprint = {2306.013},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2023ascl.soft06013Z},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}"
@@ -1665,6 +1752,10 @@
       {
         "label": "ADS",
         "url": "https://ui.adsabs.harvard.edu/abs/2022ascl.soft08025C"
+      },
+      {
+        "label": "ASCL",
+        "url": "https://ascl.net/2208.025"
       }
     ],
     "bibtex": "@software{2022ascl.soft08025C,\n       author = {{Chen}, Pen and {\\textbf{{de Souza}, R.~S.}}},\n        title = \"{Yonder: Data denoising and reconstruction}\",\n     keywords = {Software},\n howpublished = {Astrophysics Source Code Library, record ascl:2208.025},\n         year = 2022,\n        month = aug,\n          eid = {ascl:2208.025},\n        pages = {ascl:2208.025},\narchivePrefix = {ascl},\n       eprint = {2208.025},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2022ascl.soft08025C},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}"
@@ -1692,6 +1783,10 @@
       {
         "label": "ADS",
         "url": "https://ui.adsabs.harvard.edu/abs/2022ascl.soft08002D"
+      },
+      {
+        "label": "ASCL",
+        "url": "https://ascl.net/2208.002"
       }
     ],
     "bibtex": "@software{2022ascl.soft08002D,\n       author = {\\textbf{{de Souza}, R.~S.} and X. Quanfeng and S. Shen and C. Peng and Z. Mu},\n        title = \"{qrpca: QR-based Principal Components Analysis}\",\n     keywords = {Software},\n howpublished = {Astrophysics Source Code Library, record ascl:2208.002},\n         year = 2022,\n        month = aug,\n          eid = {ascl:2208.002},\n        pages = {ascl:2208.002},\narchivePrefix = {ascl},\n       eprint = {2208.002},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2022ascl.soft08002D},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}"
@@ -3162,8 +3257,13 @@
     "eid": "",
     "isbn": "",
     "firstAuthor": true,
-    "links": [],
-    "bibtex": "@BOOKCHAPTER{Souza2016,\n  author = {{\\textbf{{de Souza}, R.~S.}} },\n  title = {Galáxias e astroestatística},\n  journal = {Planetaria},\n  volume = {3},\n  number = {12},\n  year = {2016},\n  issn = {2358-2251},\n  publisher = {Associação Brasileira de Planetários (ABP)}\n}"
+    "links": [
+      {
+        "label": "Archive",
+        "url": "https://planetarios.org.br/revista-planetaria/edicao-12/"
+      }
+    ],
+    "bibtex": "@BOOKCHAPTER{Souza2016,\n  archive = {https://planetarios.org.br/revista-planetaria/edicao-12/},\n  author = {{\\textbf{{de Souza}, R.~S.}} },\n  title = {Galáxias e astroestatística},\n  journal = {Planetaria},\n  volume = {3},\n  number = {12},\n  year = {2016},\n  issn = {2358-2251},\n  publisher = {Associação Brasileira de Planetários (ABP)}\n}"
   },
   {
     "id": "2015ascl.soft12009A",
@@ -3188,6 +3288,10 @@
       {
         "label": "ADS",
         "url": "http://adsabs.harvard.edu/abs/2015ascl.soft12009A"
+      },
+      {
+        "label": "ASCL",
+        "url": "https://ascl.net/1512.009"
       }
     ],
     "bibtex": "@software{2015ascl.soft12009A,\n   author = {{Aguena}, M. and {Busti}, V.~C. and {Camacho}, H. and {Sasdelli}, M. and \n\t{Ishida}, E.~E.~O. and {Vilalta}, R. and {Trindade}, A.~M.~M. and \n\t{Gieseke}, F. and \\textbf{{de Souza}, R.~S.} and {Fantaye}, Y.~T. and \n\t{Mazzali}, P.~A.},\n    title = \"{DRACULA: Dimensionality Reduction And Clustering for Unsupervised Learning in Astronomy}\",\n keywords = {Software},\nhowpublished = {Astrophysics Source Code Library},\n     year = 2015,\n    month = dec,\narchivePrefix = \"ascl\",\n   eprint = {1512.009},\n   adsurl = {http://adsabs.harvard.edu/abs/2015ascl.soft12009A},\n  adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}"
@@ -3355,6 +3459,10 @@
       {
         "label": "ADS",
         "url": "http://adsabs.harvard.edu/abs/2015ascl.soft05013I"
+      },
+      {
+        "label": "ASCL",
+        "url": "https://ascl.net/1505.013"
       }
     ],
     "bibtex": "@software{2015ascl.soft05013I,\n   author = {{Ishida}, E.~E.~O. and {Vitenti}, S.~D.~P. and {Penna-Lima}, M. and \n\t{Trindade}, A.~M. and {Cisewski}, J. and {M.} and \\textbf{{de Souza}, R.~S.} and \n\t{Cameron}, E. and {Busti}, V.~C.},\n    title = \"{cosmoabc: Likelihood-free inference for cosmology}\",\n keywords = {Software},\nhowpublished = {Astrophysics Source Code Library},\n     year = 2015,\n    month = may,\narchivePrefix = \"ascl\",\n   eprint = {1505.013},\n   adsurl = {http://adsabs.harvard.edu/abs/2015ascl.soft05013I},\n  adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}"
@@ -3444,6 +3552,10 @@
       {
         "label": "ADS",
         "url": "http://adsabs.harvard.edu/abs/2015ascl.soft03006D"
+      },
+      {
+        "label": "ASCL",
+        "url": "https://ascl.net/1503.006"
       }
     ],
     "bibtex": "@software{2015ascl.soft03006D,\n   author = {\\textbf{{de Souza}, R.~S.} and {Ciardi}, B.},\n    title = \"{AMADA: Analysis of Multidimensional Astronomical DAtasets}\",\n keywords = {Software},\nhowpublished = {Astrophysics Source Code Library},\n     year = 2015,\n    month = mar,\narchivePrefix = \"ascl\",\n   eprint = {1503.006},\n   adsurl = {http://adsabs.harvard.edu/abs/2015ascl.soft03006D},\n  adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}"
@@ -3533,8 +3645,17 @@
     "eid": "",
     "isbn": "",
     "firstAuthor": true,
-    "links": [],
-    "bibtex": "@software{2014ascl.soft08018D,\n   author = {\\textbf{{de Souza}, R.~S.} and {Elliott}, J. and {Krone-Martins}, A. and \n\t{Ishida}, E.~E.~O. and {Hilbe}, J. and {Cameron}, E.},\n    title = \"{CosmoPhotoz: Photometric redshift estimation using generalized linear models}\",\n keywords = {Software},\nhowpublished = {Astrophysics Source Code Library},\n     year = 2014,\n    month = aug,\narchivePrefix = \"ascl\",\n   eprint = {1408.018}\n}"
+    "links": [
+      {
+        "label": "ADS",
+        "url": "https://ui.adsabs.harvard.edu/abs/2014ascl.soft08018D"
+      },
+      {
+        "label": "ASCL",
+        "url": "https://ascl.net/1408.018"
+      }
+    ],
+    "bibtex": "@software{2014ascl.soft08018D,\n  adsurl = {https://ui.adsabs.harvard.edu/abs/2014ascl.soft08018D},\n   author = {\\textbf{{de Souza}, R.~S.} and {Elliott}, J. and {Krone-Martins}, A. and \n\t{Ishida}, E.~E.~O. and {Hilbe}, J. and {Cameron}, E.},\n    title = \"{CosmoPhotoz: Photometric redshift estimation using generalized linear models}\",\n keywords = {Software},\nhowpublished = {Astrophysics Source Code Library},\n     year = 2014,\n    month = aug,\narchivePrefix = \"ascl\",\n   eprint = {1408.018}\n}"
   },
   {
     "id": "2014MNRAS.440..240D",

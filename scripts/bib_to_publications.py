@@ -219,6 +219,8 @@ def links_for(fields: dict[str, str]) -> list[dict[str, str]]:
     eprint = clean_latex(fields.get("eprint", ""))
     if eprint and archive_prefix == "arxiv":
         add("arXiv", f"https://arxiv.org/abs/{eprint}")
+    if eprint and archive_prefix == "ascl":
+        add("ASCL", f"https://ascl.net/{eprint}")
 
     for field, label in (
         ("repository", "Repository"),
@@ -236,10 +238,11 @@ def links_for(fields: dict[str, str]) -> list[dict[str, str]]:
 def record_facets(entry_type: str, fields: dict[str, str]) -> list[str]:
     base = TYPE_MAP.get(entry_type, entry_type)
     journal = clean_latex(fields.get("journal", "")).lower()
-    facets = ["preprint" if base == "paper" and "arxiv" in journal else base]
+    pending = base == "paper" and ("arxiv" in journal or ("accepted for publication" in fields.get("note", "").lower() and fields.get("eprint")))
+    facets = ["preprint" if pending else base]
     keywords = [clean_latex(item).lower() for item in fields.get("keywords", "").split(",")]
     for keyword in keywords:
-        if keyword == "paper" and base == "paper" and "arxiv" in journal:
+        if keyword == "paper" and pending:
             continue
         if keyword in {"paper", "preprint", "software", "report", "proceeding", "chapter", "book", "catalogue"}:
             if keyword not in facets:

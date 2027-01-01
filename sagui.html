@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAGUI · Photometry by region — Rafael S. de Souza</title>
+<meta name="description" content="Select a region to see its light through the NIRCam filters. Compare two regions to see where their colours differ.">
+<meta property="og:title" content="SAGUI · Photometry by region">
+<meta property="og:description" content="Select a region to see its light through the NIRCam filters. Compare two regions to see where their colours differ.">
+<meta property="og:url" content="https://rafaelsdesouza.com.br/sagui.html">
+<link rel="canonical" href="https://rafaelsdesouza.com.br/sagui.html">
+<link rel="icon" href="assets/images/favicon.png">
+<link rel="stylesheet" href="styles.css?v=20270101-3">
+<link rel="stylesheet" href="galaxies.css?v=20270101-3">
+<script defer src="script.js?v=20270101-3"></script>
+<script defer src="assets/vendor/d3.v5.9.2.min.js"></script>
+<script defer src="galaxies.js?v=20270101-3"></script>
+</head>
+<body data-page="sagui">
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- generated:site-header:start -->
+<!-- GENERATED FROM content/site.json. DO NOT EDIT DIRECTLY. -->
+<header class="site-header frame grid">
+<a class="slot site-name" style="--col:1;--span:3;--tcol:1;--tspan:3;--mcol:1;--mspan:3" href="index.html" aria-label="Rafael S. de Souza, home"><img src="assets/images/favicon.png" alt="" width="48" height="48"><span>Rafael S. de Souza</span></a>
+<button class="slot nav-toggle" style="--col:12;--span:1;--tcol:8;--tspan:1;--mcol:4;--mspan:1" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav class="slot site-nav" style="--col:6;--span:7;--tcol:4;--tspan:5;--mcol:1;--mspan:4" id="site-nav" aria-label="Primary"><a href="programme.html" aria-current="page">Research</a><a href="publications.html">Publications</a><a href="software.html">Software</a><a href="people.html">People &amp; Teaching</a><a href="coin.html">COIN</a><a href="writing.html">Writing</a><a href="about.html">Bio</a><a href="contact.html">Contact</a></nav>
+</header>
+<!-- generated:site-header:end -->
+<main id="main" class="frame gl">
+<header class="gl-heading"><div><p class="kicker">JWST · JADES GOODS–South</p><h1>SAGUI</h1></div>
+ <div><p>Select a region to see its light through the NIRCam filters. Compare two regions to see where their colours differ.</p><nav aria-label="Related work"><a href="https://doi.org/10.1093/mnras/stag1062">Read the paper</a><a href="#threshold">Change the S/N target</a><a class="lab-guide" href="https://rafaelsdesouza.com.br/sagui/articles/getting-started.html">Tutorial</a><a href="https://github.com/RafaelSdeSouza/sagui">Code</a></nav></div>
+</header>
+<section aria-label="Photometry by region" id="workspace">
+<p id="gl-status" role="status">Loading the regional measurements…</p>
+<noscript>Turn on JavaScript to select regions, or <a href="https://github.com/COINtoolbox/crp8_segmentation/tree/9c4b884a2bc9759b68fa90cc813286b401184960/results/deliveries/sagui_n20_student_bundle">open the source data</a>.</noscript>
+<div id="explore" hidden>
+<div class="gl-tools">
+ <label class="gl-field">Field<select id="field"></select></label>
+ <label class="gl-field">Region<select id="region"></select></label>
+ <label class="gl-field">Compare with<select id="gl-compare"></select></label>
+ <label class="gl-field">Flux density<select id="unit"><option value="sum">Region total</option><option value="mean">Per pixel</option></select></label>
+ <button id="reset">Reset</button>
+</div>
+<div class="gl-pair">
+ <figure class="gl-left">
+  <div class="gl-meta"><h2 id="map-title"></h2><span id="meta"></span></div>
+  <div id="map"></div>
+  <figcaption id="map-info" aria-live="polite"></figcaption>
+ </figure>
+ <figure class="gl-right">
+  <div class="gl-meta"><h2>Spectral energy distribution</h2><label class="gl-check" id="model-label"><input type="checkbox" id="model" checked> Bagpipes model</label></div>
+  <div id="graph"></div>
+  <div id="readout"></div>
+  <figcaption id="plot-info"></figcaption>
+ </figure>
+</div>
+<nav class="gl-links" aria-label="Explore and save"><a id="download" download>Download CSV</a><button id="share">Copy view link</button>
+<a href="#methods">Data and methods</a></nav>
+</div></section>
+<section class="gl-roster" hidden><h2>All eight JADES fields</h2><div id="gallery"></div></section>
+<section id="threshold" class="gl-secondary">
+ <div><p class="kicker">SAGUI-10 · Signal to noise</p><h2>Trading detail for signal</h2>
+ <p>Set the minimum signal-to-noise ratio you want in every region. Of the nine partitions we tested, the map shows the one with the most regions that still meets your target.</p>
+ <div class="gl-choice gl-targets" role="group" aria-label="Target minimum signal-to-noise ratio"><button data-target="5" aria-pressed="true">S/N 5</button><button data-target="10" aria-pressed="false">S/N 10</button><button data-target="15" aria-pressed="false">S/N 15</button><button data-target="20" aria-pressed="false">S/N 20</button></div>
+ <p id="target-info" aria-live="polite"></p>
+ <p class="gl-minor">These four maps come from a separate run on the PSF-matched SAGUI-10 cube. The regional S/N is integrated over 11 bands. The script uses a flux-over-√N fallback for missing uncertainties.</p><a class="gl-source" href="https://github.com/RafaelSdeSouza/sagui/tree/56fd3ea776d7c00e056368498da9412bd58b84bb/images/examples/target_snr/sagui10">Maps and selection tables</a></div>
+ <figure><img id="target-img" src="assets/galaxies/snr_05.png" width="1200" height="1200" alt="SAGUI-10 partition at a target S/N of 5" loading="lazy"></figure>
+ </section>
+<section class="gl-notes" id="methods"><div><h2>Data and methods</h2>
+<nav><a id="original" href="https://github.com/COINtoolbox/crp8_segmentation/tree/9c4b884a2bc9759b68fa90cc813286b401184960/results/deliveries/sagui_n20_student_bundle">Original map</a><a href="https://github.com/COINtoolbox/crp8_segmentation/tree/9c4b884a2bc9759b68fa90cc813286b401184960/results/deliveries/sagui_n20_student_bundle">COIN data release</a><a href="https://github.com/RafaelSdeSouza/sagui">SAGUI code</a></nav></div>
+<div><p>We grouped pixels with similar spectral energy distributions in images matched to a common point spread function. For each region we then summed the flux densities in the original images. The eight fields cover eleven galaxies, with 20 regions per field and 8 to 14 bands. The map uses the region IDs in the COIN FITS files. A colour identifies a group within one field.</p>
+ <p>The bars show the sky-based uncertainties in the released MAD tables. Lines between filters guide the eye. The model diamonds are available only for SAGUI-8, region 8. They show the Bagpipes photometry at fixed redshift 0.6222. That example added a 6% systematic term in quadrature for fitting. The bars retain the original sky errors. The residual is the measured flux minus the model, divided by the uncertainty used in that fit.</p>
+ <p><a href="https://github.com/RafaelSdeSouza/sagui/blob/56fd3ea776d7c00e056368498da9412bd58b84bb/outputs/website_sedfit/sagui8_region8_bagpipes_model_photometry.csv">Model photometry</a> · <a href="https://github.com/RafaelSdeSouza/sagui/blob/56fd3ea776d7c00e056368498da9412bd58b84bb/images/examples/sagui8_region8_bagpipes_sedfit.png">Original fit figure</a></p></div></section>
+<nav class="gl-next" aria-label="More interactive research">
+ <a href="capivara.html">CAPIVARA spectra</a>
+ <a href="radialpaths.html">RadialPaths</a><a href="spectropath.html">spectropath in MaNGA</a>
+ <a href="line-profiles.html">Spectral line experiment</a><a href="programme.html#galaxies">Research Programme</a></nav>
+</main>
+<!-- generated:site-footer:start -->
+<!-- GENERATED FROM content/site.json. DO NOT EDIT DIRECTLY. -->
+<footer class="site-footer frame grid">
+<p class="slot" style="--col:1;--span:3;--tcol:1;--tspan:3;--mcol:1;--mspan:4">Rafael S. de Souza</p>
+<nav class="slot link-line" style="--col:7;--span:6;--tcol:4;--tspan:5;--mcol:1;--mspan:4" aria-label="Scholarly profiles"><a href="research.html">Research archive</a><a href="contributions.html">Selected work</a><a href="writing.html">Writing</a><a href="assets/cv/cv.pdf">CV</a><a href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0001-7207-4584&amp;sort=date%20desc%2C%20bibcode%20desc&amp;p_=0">ADS</a><a href="https://orcid.org/0000-0001-7207-4584">ORCID</a><a href="https://scholar.google.com/citations?view_op=search_authors&amp;mauthors=Rafael+S.+de+Souza">Google Scholar</a><a href="https://github.com/RafaelSdeSouza">GitHub</a><a href="contact.html">Contact</a></nav>
+</footer>
+<!-- generated:site-footer:end -->
+</body></html>

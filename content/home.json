@@ -2,22 +2,31 @@
   "identity": {
     "name": "Rafael S. de Souza",
     "role": "Astrophysicist",
-    "biography": "I am an astrophysicist working across astronomy, statistics, mathematics and computation. My work spans galaxy structure, spatially resolved spectroscopy, statistical inference and scientific representations. I founded the Cosmostatistics Initiative (COIN), have held international leadership roles in astrostatistics, and co-authored the award-winning Bayesian Models for Astrophysical Data.",
-    "cited_titles": ["Bayesian Models for Astrophysical Data"],
+    "biography": "I develop statistical methods for astrophysics. I use the shapes of spectral lines to study gas in motion, the colours of galaxies to map their structure and their positions to trace the cosmic web.",
     "links": [
-      {"label": "Research", "url": "research.html"},
-      {"label": "Publications", "url": "publications.html"},
-      {"label": "CV", "url": "assets/cv/cv.pdf"},
-      {"label": "Open AMADA", "url": "amada/"}
+      {
+        "label": "Research Programme",
+        "url": "programme.html"
+      },
+      {
+        "label": "Selected work",
+        "url": "contributions.html"
+      },
+      {
+        "label": "CV (PDF)",
+        "url": "assets/cv/cv.pdf"
+      },
+      {
+        "label": "Contact",
+        "url": "contact.html"
+      }
     ],
+    "leadership": "Founder of COIN · Chair of the ISI Astrostatistics SIG",
+    "field": "Astrophysics & Astrostatistics",
     "art": {
       "src": "assets/images/backgrounds/home-nebula-contours.jpg",
       "alt": "Astronomical artwork with nebular contours in teal and ochre"
     }
-  },
-  "introduction": {
-    "statement": "I have always been drawn to the places where one way of seeing the world becomes another.",
-    "body": "I study what astronomical observations can distinguish when information is incomplete, selectively sampled, compressed, or structured across wavelength and position. Much of my work begins with a simple question: what structure in the data are our usual methods failing to see?"
   },
   "research_objects": [
     {
@@ -47,7 +56,7 @@
       "metadata": "CAPIVARA · Fig. 2",
       "figure": {
         "src": "assets/images/research/capivara-segmentation.png",
-        "alt": "Five MaNGA galaxies and their spectral segmentation maps",
+        "alt": "Five SDSS galaxies above their MaNGA maps. CAPIVARA groups similar spectra in the middle row. Voronoi binning groups nearby pixels in the bottom row.",
         "width": 1040,
         "height": 561
       },
@@ -83,26 +92,112 @@
     "cover_width": 494,
     "cover_height": 648,
     "links": [
-      {"label": "Selected Contributions", "url": "contributions.html"},
-      {"label": "All {publication_count} scholarly works", "url": "publications.html"}
+      {
+        "label": "Selected Contributions",
+        "url": "contributions.html"
+      },
+      {
+        "label": "All {publication_count} scholarly works",
+        "url": "publications.html"
+      }
     ]
   },
   "coin": {
     "label": "COIN · 2014—",
-    "body": "I founded the Cosmostatistics Initiative in 2014. At its residences, small groups live and work together on astronomical and statistical problems.",
+    "body": "I founded COIN in 2014. At our research residences, astronomers, statisticians and computer scientists live and work together on a handful of problems, from the first sketch to a paper or a piece of software.",
     "url": "coin.html"
   },
-  "featured_writing_id": "beyond-the-rainbow",
-  "elsewhere": {
-    "label": "Ecology",
-    "body": "We compared a 1936 forest map with later maps to study the expansion of invasive black locust and native forests in Italian municipalities.",
-    "citation": "Sitzia et al. (2025), Ecological Indicators 178, 113961",
-    "url": "https://doi.org/10.1016/j.ecolind.2025.113961"
+  "study": {
+    "label": "SAGUI  /  MNRAS 2026",
+    "title": "Mapping galaxies by their colours",
+    "body": "SAGUI groups pixels by the way their light varies across filters. We applied it to eleven galaxies in JADES. In the four we compared with Voronoi binning, pixels within each SAGUI region had more similar spectral energy distributions.",
+    "links": [
+      {
+        "url": "sagui.html",
+        "label": "Explore SAGUI photometry"
+      },
+      {
+        "url": "https://rafaelsdesouza.com.br/sagui/articles/getting-started.html",
+        "label": "SAGUI tutorial"
+      },
+      {
+        "label": "MNRAS paper",
+        "url": "https://doi.org/10.1093/mnras/stag1062"
+      },
+      {
+        "label": "SAGUI code",
+        "url": "https://github.com/RafaelSdeSouza/sagui"
+      },
+      {
+        "label": "Fit regional SEDs",
+        "url": "https://github.com/RafaelSdeSouza/saguiSED"
+      }
+    ],
+    "figure": {
+      "src": "assets/images/research/sagui-segmentation-mosaic.png",
+      "width": 4200,
+      "height": 2800,
+      "alt": "Six SAGUI segmentation maps of galaxies, showing central regions, companions and spiral structure in different colours.",
+      "caption": "Six examples from de Souza et al. (2026). Each colour labels a region within its own map."
+    }
   },
-  "end_links": [
-    {"label": "Software", "url": "software.html"},
-    {"label": "Mentoring", "url": "people.html"},
-    {"label": "Selected Contributions", "url": "contributions.html"},
-    {"label": "All {publication_count} scholarly works", "url": "publications.html"}
-  ]
+  "features": [
+    {
+      "label": "RadialPaths  /  2026 arXiv preprint",
+      "title": "Radial profiles with several centres",
+      "body": "I developed RadialPaths for irregular galaxies. It measures distance inside the observed outline and records which centre each point is closest to.",
+      "url": "research.html#radialpaths"
+    },
+    {
+      "label": "spectropath  /  2026 arXiv preprint",
+      "title": "The shape of an emission line",
+      "body": "Severin Bunk and I trace a line from blue to red. Its path distinguishes shoulders and double peaks even when two profiles have similar widths.",
+      "url": "research.html#spectropath"
+    },
+    {
+      "label": "J-PLUS  /  2026 arXiv preprints",
+      "title": "Globular clusters in nearby galaxies",
+      "body": "I contributed to the J-PLUS census led by Pedro dos Santos-Lopes and the study led by Pedro Floriano of how filter choice affects the metallicities we infer.",
+      "url": "contributions.html#jplus"
+    }
+  ],
+  "observation": {
+    "object": "NGC 628",
+    "source": "https://svs.gsfc.nasa.gov/31290/",
+    "credit": "NASA, ESA, CSA, STScI, PHANGS Team, Janice Lee (STScI), Thomas Williams (Oxford)",
+    "webb": "assets/images/observatory/ngc628-webb.webp",
+    "hubble": "assets/images/observatory/ngc628-hubble.webp"
+  },
+  "gallery": [
+    {
+      "slug": "sagui",
+      "label": "SAGUI",
+      "title": "Multiband galaxy structure",
+      "url": "#sagui",
+      "alt": "Blue stellar associations and amber dust lanes in a synthetic spiral galaxy."
+    },
+    {
+      "slug": "radialpaths",
+      "label": "RadialPaths · arXiv preprint",
+      "title": "Two centres, one boundary",
+      "url": "radialpaths.html",
+      "alt": "Two luminous peaks and their radial contours within one irregular footprint."
+    },
+    {
+      "slug": "spectropath",
+      "label": "spectropath · arXiv preprint",
+      "title": "The geometry of spectral lines",
+      "url": "spectropath.html",
+      "alt": "A family of synthetic line profiles with changing shoulders and double peaks."
+    },
+    {
+      "slug": "sconce",
+      "label": "SCONCE",
+      "title": "Filaments of the cosmic web",
+      "url": "sconce.html",
+      "alt": "A simulated web of filaments converging on bright, dense nodes."
+    }
+  ],
+  "statement": "I have always been drawn to the places where one way of seeing the world becomes another.",
+  "featured_writing_id": "beyond-the-rainbow"
 }

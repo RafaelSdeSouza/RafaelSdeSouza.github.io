@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAPIVARA · Spectra by region — Rafael S. de Souza</title>
+<meta name="description" content="Select a region to see its spectrum. Compare the light from two parts of a galaxy, then zoom in on an emission line.">
+<meta property="og:title" content="CAPIVARA · Spectra by region">
+<meta property="og:description" content="Select a region to see its spectrum. Compare the light from two parts of a galaxy, then zoom in on an emission line.">
+<meta property="og:url" content="https://rafaelsdesouza.com.br/capivara.html">
+<link rel="canonical" href="https://rafaelsdesouza.com.br/capivara.html">
+<link rel="icon" href="assets/images/favicon.png">
+<link rel="stylesheet" href="styles.css?v=20270101-3">
+<link rel="stylesheet" href="galaxies.css?v=20270101-3">
+<script defer src="script.js?v=20270101-3"></script>
+<script defer src="assets/vendor/d3.v5.9.2.min.js"></script>
+<script defer src="galaxies.js?v=20270101-3"></script>
+</head>
+<body data-page="capivara">
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- generated:site-header:start -->
+<!-- GENERATED FROM content/site.json. DO NOT EDIT DIRECTLY. -->
+<header class="site-header frame grid">
+<a class="slot site-name" style="--col:1;--span:3;--tcol:1;--tspan:3;--mcol:1;--mspan:3" href="index.html" aria-label="Rafael S. de Souza, home"><img src="assets/images/favicon.png" alt="" width="48" height="48"><span>Rafael S. de Souza</span></a>
+<button class="slot nav-toggle" style="--col:12;--span:1;--tcol:8;--tspan:1;--mcol:4;--mspan:1" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav class="slot site-nav" style="--col:6;--span:7;--tcol:4;--tspan:5;--mcol:1;--mspan:4" id="site-nav" aria-label="Primary"><a href="programme.html" aria-current="page">Research</a><a href="publications.html">Publications</a><a href="software.html">Software</a><a href="people.html">People &amp; Teaching</a><a href="coin.html">COIN</a><a href="writing.html">Writing</a><a href="about.html">Bio</a><a href="contact.html">Contact</a></nav>
+</header>
+<!-- generated:site-header:end -->
+<main id="main" class="frame gl">
+<header class="gl-heading"><div><p class="kicker">SDSS-IV · MaNGA DR17</p><h1>CAPIVARA</h1></div>
+ <div><p>Select a region to see its spectrum. Compare the light from two parts of a galaxy, then zoom in on an emission line.</p><nav aria-label="Related work"><a href="https://doi.org/10.1093/mnras/staf688">Read the paper</a><a href="#comparison">Compare with Voronoi binning</a><a class="lab-guide" href="https://rafaelsdesouza.com.br/capivara/articles/getting-started.html">Tutorial</a><a href="https://github.com/RafaelSdeSouza/capivara">Code</a></nav></div>
+</header>
+<section aria-label="Spectra by region" id="workspace">
+<p id="gl-status" role="status">Loading the regional measurements…</p>
+<noscript>Turn on JavaScript to select regions, or <a href="https://github.com/RafaelSdeSouza/capivara/tree/23c920d3066b18d01b0a0b067fec626d22d63cda/inst/atlas/objects">open the source data</a>.</noscript>
+<div id="explore" hidden>
+<div class="gl-tools">
+ <label class="gl-field">MaNGA galaxy<select id="field"></select></label>
+ <label class="gl-field">Region<select id="region"></select></label>
+ <label class="gl-field">Compare with<select id="gl-compare"></select></label>
+ <label class="gl-field">Flux density<select id="unit"><option value="sum">Region total</option><option value="mean">Per spaxel</option></select></label>
+ <button id="reset">Reset</button>
+</div>
+<div class="gl-pair">
+ <figure class="gl-left">
+  <div class="gl-meta"><h2 id="map-title"></h2><span id="meta"></span></div>
+  <div id="map"></div>
+  <figcaption id="map-info" aria-live="polite"></figcaption>
+ </figure>
+ <figure class="gl-right">
+  <div class="gl-meta"><h2>Observed spectrum</h2><div id="windows" class="gl-choice" role="group" aria-label="Wavelength interval">
+  <button data-window="all" aria-pressed="true">Full range</button><button data-window="ha" aria-pressed="false">Hα</button><button data-window="o3" aria-pressed="false">[O III]</button></div></div>
+  <div id="graph"></div>
+  <div id="readout"></div>
+  <figcaption id="plot-info"></figcaption>
+ </figure>
+</div>
+<nav class="gl-links" aria-label="Explore and save"><a id="download" download>Download CSV</a><button id="share">Copy view link</button>
+<a href="#methods">Data and methods</a></nav>
+</div></section>
+<section class="gl-roster" hidden><h2>The MaNGA sample</h2><div id="gallery"></div></section>
+<section id="comparison" class="gl-secondary gl-compare">
+ <div><p class="kicker">MNRAS 2025 · Figure 2</p><h2>Two ways to divide a galaxy</h2>
+ <p>CAPIVARA groups similar spectra, even across separated locations. Adaptive Voronoi binning combines neighbouring positions to reach a target signal-to-noise ratio. <span id="panel-note">Look at the band across the centre of 10224-6104.</span></p>
+ <label class="gl-field">Galaxy in the paper<select id="paper-field">
+ <option>7443-12703</option><option>8135-12701</option><option>8443-6102</option><option selected>10224-6104</option><option>11749-12701</option></select></label>
+ <p class="gl-minor">The five galaxies in this figure are a different sample from the 15 atlas objects above. Colours identify bins independently in each panel.</p>
+ <a class="gl-source" href="assets/images/research/capivara-segmentation.png">Open the complete figure</a></div>
+ <figure id="paper-strip" aria-live="polite"><img src="assets/images/research/capivara-segmentation.png" alt="Five SDSS galaxies and their CAPIVARA and Voronoi partitions"></figure></section>
+<section class="gl-notes" id="methods"><div><h2>Data and methods</h2>
+<nav><a id="original" href="https://github.com/RafaelSdeSouza/capivara/tree/23c920d3066b18d01b0a0b067fec626d22d63cda/inst/atlas/objects">Atlas record</a><a href="https://github.com/RafaelSdeSouza/capivara/tree/23c920d3066b18d01b0a0b067fec626d22d63cda/inst/atlas/objects">All atlas data</a><a href="https://github.com/RafaelSdeSouza/capivara">CAPIVARA code</a></nav></div>
+<div><p>CAPIVARA groups spatial pixels (spaxels) by spectral similarity. These maps come from the iFUN release of the CAPIVARA Galaxy Atlas. Each has eight regions. The colours identify groups in the selected galaxy. A group may include disconnected patches of sky.</p>
+ <p>Each value sums the same set of spaxels. A channel is blank if any member fails the quality mask. Shading shows ±1σ from the spatial covariance-adjusted variance. Covariance between wavelengths is unavailable. Per-spaxel values divide the sum and its error by region size.</p>
+ <p>These are observed vacuum wavelengths at 1 Å spacing. The line guides use the catalogue redshift and <a href="https://classic.sdss.org/dr7/algorithms/linestable.php">SDSS vacuum wavelengths</a>. They indicate expected positions, without fitting a velocity or removing instrumental broadening. </p></div></section>
+<nav class="gl-next" aria-label="More interactive research">
+ <a href="sagui.html">SAGUI photometry</a>
+ <a href="radialpaths.html">RadialPaths</a><a href="spectropath.html">spectropath in MaNGA</a>
+ <a href="line-profiles.html">Spectral line experiment</a><a href="programme.html#galaxies">Research Programme</a></nav>
+</main>
+<!-- generated:site-footer:start -->
+<!-- GENERATED FROM content/site.json. DO NOT EDIT DIRECTLY. -->
+<footer class="site-footer frame grid">
+<p class="slot" style="--col:1;--span:3;--tcol:1;--tspan:3;--mcol:1;--mspan:4">Rafael S. de Souza</p>
+<nav class="slot link-line" style="--col:7;--span:6;--tcol:4;--tspan:5;--mcol:1;--mspan:4" aria-label="Scholarly profiles"><a href="research.html">Research archive</a><a href="contributions.html">Selected work</a><a href="writing.html">Writing</a><a href="assets/cv/cv.pdf">CV</a><a href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0001-7207-4584&amp;sort=date%20desc%2C%20bibcode%20desc&amp;p_=0">ADS</a><a href="https://orcid.org/0000-0001-7207-4584">ORCID</a><a href="https://scholar.google.com/citations?view_op=search_authors&amp;mauthors=Rafael+S.+de+Souza">Google Scholar</a><a href="https://github.com/RafaelSdeSouza">GitHub</a><a href="contact.html">Contact</a></nav>
+</footer>
+<!-- generated:site-footer:end -->
+</body></html>

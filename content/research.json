@@ -1,29 +1,18 @@
 {
   "opening": [
     "Astronomy asks us to reconstruct causes from systems we cannot manipulate and histories we cannot replay.",
-    "I want to know when observations distinguish between physical explanations—and when the distinction has instead been supplied by the assumptions we bring to the data."
-  ],
-  "current_questions": [
-    {
-      "id": "incomplete-calibration",
-      "title": "Inference beyond observed support",
-      "status": "In development",
-      "body": ["When the target population occupies regions absent from the calibration sample, reweighting can alter the mixture only within observed support. I am studying which population quantities remain bounded under explicit restrictions on the missing conditional law and how those bounds change when limited information about the unobserved population is introduced."]
-    },
-    {
-      "id": "representation-completion",
-      "title": "What the representation leaves behind",
-      "status": "In development",
-      "body": ["A representation learned for reconstruction or prediction may discard variation needed to estimate a physical parameter. The experiments separate losses introduced by the representation from errors introduced by the downstream estimator, testing whether the retained coordinates support physical measurements beyond the task used for training."]
-    }
+    "I want to know when observations distinguish between physical explanations and when that distinction comes from the assumptions we bring to the data."
   ],
   "current_work": [
     {
       "id": "spectropath",
       "layout": "scientific-plate",
-      "metadata": "Preprint and released package · 2026",
-      "title": "Spectra as ordered geometric objects",
-      "body": ["spectropath represents a spectral line as an ordered path in velocity–flux space. In synthetic tests, its descriptors distinguish profiles with similar widths and low-order moments. Applied to MaNGA Hα spectra, they identify spatially coherent regions of similar line morphology."],
+      "metadata": "arXiv preprint · 2026",
+      "title": "Path signatures of spectral lines",
+      "body": [
+        "Severin Bunk and I developed spectropath to describe where the flux in a spectral line lies along the velocity axis. Two synthetic profiles can agree in width and low-order moments yet differ in the order of their peaks and shoulders. Our path descriptors distinguish these cases.",
+        "We grouped Hα profiles from individual spatial elements in MaNGA. The groups occupied coherent regions in the galaxies. When we stacked their spectra, the velocity patterns broadly agreed with the survey velocity fields, which the clustering had never seen."
+      ],
       "figure": {
         "src": "assets/images/research/spectropath-toy-case.png",
         "href": "assets/images/research/spectropath-toy-case.png",
@@ -34,17 +23,41 @@
         "caption": "Normalised line profiles, line widths and shape coordinates in the spectropath toy case."
       },
       "links": [
-        {"label": "Preprint", "url": "https://arxiv.org/abs/2606.27432"},
-        {"label": "Documentation", "url": "https://rafaelsdesouza.com.br/spectropath/"},
-        {"label": "GitHub", "url": "https://github.com/RafaelSdeSouza/spectropath"}
+        {
+          "url": "spectropath.html",
+          "label": "Compare MaNGA velocity maps"
+        },
+        {
+          "url": "https://rafaelsdesouza.com.br/spectropath/python.html",
+          "label": "spectropath tutorial"
+        },
+        {
+          "label": "Try the line experiment",
+          "url": "line-profiles.html"
+        },
+        {
+          "label": "arXiv preprint",
+          "url": "https://arxiv.org/abs/2606.27432"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://rafaelsdesouza.com.br/spectropath/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/RafaelSdeSouza/spectropath"
+        }
       ]
     },
     {
       "id": "radialpaths",
       "layout": "object-left",
-      "metadata": "Preprint and released package · 2026",
-      "title": "Radial structure beyond a single centre",
-      "body": ["In a multi-centred source, the radial location assigned to a feature depends on the chosen centre. RadialPaths measures distance through the source footprint and retains each position’s centre assignment. In two JADES DR2 systems, the F277W profiles remained stable under modest footprint changes and one-pixel shifts of the centres."],
+      "metadata": "arXiv preprint · 2026",
+      "title": "Radial coordinates in multi-centred galaxies",
+      "body": [
+        "In an elongated tail, a point can be close to the edge of the galaxy yet only partway along the tail. RadialPaths uses two coordinates to distinguish these situations. One measures position between the nearest centre and the boundary. The other measures progress away from that centre relative to its full extent.",
+        "In two JADES DR2 systems, modest changes to the outline and one-pixel shifts of the centres had little effect on the F277W profiles."
+      ],
       "figure": {
         "src": "assets/images/research/radialpaths-multicentre-construction.png",
         "href": "assets/images/research/radialpaths-multicentre-construction.png",
@@ -55,72 +68,189 @@
         "caption": "Centre assignments, relative depth and radial profiles for circular, irregular and multi-centred sources. RadialPaths, Fig. 1."
       },
       "links": [
-        {"label": "Preprint", "url": "https://arxiv.org/abs/2608.26326"},
-        {"label": "Documentation", "url": "https://rafaelsdesouza.com.br/radialpaths/"},
-        {"label": "GitHub", "url": "https://github.com/RafaelSdeSouza/radialpaths"}
+        {
+          "url": "radialpaths.html",
+          "label": "Explore JADES radial profiles"
+        },
+        {
+          "url": "https://rafaelsdesouza.com.br/radialpaths/tutorial/",
+          "label": "RadialPaths tutorial"
+        },
+        {
+          "label": "Compare one and two centres",
+          "url": "programme.html#depth"
+        },
+        {
+          "label": "arXiv preprint",
+          "url": "https://arxiv.org/abs/2608.26326"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://rafaelsdesouza.com.br/radialpaths/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/RafaelSdeSouza/radialpaths"
+        }
       ]
     },
     {
       "id": "resolved-current",
       "layout": "compact",
-      "metadata": "Published methods; extensions in development",
-      "title": "Coherent structure in resolved galaxies",
-      "body": ["Moving from individual galaxies to larger IFU and multiband samples tests whether spectro-spatial segmentation recovers comparable stellar populations and emission-line regions. The tests examine CAPIVARA and SAGUI under these conditions and compare spatially regularised spectral decompositions with changes in the observed spectra and galactic structure."],
-      "links": [{"label": "CAPIVARA and resolved galaxies", "url": "#resolved-galaxies", "class": "direct-link"}]
+      "metadata": "MNRAS · 2026",
+      "title": "SAGUI segmentation of multiband images",
+      "body": [
+        "We used a multiscale transform to find structure in galaxy images, then grouped pixels with similar spectral energy distributions. Each region supplies a set of fluxes and uncertainties for subsequent stellar population modelling.",
+        "We tested SAGUI on eleven galaxies in JADES GOODS–South. In the four cases compared with Voronoi binning, the spectral energy distributions within a SAGUI region were more similar to one another."
+      ],
+      "links": [
+        {
+          "url": "sagui.html",
+          "label": "Explore SAGUI photometry"
+        },
+        {
+          "url": "https://rafaelsdesouza.com.br/sagui/articles/getting-started.html",
+          "label": "SAGUI tutorial"
+        },
+        {
+          "label": "Segmentation maps",
+          "url": "index.html#sagui"
+        },
+        {
+          "label": "MNRAS paper",
+          "url": "https://doi.org/10.1093/mnras/stag1062"
+        },
+        {
+          "label": "SAGUI code",
+          "url": "https://github.com/RafaelSdeSouza/sagui"
+        },
+        {
+          "label": "Fit regional SEDs",
+          "url": "https://github.com/RafaelSdeSouza/saguiSED"
+        },
+        {
+          "label": "CAPIVARA and resolved galaxies",
+          "url": "#resolved-galaxies"
+        }
+      ]
+    },
+    {
+      "id": "jplus",
+      "title": "The J-PLUS globular cluster census",
+      "metadata": "arXiv preprints · 2026",
+      "layout": "compact",
+      "body": [
+        "I contributed to two J-PLUS studies of globular clusters around nearby late-type galaxies. Pedro dos Santos-Lopes led the search for globular cluster candidates in twelve bands. Pedro Floriano led the analysis of their ages and metallicities.",
+        "Combining J-PLUS and Euclid data for NGC 2403 revealed a dependence on filter choice. Broad bands preferentially traced the metal-poor tail of the cluster distribution and narrow bands the metal-rich end."
+      ],
+      "links": [
+        {
+          "label": "Census · Paper I",
+          "url": "https://arxiv.org/abs/2612.04422"
+        },
+        {
+          "label": "Stellar populations · Paper II",
+          "url": "https://arxiv.org/abs/2612.04423"
+        }
+      ]
     }
   ],
   "trajectory": [
     {
       "id": "resolved-galaxies",
       "layout": "scientific-plate",
-      "metadata": "2025",
-      "title": "From pixels to coherent physical regions",
+      "metadata": "2019–2025",
+      "title": "CAPIVARA and integral-field spectroscopy",
       "body": [
-        "Independent spaxel fits ignore spatial coherence, while bins constructed only to reach a target signal-to-noise ratio need not follow changes in the continuum or emission lines.",
-        "Spatial models reconstructed IFU fields while accounting for dependence between neighbouring locations. CAPIVARA grouped spaxels by spectral similarity and returned the groups to their positions in the galaxy. In five MaNGA systems, it recovered regions coherent in continuum and emission-line properties without imposing a bulge–disc decomposition. SAGUI extended the same spectro-spatial principle to multiband images."
+        "In CALIFA and PISCO data, we reconstructed fields of physical properties by modelling the dependence between neighbouring positions. CAPIVARA approaches a different task. It groups spatial elements by their spectra, then maps the groups back onto the galaxy.",
+        "In five MaNGA galaxies, this procedure identified regions with similar continua and emission lines without specifying a bulge or disc in advance.",
+        "SpectralUnmix tackles the complementary problem of representing a collection of spectra as weighted sums of non-negative components."
       ],
       "figure": {
         "src": "assets/images/research/capivara-segmentation.png",
         "href": "assets/images/research/capivara-segmentation.png",
         "aria_label": "View full-size CAPIVARA segmentation figure",
-        "alt": "Five MaNGA galaxy images above their spectral segmentation maps",
+        "alt": "Five SDSS galaxies above their MaNGA maps. CAPIVARA groups similar spectra in the middle row. Voronoi binning groups nearby pixels in the bottom row.",
         "width": 1040,
         "height": 561,
-        "caption": "Galaxy images and segmentation maps from de Souza et al. (2025), Fig. 2.",
-        "caption_link": {"label": "CAPIVARA paper", "url": "https://doi.org/10.1093/mnras/staf688"}
+        "caption": "Five SDSS galaxies (top), with MaNGA regions grouped by spectral similarity using CAPIVARA (middle) and by Voronoi binning (bottom). Colours label groups within each map. de Souza et al. (2025), Fig. 2.",
+        "caption_link": {
+          "label": "CAPIVARA paper",
+          "url": "https://doi.org/10.1093/mnras/staf688"
+        }
       },
       "links": [
-        {"label": "Spatial field reconstruction", "url": "https://doi.org/10.1093/mnras/sty2881"},
-        {"label": "CAPIVARA", "url": "https://doi.org/10.1093/mnras/staf688"},
-        {"label": "SAGUI", "url": "https://doi.org/10.1093/mnras/stag1062"},
-        {"label": "SpectralUnmix", "url": "https://doi.org/10.3847/2515-5172/ae5107"}
+        {
+          "url": "capivara.html",
+          "label": "Explore CAPIVARA spectra"
+        },
+        {
+          "url": "https://rafaelsdesouza.com.br/capivara/articles/getting-started.html",
+          "label": "CAPIVARA tutorial"
+        },
+        {
+          "label": "CAPIVARA",
+          "url": "https://doi.org/10.1093/mnras/staf688"
+        },
+        {
+          "label": "Spatial field reconstruction",
+          "url": "https://doi.org/10.1093/mnras/sty2881"
+        },
+        {
+          "label": "Galaxy Atlas",
+          "url": "https://rafaelsdesouza.com.br/capivara/atlas/gallery.html"
+        },
+        {
+          "label": "SpectralUnmix",
+          "url": "https://doi.org/10.3847/2515-5172/ae5107"
+        }
       ]
     },
     {
       "id": "galaxy-populations",
       "layout": "quiet",
       "metadata": "",
-      "title": "Galaxy populations across mass and environment",
+      "title": "Galaxy environments and stellar populations",
       "body": [
-        "A Bayesian negative-binomial model separated the expected number of globular clusters from excess count variation. Studies of nuclear star clusters found stellar mass to be the principal predictor of nucleation, with environment contributing a secondary effect. J-PLUS imaging expanded the globular-cluster candidate sample around the M81 group.",
-        "Ultraviolet-bright red-sequence galaxies were compared across redshift and stellar mass. In jellyfish galaxies, resolved spectral modelling measured how star formation and stellar populations vary with mass and stripping intensity."
+        "Studies of nuclear star clusters in Coma and the Shapley Supercluster examined how the frequency of galactic nuclei varies with stellar mass and environment. We also used J-PLUS images to identify globular cluster candidates around the M81 group.",
+        "In jellyfish galaxies, we used resolved spectra to compare star formation histories across galaxies of different masses and stripping intensities. In three active galaxies, we compared the stellar populations recovered by different synthesis models in the central kiloparsec.",
+        "In red-sequence galaxies, we examined how the fraction with a UV upturn varied with stellar mass and redshift."
       ],
       "links": [
-        {"label": "Globular-cluster counts", "url": "https://doi.org/10.1093/mnras/stv1825"},
-        {"label": "Coma nuclear star clusters", "url": "https://doi.org/10.1093/mnras/stab2348"},
-        {"label": "J-PLUS globular clusters", "url": "https://doi.org/10.1093/mnras/stac2002"},
-        {"label": "UV-upturn galaxies", "url": "https://doi.org/10.1093/mnras/stz3609"},
-        {"label": "Jellyfish galaxies", "url": "https://doi.org/10.1093/mnras/stad1641"}
+        {
+          "label": "AGN hosts",
+          "url": "https://doi.org/10.3847/1538-4357/ae7bf5"
+        },
+        {
+          "label": "Shapley nuclei",
+          "url": "https://doi.org/10.1093/mnras/stae849"
+        },
+        {
+          "label": "Jellyfish galaxies",
+          "url": "https://doi.org/10.1093/mnras/stad1641"
+        },
+        {
+          "label": "M81 group",
+          "url": "https://doi.org/10.1093/mnras/stac2002"
+        },
+        {
+          "label": "Coma nuclei",
+          "url": "https://doi.org/10.1093/mnras/stab2348"
+        },
+        {
+          "label": "UV-upturn galaxies",
+          "url": "https://doi.org/10.1093/mnras/stz3609"
+        }
       ]
     },
     {
       "id": "milky-way",
       "layout": "object-left",
-      "metadata": "2021",
-      "title": "Reconstructing the Milky Way from incomplete tracers",
+      "metadata": "2019–2025",
+      "title": "Stellar migration and young stars in the Milky Way",
       "body": [
-        "Gaia astrometry identified new nearby open clusters and showed that even the population within roughly one kiloparsec remained incomplete. SPICY extended the census to young stars obscured at optical wavelengths, identifying roughly 120,000 candidates from mid-infrared photometry.",
-        "Their spatial distribution supported the identification of 25 star-forming regions in a narrow structure about one kiloparsec long. Its pitch angle of approximately 56 degrees is substantially larger than the value normally assigned to the Sagittarius arm. Analyses of Solar-neighbourhood stars inferred their birth radii. In Gaia-ESO thin-disc dwarfs, survival analysis associated lithium depletion with temperature, metallicity and age, with little additional dependence on migration direction."
+        "In the Probing the Origins studies, we inferred stellar birth radii and tested how lithium depletion depends on intrinsic stellar properties and migration. Temperature, age and metallicity had stronger associations with depletion than the direction of migration. A subsequent orbital analysis found evidence for changes in angular momentum in about three quarters of its thin-disc sample.",
+        "Gaia astrometry revealed previously unrecognised nearby open clusters. In the infrared, the SPICY catalogue identified about 120,000 young stellar object candidates. Kuhn and collaborators used this catalogue to trace 25 star-forming regions in a kiloparsec-long structure in Sagittarius. The 56° pitch angle describes that structure within the arm."
       ],
       "figure": {
         "src": "assets/images/research/milky-way.png",
@@ -128,24 +258,50 @@
         "aria_label": "View full-size Milky Way spatial map",
         "alt": "Map of star-forming regions in the Galactic plane showing the high-pitch-angle structure associated with the Sagittarius arm",
         "caption": "The star-forming structure in the Galactic plane. Kuhn et al. (2021), A&A 651, L10, Fig. 3.",
-        "caption_link": {"label": "Paper", "url": "https://doi.org/10.1051/0004-6361/202141198"}
+        "caption_link": {
+          "label": "Paper",
+          "url": "https://doi.org/10.1051/0004-6361/202141198"
+        }
       },
       "links": [
-        {"label": "Gaia open clusters", "url": "https://doi.org/10.1051/0004-6361/201834453"},
-        {"label": "SPICY", "url": "https://doi.org/10.3847/1538-4365/abe465"},
-        {"label": "Sagittarius structure", "url": "https://doi.org/10.1051/0004-6361/202141198"},
-        {"label": "Stellar birth radii", "url": "https://doi.org/10.1051/0004-6361/202453034"},
-        {"label": "Lithium depletion", "url": "https://doi.org/10.1051/0004-6361/202554305"}
+        {
+          "label": "Thin-disc orbits · arXiv preprint",
+          "url": "https://doi.org/10.48550/arXiv.2512.15670"
+        },
+        {
+          "label": "Gaia open clusters",
+          "url": "https://doi.org/10.1051/0004-6361/201834453"
+        },
+        {
+          "label": "SPICY",
+          "url": "https://doi.org/10.3847/1538-4365/abe465"
+        },
+        {
+          "label": "Sagittarius structure",
+          "url": "https://doi.org/10.1051/0004-6361/202141198"
+        },
+        {
+          "label": "Stellar birth radii",
+          "url": "https://doi.org/10.1051/0004-6361/202453034"
+        },
+        {
+          "label": "Lithium depletion",
+          "url": "https://doi.org/10.1051/0004-6361/202554305"
+        },
+        {
+          "label": "NASA / JPL illustration",
+          "url": "https://www.jpl.nasa.gov/images/pia24576-a-break-in-the-milky-ways-sagittarius-arm/"
+        }
       ]
     },
     {
       "id": "transients",
       "layout": "figure-inline",
       "metadata": "",
-      "title": "From spectral diversity to transient discovery",
+      "title": "Supernova spectral diversity and transient searches",
       "body": [
-        "Supernova spectra are heterogeneous in phase and wavelength coverage, while subtype labels reduce continuous spectral diversity to a few categories. DRACULA used transfer learning, nonlinear dimensional reduction and clustering to compare Type Ia spectra observed under different conditions. The resulting groups occupied parts of a largely continuous distribution rather than isolated clusters.",
-        "For Type II supernovae, a graph connecting 1,595 spectra from 145 objects exposed outliers and temporal evolution without imposing fixed class boundaries. Spectra changed rapidly near maximum light and became more homogeneous toward the plateau end. ELEPHANT searched Fink alerts for extragalactic transients without detected hosts. GLADE+ provided a galaxy catalogue for gravitational-wave counterpart searches."
+        "We used DRACULA to compare Type Ia spectra. The groups spanned a largely continuous range of spectral shapes. For Type II supernovae, we connected 1,595 spectra of 145 objects in a graph. The spectra became more alike towards the end of the plateau.",
+        "In Fink, the kilonova module flags rapidly evolving sources for follow-up and ELEPHANT searches for alerts with no visible host. GLADE+ supplies galaxy positions for gravitational-wave counterpart searches. The flare AT2022zod is consistent with more than one scenario, including disruption by an intermediate-mass black hole or a star on a non-parabolic orbit around the central supermassive black hole."
       ],
       "figure": {
         "src": "assets/images/research/spectral-classification.png",
@@ -155,58 +311,111 @@
         "width": 768,
         "height": 768,
         "caption": "Graph representation of Type II supernovae at maximum light. de Souza et al. (2023).",
-        "caption_link": {"label": "Paper", "url": "https://doi.org/10.1016/j.ascom.2023.100715"}
+        "caption_link": {
+          "label": "Paper",
+          "url": "https://doi.org/10.1016/j.ascom.2023.100715"
+        }
       },
       "links": [
-        {"label": "DRACULA", "url": "https://doi.org/10.1093/mnras/stw1228"},
-        {"label": "Type II spectral network", "url": "https://doi.org/10.1016/j.ascom.2023.100715"},
-        {"label": "GLADE+ catalogue", "url": "https://doi.org/10.1093/mnras/stac1443"},
-        {"label": "Fink", "url": "https://doi.org/10.1051/0004-6361/202245340"},
-        {"label": "ELEPHANT", "url": "https://doi.org/10.1051/0004-6361/202450535"}
+        {
+          "label": "AT2022zod · arXiv preprint",
+          "url": "https://doi.org/10.48550/arXiv.2512.02136"
+        },
+        {
+          "label": "DRACULA",
+          "url": "https://doi.org/10.1093/mnras/stw1228"
+        },
+        {
+          "label": "Type II spectral network",
+          "url": "https://doi.org/10.1016/j.ascom.2023.100715"
+        },
+        {
+          "label": "GLADE+ catalogue",
+          "url": "https://doi.org/10.1093/mnras/stac1443"
+        },
+        {
+          "label": "Fink",
+          "url": "https://doi.org/10.1051/0004-6361/202245340"
+        },
+        {
+          "label": "ELEPHANT",
+          "url": "https://doi.org/10.1051/0004-6361/202450535"
+        }
       ]
     },
     {
       "id": "survey-calibration",
       "layout": "quiet",
       "metadata": "",
-      "title": "Learning from selective samples",
+      "title": "Redshift validation and spectroscopic follow-up",
       "body": [
-        "A held-out spectroscopic sample can resemble the training set while both differ from the photometric population to which an estimator will be applied. The Teddy and Happy catalogues separated two causes of failure: missing colour–magnitude support and changes in measurement errors or selection within covered regions.",
-        "We treated spectroscopic follow-up as a sequential decision: after each observation, the candidate pool, class information, observing cost and remaining telescope time change. RESSPECT tested those decisions under simulated survey conditions. The limitation that now interests me is more severe: further observations within the covered region cannot identify what happens in parts of the target population with no spectroscopic support."
+        "A redshift estimator can perform well on held-out spectra and fail for galaxies outside the training sample. The Teddy and Happy catalogues let us test the effects of gaps in colour and magnitude coverage separately from changes in photometric error.",
+        "In the supernova studies we treated spectroscopic follow-up as a sequential decision. Each spectrum supplied a label that changed the classifier and the choice of the next target. RESSPECT tested resource allocation under simulated observing constraints."
       ],
       "links": [
-        {"label": "Photometric-redshift validation", "url": "https://doi.org/10.1093/mnras/stx687"},
-        {"label": "Active learning", "url": "https://doi.org/10.1093/mnras/sty3015"},
-        {"label": "RESSPECT", "url": "https://doi.org/10.1109/SSCI47803.2020.9308300"}
+        {
+          "label": "Photometric-redshift validation",
+          "url": "https://doi.org/10.1093/mnras/stx687"
+        },
+        {
+          "label": "Active learning",
+          "url": "https://doi.org/10.1093/mnras/sty3015"
+        },
+        {
+          "label": "RESSPECT",
+          "url": "https://doi.org/10.1109/SSCI47803.2020.9308300"
+        },
+        {
+          "label": "Active learning for redshifts",
+          "url": "https://doi.org/10.1109/SSCI.2017.8285192"
+        }
       ]
     },
     {
       "id": "nuclear-astrophysics",
       "layout": "quiet",
       "metadata": "",
-      "title": "Reaction rates across discordant experiments",
+      "title": "Thermonuclear rates and experimental uncertainty",
       "body": [
         "Measurements of the same nuclear reaction carry experiment-specific normalisations and systematics. Hierarchical Bayesian analyses estimated the reaction parameters and experimental effects jointly.",
-        "For ⁷Be(n,p)⁷Li, the inferred rate uncertainties were 1.5–2.0 per cent at temperatures up to 1 GK. For D(p,γ)³He, the uncertainty was 2.2 per cent at 0.8 GK, the temperature most important for deuterium burning during primordial nucleosynthesis."
+        "For ⁷Be(n,p)⁷Li, the inferred rate uncertainties were 1.5–2.0 per cent at temperatures up to 1 GK. For D(p,γ)³He, the uncertainty was 2.2 per cent at 0.8 GK, the temperature most important for deuterium burning during primordial nucleosynthesis.",
+        "For stellar hydrogen burning we studied ¹⁶O(p,γ)¹⁷F. Including calibration uncertainties across experiments gave a rate uncertainty of 4.2%, about half the earlier estimate."
       ],
       "links": [
-        {"label": "³He(d,p)⁴He", "url": "https://doi.org/10.3847/1538-4357/aafda9"},
-        {"label": "Tritium–deuterium fusion", "url": "https://doi.org/10.1103/PhysRevC.99.014619"},
-        {"label": "⁷Be(n,p)⁷Li", "url": "https://doi.org/10.3847/1538-4357/ab88aa"},
-        {"label": "D(p,γ)³He", "url": "https://doi.org/10.3847/1538-4357/ac1db0"},
-        {"label": "¹⁶O(p,γ)¹⁷F", "url": "https://doi.org/10.1103/PhysRevC.106.055802"}
+        {
+          "label": "³He(d,p)⁴He",
+          "url": "https://doi.org/10.3847/1538-4357/aafda9"
+        },
+        {
+          "label": "Tritium–deuterium fusion",
+          "url": "https://doi.org/10.1103/PhysRevC.99.014619"
+        },
+        {
+          "label": "⁷Be(n,p)⁷Li",
+          "url": "https://doi.org/10.3847/1538-4357/ab88aa"
+        },
+        {
+          "label": "D(p,γ)³He",
+          "url": "https://doi.org/10.3847/1538-4357/ac1db0"
+        },
+        {
+          "label": "¹⁶O(p,γ)¹⁷F",
+          "url": "https://doi.org/10.1103/PhysRevC.106.055802"
+        }
       ]
     },
     {
       "id": "probability-models",
       "layout": "documentary",
-      "metadata": "2017",
-      "title": "Probability laws for astronomical observables",
+      "metadata": "2015–2025",
+      "title": "Regression models for astronomical data",
       "body": [
-        "Star formation and metal enrichment can each be recorded as present or absent in a primordial halo. Galaxy redshifts require a continuous response model, while globular-cluster counts show more variation than a Poisson model permits.",
-        "The studies used binomial regression for star-formation activity and metal enrichment, gamma regression for photometric redshifts, and Bayesian negative-binomial regression for globular-cluster populations. The central decision was to match the probability law to the observable rather than apply one regression model to all three cases. Bayesian Models for Astrophysical Data gives worked astronomical analyses in R/JAGS and Python/Stan."
+        "Our studies used binomial regression for star-formation activity and metal enrichment in primordial haloes, gamma regression for photometric redshifts, and negative binomial regression for globular cluster counts.",
+        "In the 2025 update, Ana Chies-Santos and I modelled the true number of globular clusters as a latent count that depends on the stellar mass of the host. A separate Gaussian observation model accounted for measurement error. The distinction matters when estimating the intrinsic scatter in the relation."
       ],
-      "emphasis": ["Bayesian Models for Astrophysical Data"],
+      "emphasis": [
+        "Bayesian Models for Astrophysical Data"
+      ],
       "figure": {
         "src": "assets/images/book-cover-bayesian-models.jpg",
         "href": "https://doi.org/10.1017/CBO9781316459515",
@@ -214,20 +423,37 @@
         "caption": "Cambridge University Press, 2017.\nPROSE Award, 2018."
       },
       "links": [
-        {"label": "GLM I", "url": "https://doi.org/10.1016/j.ascom.2015.04.002"},
-        {"label": "GLM II", "url": "https://doi.org/10.1016/j.ascom.2015.01.002"},
-        {"label": "GLM III", "url": "https://doi.org/10.1093/mnras/stv1825"},
-        {"label": "Book", "url": "https://doi.org/10.1017/CBO9781316459515"}
+        {
+          "label": "Latent count model",
+          "url": "https://doi.org/10.3847/2515-5172/ae1973"
+        },
+        {
+          "label": "GLM I",
+          "url": "https://doi.org/10.1016/j.ascom.2015.04.002"
+        },
+        {
+          "label": "GLM II",
+          "url": "https://doi.org/10.1016/j.ascom.2015.01.002"
+        },
+        {
+          "label": "GLM III",
+          "url": "https://doi.org/10.1093/mnras/stv1825"
+        },
+        {
+          "label": "Book",
+          "url": "https://doi.org/10.1017/CBO9781316459515"
+        }
       ]
     },
     {
       "id": "cosmology",
       "layout": "figure-inline",
       "metadata": "",
-      "title": "From cosmological inference to cosmic geometry",
+      "title": "Density ridges and cosmological inference",
       "body": [
-        "Principal-component analyses examined how the number of retained components changes the bias of the reconstructed Hubble parameter. COSMOABC compared simulated and observed cluster-count summaries to constrain cosmological parameters when the likelihood was impractical to evaluate.",
-        "Density ridges were extracted from DES weak-lensing mass maps as curvilinear structures rather than isolated peaks. SCONCE adapted ridge finding to spherical angular coordinates and conic angular–redshift coordinates, avoiding a planar approximation to the sky."
+        "A filament follows a ridge of high density in the galaxy distribution. SCONCE traces these ridges on the celestial sphere or in a space that combines sky position with redshift. We applied the spherical method to Sloan Digital Sky Survey galaxies and tested the three-dimensional method on Illustris simulations.",
+        "In earlier work with Dark Energy Survey weak-lensing maps, we used ridges in the projected mass distribution to locate underdense regions.",
+        "Principal-component analyses examined how the number of retained components changes the bias of the reconstructed Hubble parameter. COSMOABC compared simulated and observed cluster-count summaries to constrain cosmological parameters when the likelihood was impractical to evaluate."
       ],
       "figure": {
         "src": "assets/images/research/cosmic-structure.png",
@@ -237,57 +463,131 @@
         "width": 768,
         "height": 768,
         "caption": "Density ridges in Dark Energy Survey Y1 weak-lensing maps. Moews et al. (2021), MNRAS 500, 859–870.",
-        "caption_link": {"label": "Paper", "url": "https://doi.org/10.1093/mnras/staa3204"}
+        "caption_link": {
+          "label": "Paper",
+          "url": "https://doi.org/10.1093/mnras/staa3204"
+        }
       },
       "links": [
-        {"label": "Hubble-parameter reconstruction", "url": "https://doi.org/10.1051/0004-6361/201015281"},
-        {"label": "COSMOABC", "url": "https://doi.org/10.1016/j.ascom.2015.09.001"},
-        {"label": "Density ridges", "url": "https://doi.org/10.1093/mnras/staa3204"},
-        {"label": "SCONCE", "url": "https://doi.org/10.1093/mnras/stac2504"}
+        {
+          "url": "sconce.html",
+          "label": "Explore the 3D cosmic web"
+        },
+        {
+          "url": "https://sconce-scms.readthedocs.io/en/latest/Example_SCMS.html",
+          "label": "SCONCE tutorial"
+        },
+        {
+          "label": "Hubble-parameter reconstruction",
+          "url": "https://doi.org/10.1051/0004-6361/201015281"
+        },
+        {
+          "label": "COSMOABC",
+          "url": "https://doi.org/10.1016/j.ascom.2015.09.001"
+        },
+        {
+          "label": "Density ridges",
+          "url": "https://doi.org/10.1093/mnras/staa3204"
+        },
+        {
+          "label": "SCONCE",
+          "url": "https://doi.org/10.1093/mnras/stac2504"
+        }
       ]
     },
     {
       "id": "first-stars",
       "layout": "quiet",
       "metadata": "",
-      "title": "Making the first stars observable",
+      "title": "Population III mass functions and supernova forecasts",
       "body": [
-        "The masses of the first stars depend on how primordial gas accretes and how stellar feedback interrupts that accretion. Hydrodynamical simulations measured the shapes and spins of their host haloes. Mapping the spin distribution through alternative feedback models produced different Population III initial-mass functions.",
-        "Rate calculations and synthetic surveys examined whether Population III gamma-ray bursts and pair-instability supernovae could be detected with JWST, radio and X-ray missions, or the SKA. The assumed initial-mass function determined both which explosions occurred and how many entered a survey. Detectability also depended on transient luminosities, survey depth and cadence."
+        "In simulations of primordial haloes, we related the distribution of halo spins to stellar masses under different assumptions about feedback. We then studied how the stellar mass distribution affects the number and types of explosions a survey might detect.",
+        "In one synthetic survey, distinguishing a flat distribution from a Salpeter distribution required roughly 100–200 supernova detections. The number depended on the accuracy of the supernova classifications."
       ],
       "links": [
-        {"label": "Population III environments", "url": "https://doi.org/10.1093/mnras/sts181"},
-        {"label": "JWST pair-instability supernovae", "url": "https://doi.org/10.1093/mnras/stt1680"},
-        {"label": "High-redshift surveys", "url": "https://doi.org/10.1093/mnras/stu984"}
+        {
+          "label": "Population III environments",
+          "url": "https://doi.org/10.1093/mnras/sts181"
+        },
+        {
+          "label": "JWST pair-instability supernovae",
+          "url": "https://doi.org/10.1093/mnras/stt1680"
+        },
+        {
+          "label": "High-redshift surveys",
+          "url": "https://doi.org/10.1093/mnras/stu984"
+        }
       ]
     },
     {
       "id": "cosmic-magnetism",
       "layout": "quiet",
       "metadata": "2008",
-      "title": "Magnetic fields and the smallest dark haloes",
+      "title": "Primordial magnetism and gas accretion in small haloes",
       "body": [
-        "Electromagnetic fluctuations in the hot plasma after the quark–hadron transition were studied as a source of primordial magnetic fields. The model followed the evolution of the fields and their coherence scales.",
-        "Magnetic pressure changes how baryons accumulate in shallow dark-matter potentials. The calculations showed that a random primordial field raises the filtering mass and can reduce the gas fraction of low-mass haloes. Under these conditions, some small haloes could remain dark because they failed to acquire enough baryonic material."
+        "We studied electromagnetic fluctuations in the hot plasma after the quark–hadron transition as a possible source of primordial magnetic fields. The model followed both field strength and coherence length.",
+        "In our models, both uniform and randomly oriented primordial fields could raise the mass scale below which haloes retain less gas. The strength and coherence length of a random field affect the size of that suppression."
       ],
       "links": [
-        {"label": "Primordial seed fields", "url": "https://doi.org/10.1103/PhysRevD.77.043529"},
-        {"label": "Suppression of small baryonic structures", "url": "https://doi.org/10.1111/j.1365-2966.2010.16677.x"},
-        {"label": "Gas content of dark matter haloes", "url": "https://doi.org/10.1111/j.1365-2966.2010.17588.x"}
+        {
+          "label": "Primordial seed fields",
+          "url": "https://doi.org/10.1103/PhysRevD.77.043529"
+        },
+        {
+          "label": "Suppression of small baryonic structures",
+          "url": "https://doi.org/10.1111/j.1365-2966.2010.16677.x"
+        },
+        {
+          "label": "Gas content of dark matter haloes",
+          "url": "https://doi.org/10.1111/j.1365-2966.2010.17588.x"
+        }
       ]
     }
   ],
   "domains": [
-    {"label": "Nuclear reactions", "url": "#nuclear-astrophysics"},
-    {"label": "First stars and primordial fields", "url": "#first-stars"},
-    {"label": "Milky Way and stellar systems", "url": "#milky-way"},
-    {"label": "Galaxies", "url": "#galaxy-populations"},
-    {"label": "Large-scale structure and cosmology", "url": "#cosmology"},
-    {"label": "Surveys, transients and multimessenger searches", "url": "#transients"}
+    {
+      "label": "Nuclear reactions",
+      "url": "#nuclear-astrophysics"
+    },
+    {
+      "label": "First stars and primordial fields",
+      "url": "#first-stars"
+    },
+    {
+      "label": "Milky Way and stellar systems",
+      "url": "#milky-way"
+    },
+    {
+      "label": "Galaxies",
+      "url": "#galaxy-populations"
+    },
+    {
+      "label": "Large-scale structure and cosmology",
+      "url": "#cosmology"
+    },
+    {
+      "label": "Surveys, transients and multimessenger searches",
+      "url": "#transients"
+    }
   ],
   "end_links": [
-    {"label": "Publications", "url": "publications.html"},
-    {"label": "Selected Contributions", "url": "contributions.html"},
-    {"label": "Software", "url": "software.html"}
-  ]
+    {
+      "label": "Publications",
+      "url": "publications.html"
+    },
+    {
+      "label": "Selected Contributions",
+      "url": "contributions.html"
+    },
+    {
+      "label": "Software",
+      "url": "software.html"
+    }
+  ],
+  "elsewhere": {
+    "label": "Ecology",
+    "body": "We compared a 1936 forest map with later surveys of Italian municipalities. The analysis distinguished expansion by native trees from expansion by black locust, an invasive species. Landscape diversity and the spatial arrangement of land cover helped explain where both types of forest expanded.",
+    "citation": "Sitzia et al. (2025), Ecological Indicators 178, 113961",
+    "url": "https://doi.org/10.1016/j.ecolind.2025.113961"
+  }
 }

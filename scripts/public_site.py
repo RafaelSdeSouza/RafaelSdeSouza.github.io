@@ -6,10 +6,17 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ["index.html", "research.html", "publications.html", "software.html",
+PAGES = ["index.html", "line-profiles.html", "sconce.html", "radialpaths.html", "spectropath.html", "sagui.html", "capivara.html", "programme.html", "research.html", "publications.html", "software.html",
          "people.html", "writing.html", "about.html", "contact.html", "coin.html",
          "contributions.html", "amada/index.html", "harmonic-polygons/index.html"]
-DATA = []
+# Atlas spectra are loaded by field only when the visitor selects a galaxy.
+DATA = ["assets/sconce/"+key+".bin" for key in ("haloes","sconce","standard","disperse")]
+DATA += ["assets/paths/"+key+".json" for key in (
+    "gzmerger09","gzmerger29")]
+DATA += ["assets/galaxies/"+name for name in ("sagui.json","capivara.json")]
+DATA += ["assets/galaxies/"+f["key"]+".json" for f in
+         json.loads((ROOT/"assets/galaxies/capivara.json").read_text())["fields"]]
+DATA += [f"assets/galaxies/snr_{v:02}.png" for v in (5,10,15,20)]
 
 
 class References(HTMLParser):
@@ -39,7 +46,7 @@ def local_path(source, url):
 def public_files():
     files = set(PAGES + DATA + ["styles.css", "script.js", "CNAME", "robots.txt", "sitemap.xml",
                               "cv.html", "projects.html", "assets/cv/cv.pdf", "assets/cv/references.bib",
-                              "assets/fonts/stixtwotext-OFL.txt", "assets/fonts/ibmplexsans-OFL.txt"])
+                              "assets/fonts/fraunces-OFL.txt","assets/fonts/inter-OFL.txt","assets/fonts/dm-mono-OFL.txt","assets/fonts/stixtwotext-OFL.txt", "assets/fonts/ibmplexsans-OFL.txt"])
     files.update(path.relative_to(ROOT).as_posix() for path in (ROOT / "multiradial").rglob("*.html"))
     allowed_html = {name for name in files if name.endswith(".html")}
     catalogue = json.loads((ROOT / "content/software.json").read_text())

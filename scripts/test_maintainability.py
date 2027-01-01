@@ -69,7 +69,7 @@ class MaintainabilityTests(unittest.TestCase):
         self.assertIn("Temporary Observatory", markup)
         self.assertIn("Temporary Appointment", markup)
 
-    def test_temporary_bibtex_record_produces_141_works(self):
+    def test_temporary_bibtex_record_produces_143_works(self):
         source = Path("assets/cv/references.bib").read_text(encoding="utf-8")
         dummy = """
 
@@ -88,20 +88,20 @@ class MaintainabilityTests(unittest.TestCase):
             records = build_publications(path)
             html = temporary / "publications.html"
             html.write_text(
-                '<meta name="description" content="The complete scholarly publication record of Rafael S. de Souza: 140 unique works.">'
-                '<meta property="og:description" content="The complete scholarly publication record of Rafael S. de Souza: 140 unique works.">'
-                '<p class="archive-count">140 scholarly works</p>'
-                '<p class="metadata" id="publication-count" data-publication-count aria-live="polite">Showing 140 of 140 records</p>',
+                '<meta name="description" content="The complete scholarly publication record of Rafael S. de Souza: 142 unique works.">'
+                '<meta property="og:description" content="The complete scholarly publication record of Rafael S. de Souza: 142 unique works.">'
+                '<p class="archive-count">142 scholarly works</p>'
+                '<p class="metadata" id="publication-count" data-publication-count aria-live="polite">Showing 142 of 142 records</p>',
                 encoding="utf-8",
             )
             render_publication_summary(html, len(records), check=False)
             rendered_summary = html.read_text(encoding="utf-8")
-        self.assertEqual(len(records), 141)
+        self.assertEqual(len(records), 143)
         self.assertEqual(records[0]["id"], "temporaryMaintainability2027")
         self.assertIn("Temporary Maintainability Record", publication_rows(records))
         self.assertIn("temporary maintainability record", publication_rows(records))
-        self.assertIn("141 scholarly works", rendered_summary)
-        self.assertIn("Showing 141 of 141 records", rendered_summary)
+        self.assertIn("143 scholarly works", rendered_summary)
+        self.assertIn("Showing 143 of 143 records", rendered_summary)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,15 @@
+# Reproducing the cosmic web explorer
+
+The data directory and the notebook at the revision recorded in `prepare_sconce.py` are part of the public SCONCE repository. Run the preparation script against the Illustris_Data directory once. No remote data or runtime Python is required by the site. Only the six files in assets/sconce are served with the page.
+
+The published notebook computes the WMAP9 radial distance for each halo and applies the same cosmology component by component to the redshift vectors of the two ridge estimators. The script follows these conventions exactly to reproduce Figure 5. It checks both directed nearest-sample distance arrays to within 0.000001 Mpc/h before writing any ridge buffers. The fitting parameters are 0.5h and 40b for DirLinSCMS, 1.5h for Cartesian SCMS and a persistence cut of 9σ for the archived DisPerSE distance distribution. No DisPerSE geometry is inferred. The two figure panels are from Zhang, de Souza & Chen, MNRAS 517, 1197. Figures 5 and B2 appear on PDF pages 10 and 17 of arXiv 2207.07001.
+
+## Binary layout
+
+All arrays are little endian. Halo positions are unsigned 16-bit XYZ triples, decoded as value / 800 − 2 in Mpc/h. Each ridge file starts with the two 32-bit unsigned point counts followed by the mock and cosmological XYZ arrays, the nearest cosmological index for every mock point (zero-based uint32), and its original distance (float32). Catalogue positions are quantised only after searching. CSV sample numbers start at one. The reference curve uses all 4,455 directed distances in disperse.bin. The CDF uses each method's own sampling density. Its horizontal scaling is symmetric logarithmic with constant 0.5.
+
+## Rendering and interaction
+
+One orthographic scene uses one WebGL context. Camera rotation, slab bounds and distance selection are uniforms. The active positions and distances occupy about 4.5 MB on the GPU. An RGBA render target uses at most 7.8 MB at 1.95 million pixels. Buffers are replaced when switching methods. No other site page loads them. Soft point footprints add into separate channels. Brightness represents projected sample density with a bounded near-to-far cue and saturation in dense regions. No edges or extra points are generated. A shared projection places the scale, axes and selected pair, and runs a linear projected search only on selection. D3 handles the overlay and the cumulative chart.
+
+The camera starts still at azimuth 40° and elevation 10°. Automatic motion is opt-in, capped at about 30 frames per second, and pauses offscreen, when backgrounded or when picking. The time step is clamped after slow frames. Rotation changes only the viewing angle. Reset restores the starting frame. Canvas 2D uses the same positions and transforms on machines without WebGL or after a lost graphics context. Without scripting or after a data failure the original figures remain readable. The control panel stacks below the scene on narrow screens. Drag rotates, pinch zooms and two fingers pan. Pixel ratio is capped at 1.8. No device sensors or motion permissions are needed.

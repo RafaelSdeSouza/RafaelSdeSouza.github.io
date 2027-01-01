@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SCONCE · The cosmic web in 3D — Rafael S. de Souza</title>
+<meta name="description" content="Explore the cosmic web in Illustris-3. See how peculiar velocities change the filaments recovered by SCONCE and standard SCMS.">
+<meta property="og:title" content="SCONCE · The cosmic web in 3D">
+<meta property="og:description" content="Turn the Illustris-3 volume, trace a filament and measure its offset between two redshift spaces.">
+<meta property="og:url" content="https://rafaelsdesouza.com.br/sconce.html">
+<link rel="canonical" href="https://rafaelsdesouza.com.br/sconce.html">
+<link rel="icon" href="assets/images/favicon.png">
+<link rel="stylesheet" href="styles.css?v=20270101-3">
+<link rel="stylesheet" href="galaxies.css?v=20270101-3">
+<link rel="stylesheet" href="sconce.css?v=20270101-3">
+<script defer src="script.js?v=20270101-3"></script>
+<script defer src="assets/vendor/d3.v5.9.2.min.js"></script>
+<script defer src="sconce.js?v=20270101-3"></script>
+</head>
+<body data-page="sconce">
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- generated:site-header:start -->
+<!-- GENERATED FROM content/site.json. DO NOT EDIT DIRECTLY. -->
+<header class="site-header frame grid">
+<a class="slot site-name" style="--col:1;--span:3;--tcol:1;--tspan:3;--mcol:1;--mspan:3" href="index.html" aria-label="Rafael S. de Souza, home"><img src="assets/images/favicon.png" alt="" width="48" height="48"><span>Rafael S. de Souza</span></a>
+<button class="slot nav-toggle" style="--col:12;--span:1;--tcol:8;--tspan:1;--mcol:4;--mspan:1" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav class="slot site-nav" style="--col:6;--span:7;--tcol:4;--tspan:5;--mcol:1;--mspan:4" id="site-nav" aria-label="Primary"><a href="programme.html" aria-current="page">Research</a><a href="publications.html">Publications</a><a href="software.html">Software</a><a href="people.html">People &amp; Teaching</a><a href="coin.html">COIN</a><a href="writing.html">Writing</a><a href="about.html">Bio</a><a href="contact.html">Contact</a></nav>
+</header>
+<!-- generated:site-header:end -->
+<main id="main" class="frame gl cosmic">
+<header class="gl-heading"><div><p class="kicker">The cosmic web · Illustris-3</p><h1>SCONCE</h1></div>
+<div><p>A galaxy’s motion changes its redshift. We traced filaments in the same simulation twice, with and without peculiar velocities, to measure how far the ridges shift.</p>
+<nav aria-label="Related work"><a href="#figures">Paper figures</a><a href="https://doi.org/10.1093/mnras/stac2504">Read the paper</a><a href="https://github.com/zhangyk8/sconce-scms">Code</a><a class="lab-guide" href="https://sconce-scms.readthedocs.io/en/latest/Example_SCMS.html">SCMS tutorial</a></nav></div></header>
+<section id="lab" aria-label="Three-dimensional cosmic web" aria-busy="true">
+<p class="status" id="status" role="status">Loading the Illustris-3 volume…</p>
+<noscript><style>#status{display:none}</style><p>Enable JavaScript to rotate the volume. The original figures are available below.</p></noscript>
+<div id="instrument" hidden>
+<div class="toolbar">
+ <div class="modes" role="group" aria-label="Ridge finder">
+  <button data-method="sconce" aria-pressed="true">SCONCE</button><button data-method="standard" aria-pressed="false">Standard SCMS</button></div>
+ <div class="actions3d">
+ <label class="view-label">View<select id="camera" aria-label="Camera view"><option value="paper">Figure 5</option><option value="xy">XY plane</option><option value="xz">XZ plane</option><option value="yz">YZ plane</option><option value="free" hidden>Free orbit</option></select></label>
+ <button id="spin" aria-pressed="false">Orbit</button><button id="reset-view">Reset</button>
+ </div>
+</div>
+<div class="volume">
+ <div id="scene">
+ <canvas id="space" tabindex="0" aria-label="Rotate the 3D cosmic web" aria-describedby="guide keys">Illustris-3 halo positions and two fitted ridge point clouds.</canvas>
+ <svg id="wire" aria-hidden="true"></svg>
+ <div class="stamp">Illustris-3 &nbsp; / &nbsp; z = 0</div>
+ <div class="zoom"><button id="enlarge" aria-label="Zoom in">+</button><button id="shrink" aria-label="Zoom out">−</button><button id="expand" aria-label="Expand view" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8V3H8 M12 3H17V8 M17 12V17H12 M8 17H3V12"/></svg></button></div>
+ <div id="tag" hidden></div>
+ </div>
+ <aside class="panel" aria-label="Layers and offsets">
+  <h2>Filament maps</h2>
+  <fieldset id="layers"><legend>Visible layers</legend>
+   <label><input id="mock" type="checkbox" checked><span class="line gold"></span>With peculiar velocities</label>
+   <label><input id="cos" type="checkbox" checked><span class="line cyan"></span>Without peculiar velocities</label>
+   <label><input id="halo" type="checkbox" checked><span class="stars"></span>Dark matter haloes</label>
+  </fieldset>
+  <section id="offsets">
+    <div class="measure"><h3>Median offset</h3><output id="median"></output></div>
+    <p>Distance from each gold sample to the nearest blue sample in 3D.</p>
+    <div id="cdf"></div>
+    <label class="threshold" for="threshold"><span>Offset limit</span><output id="distance" for="threshold"></output></label>
+    <input id="threshold" type="range" min="0" max="20" value="1" step=".05">
+    <p id="within" aria-label="Fraction within the limit" aria-live="polite"></p>
+    <label class="check"><input type="checkbox" id="outliers"> Gold points above limit only</label>
+  </section>
+ </aside>
+</div>
+<div class="lower"><p id="guide">Drag to rotate. Select a gold point to inspect its nearest neighbour.</p>
+ <div class="slice"><label class="check"><input id="section" type="checkbox"> Z slice</label><input id="slab-centre" type="range" aria-label="Centre of Z slice in Mpc per h" min="6.25" max="68.75" step=".25" value="37.5" disabled><output id="extent" for="slab-centre">All depths</output></div>
+</div>
+<div class="pin" hidden id="pin"><div id="detail" role="status"></div><button id="clear">Clear selection</button></div>
+</div>
+</section>
+<dialog id="wide" aria-label="Expanded 3D cosmic web"></dialog>
+<nav class="gl-links" id="takeaway" aria-label="Explore and save" hidden>
+ <button id="save">Download ridge coordinates (CSV)</button><button id="share">Copy view link</button>
+ <a href="#methods">Data and methods</a></nav>
+<details id="keys"><summary>Controls and accessibility</summary>
+<p>Drag with one finger to rotate. Pinch or use the zoom controls to magnify the view. To pan, drag with two fingers or hold Shift while dragging. Select a gold ridge sample to mark its nearest blue neighbour. At crossings, selection uses proximity on screen. Rotate the box to separate overlapping structures.</p>
+<p>With the volume in focus, use the arrow keys to rotate, Shift and the arrow keys to pan, + and − to zoom, and Enter to inspect the sample closest to the centre of the view. Use the bracket keys to step through samples in order of offset. Escape clears the selection. Reset restores the paper view.</p></details>
+<section class="gl-notes" id="methods"><div><p class="kicker">Zhang, de Souza &amp; Chen · 2022</p><h2>Two fits to the same haloes</h2>
+<nav><a href="https://github.com/zhangyk8/sconce-scms/tree/8c721bbf3e1274b186357e5ca47380a81adfffac/examples/Theory_Method_Code/Data_Outputs/Illustris_Data">Illustris files</a><a href="https://github.com/zhangyk8/sconce-scms/tree/8c721bbf3e1274b186357e5ca47380a81adfffac/examples/Theory_Method_Code">Analysis notebooks</a></nav></div>
+<div><p>We placed an observer at one corner of the Illustris-3 simulation, a cube 75 Mpc/h on each side. For each of the 131,727 friends-of-friends haloes, we computed a cosmological redshift and a mock observed redshift that includes motion along the line of sight. The background shows the haloes at their cosmological positions.</p>
+<p>SCONCE treats direction on the sky and redshift as separate coordinates. Standard SCMS fits ridges in Cartesian coordinates. Both views use the saved fits and WMAP9 distance conversion of Figure 5. Each coloured point is a ridge sample. Close samples can appear continuous. Bright regions contain more projected samples.</p>
+<p>The solid curve gives the fraction of gold samples within the chosen distance of the blue set. The dashed curve shows the same calculation for DisPerSE. The horizontal axis uses a symmetric log scale in Mpc/h. The median separation is 0.325 Mpc/h for SCONCE and 0.707 Mpc/h for standard SCMS in this simulation. This one-way distance measures agreement between the two fits. It does not track individual objects or establish the true location of a filament.</p>
+<p>The Z slice is 12.5 Mpc/h thick. Selecting a gold point marks its nearest blue neighbour, even if that neighbour lies outside the slice. The curve, nearest neighbours and downloadable coordinates always use the full volume. Some ridge estimates extend just beyond the cube. For display and CSV export, positions are rounded to the nearest 0.00125 Mpc/h. Distances come from the original full-precision analysis.</p></div></section>
+<section id="figures" aria-label="Figures from the paper">
+<article><div><p class="kicker">Illustris-3 · Figure 5</p><h2>Redshift distortions</h2><p>In the left panel the two sets of ridges often overlap. Follow the same structures in the middle panel, where standard SCMS gives larger offsets. The last panel shows the DisPerSE comparison.</p><a href="https://arxiv.org/pdf/2207.07001#page=10">Figure and caption</a></div>
+<a href="assets/sconce/figure-5.png" aria-label="Enlarge Figure 5"><img loading="lazy" src="assets/sconce/figure-5.png" width="1736" height="1049" alt="Comparison of SCONCE, standard SCMS and DisPerSE filament positions in Illustris-3, with distributions of nearest-ridge distances."></a></article>
+<article><div><p class="kicker">SDSS-IV · Figure B2</p><h2>Stellar mass and the web</h2><p>In a thin slice of the observed sky, 0.06 ≤ z &lt; 0.065, we traced ridges with and without weighting galaxies by stellar mass. The red and blue curves show how the two estimates differ.</p><a href="https://arxiv.org/pdf/2207.07001#page=17">Figure and caption</a></div>
+<a href="assets/sconce/figure-b2.png" aria-label="Enlarge Figure B2"><img src="assets/sconce/figure-b2.png" width="1724" height="680" loading="lazy" alt="SDSS-IV filaments from ordinary and stellar-mass-weighted directional SCMS and galaxy distances to the two ridge sets."></a></article>
+</section>
+<nav class="gl-next" aria-label="More interactive research"><a href="radialpaths.html">RadialPaths</a><a href="spectropath.html">spectropath in MaNGA</a><a href="programme.html#cosmology">Research Programme</a></nav>
+</main>
+<!-- generated:site-footer:start -->
+<!-- GENERATED FROM content/site.json. DO NOT EDIT DIRECTLY. -->
+<footer class="site-footer frame grid">
+<p class="slot" style="--col:1;--span:3;--tcol:1;--tspan:3;--mcol:1;--mspan:4">Rafael S. de Souza</p>
+<nav class="slot link-line" style="--col:7;--span:6;--tcol:4;--tspan:5;--mcol:1;--mspan:4" aria-label="Scholarly profiles"><a href="research.html">Research archive</a><a href="contributions.html">Selected work</a><a href="writing.html">Writing</a><a href="assets/cv/cv.pdf">CV</a><a href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0001-7207-4584&amp;sort=date%20desc%2C%20bibcode%20desc&amp;p_=0">ADS</a><a href="https://orcid.org/0000-0001-7207-4584">ORCID</a><a href="https://scholar.google.com/citations?view_op=search_authors&amp;mauthors=Rafael+S.+de+Souza">Google Scholar</a><a href="https://github.com/RafaelSdeSouza">GitHub</a><a href="contact.html">Contact</a></nav>
+</footer>
+<!-- generated:site-footer:end -->
+</body></html>

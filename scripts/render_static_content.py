@@ -13,12 +13,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content"
 VISITOR_PAGES = (
-    "index.html", "research.html", "contributions.html", "publications.html",
+    "index.html", "programme.html", "line-profiles.html", "sconce.html", "radialpaths.html", "spectropath.html", "sagui.html", "capivara.html", "research.html", "contributions.html", "publications.html",
     "software.html", "coin.html", "people.html", "writing.html", "about.html",
     "contact.html",
 )
 PAGE_KEYS = {
     "index.html": "home",
+    "line-profiles.html": "research",
+    "sconce.html": "research",
+    "radialpaths.html": "research",
+    "spectropath.html": "research",
+    "capivara.html": "research",
+    "sagui.html": "research",
+    "programme.html": "programme",
     "research.html": "research",
     "contributions.html": "contributions",
     "publications.html": "publications",
@@ -152,13 +159,13 @@ def replace_main(
 def global_header(site: dict, current: str) -> str:
     nav_items = []
     for item in site["navigation"]:
-        current_attr = ' aria-current="page"' if item["page"] == current else ""
+        current_attr = ' aria-current="page"' if item["page"] == current or (item["page"] == "programme" and current in ("research","contributions")) else ""
         nav_items.append(
             f'<a href="{esc(item["url"])}"{current_attr}>{esc(item["label"])}</a>'
         )
     nav = "".join(nav_items)
     return f'''<header class="site-header frame grid">
-<a class="slot site-name" style="--col:1;--span:3;--tcol:1;--tspan:3;--mcol:1;--mspan:3" href="index.html">{esc(site["name"])}</a>
+<a class="slot site-name" style="--col:1;--span:3;--tcol:1;--tspan:3;--mcol:1;--mspan:3" href="index.html" aria-label="Rafael S. de Souza, home"><img src="assets/images/favicon.png" alt="" width="48" height="48"><span>{esc(site["name"])}</span></a>
 <button class="slot nav-toggle" style="--col:12;--span:1;--tcol:8;--tspan:1;--mcol:4;--mspan:1" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
 <nav class="slot site-nav" style="--col:6;--span:7;--tcol:4;--tspan:5;--mcol:1;--mspan:4" id="site-nav" aria-label="Primary">{nav}</nav>
 </header>'''
@@ -217,68 +224,187 @@ def replace_chrome(path: Path, site: dict, profile: dict, *, check: bool) -> Non
         path.write_text(text, encoding="utf-8")
 
 
-def render_home(data: dict, writing: dict, publication_count: int) -> str:
-    identity = data["identity"]
-    introduction = data["introduction"]
-    art = identity["art"]
-    hero_biography = cited_text(identity["biography"], identity.get("cited_titles"))
-    parts = [
-        '<span class="anchor-compat" id="home"></span>',
-        '<section class="opening-only grid home-opening refined-home">',
-        '<div class="slot identity" style="--col:3;--span:4;--tcol:2;--tspan:3;--mcol:1;--mspan:4">',
-        f'<h1 class="exceptional">{esc(identity["name"])}</h1>',
-        f'<p class="identity-role">{esc(identity["role"])}</p>',
-        f'<p class="home-summary">{hero_biography}</p>',
-        links(identity["links"]),
-        '</div>',
-        '<figure class="slot home-art" style="--col:7;--span:5;--tcol:5;--tspan:4;--mcol:1;--mspan:4">',
-        f'<img src="{esc(art["src"])}" alt="{esc(art["alt"])}">',
-        '</figure></section>',
-        '<section class="home-introduction grid" id="introduction" aria-labelledby="home-introduction-title">',
-        f'<h2 class="slot home-outlook" style="--col:2;--span:7;--tcol:1;--tspan:6;--mcol:1;--mspan:4" id="home-introduction-title"><em>{esc(introduction["statement"])}</em></h2>',
-        f'<div class="slot home-introduction-copy" style="--col:5;--span:6;--tcol:3;--tspan:5;--mcol:1;--mspan:4"><p>{esc(introduction["body"])}</p></div>',
-        '</section>',
-    ]
-    for item in data["research_objects"]:
-        spread = "primary-spread" if item["layout"] == "scientific-plate" else "secondary-spread"
-        figure_style = (
-            "--col:3;--span:8;--tcol:2;--tspan:6;--mcol:1;--mspan:4"
-            if spread == "primary-spread" else
-            "--col:3;--span:5;--tcol:2;--tspan:4;--mcol:1;--mspan:4"
-        )
-        copy_style = (
-            "--col:3;--span:6;--tcol:2;--tspan:6;--mcol:1;--mspan:4"
-            if spread == "primary-spread" else
-            "--col:9;--span:4;--tcol:6;--tspan:3;--mcol:1;--mspan:4"
-        )
-        meta = esc(item["metadata"])
-        if item.get("metadata_url"):
-            meta = f'<a href="{esc(item["metadata_url"])}">{meta}</a>'
-        figure = item["figure"]
-        parts.append(f'''<article class="object-section grid {spread}" id="{esc(item["id"])}">
-<aside class="slot metadata home-citation" style="--col:1;--span:2;--tcol:1;--tspan:1;--mcol:1;--mspan:4"><a href="{esc(item["citation_url"])}">{esc(item["citation"])}</a><span>{meta}</span></aside>
-<div class="slot object-heading" style="--col:3;--span:6;--tcol:2;--tspan:6;--mcol:1;--mspan:4"><h2 class="major-title"><a href="{esc(item["title_url"])}">{esc(item["title"])}</a></h2></div>
-<figure class="slot" style="{figure_style}" data-role="{'primary' if spread == 'primary-spread' else 'secondary'}"><a href="{esc(figure["src"])}" aria-label="View full-size figure"><img{attrs(width=figure.get("width"), height=figure.get("height"), src=figure["src"], alt=figure["alt"])}></a></figure>
-<div class="slot object-copy" style="{copy_style}"><p>{esc(item["body"])}</p></div>
-</article>''')
-    book = data["book"]
-    book_title = esc(book["title"]).replace(" for ", "<br>for ")
-    parts.append(f'''<article class="object-section grid documentary-spread" id="{esc(book["id"])}">
-<aside class="slot metadata home-citation" style="--col:1;--span:2;--tcol:1;--tspan:1;--mcol:1;--mspan:4">{esc(book["year"])}</aside>
-<div class="slot object-heading" style="--col:3;--span:6;--tcol:2;--tspan:6;--mcol:1;--mspan:4"><h2 class="major-title"><a href="{esc(book["url"])}">{book_title}</a></h2></div>
-<figure class="slot" style="--col:3;--span:2;--tcol:2;--tspan:2;--mcol:1;--mspan:4" data-role="documentary"><a href="{esc(book["url"])}"><img{attrs(width=book["cover_width"], height=book["cover_height"], src=book["cover"], alt=book["cover_alt"])}></a></figure>
-<div class="slot object-copy" style="--col:6;--span:5;--tcol:6;--tspan:3;--mcol:1;--mspan:4"><p>{esc(book["authors"])}</p><p class="citation">{esc(book["citation"]).replace(chr(10), '<br>')}</p><div class="actions">{''.join(f'<a href="{esc(item["url"])}">{esc(item["label"].format(publication_count=publication_count))}</a>' for item in book["links"])}</div></div>
-</article>''')
-    coin = data["coin"]
-    parts.append(f'''<section class="object-section grid coin-section"><h2 class="slot label" style="--col:1;--span:2;--tcol:1;--tspan:1;--mcol:1;--mspan:4">{esc(coin["label"])}</h2><div class="slot" style="--col:3;--span:5;--tcol:2;--tspan:4;--mcol:1;--mspan:4"><p>{esc(coin["body"])}</p><p class="link-line"><a href="{esc(coin["url"])}">Cosmostatistics Initiative</a></p></div><figure class="slot" style="--col:9;--span:3;--tcol:6;--tspan:3;--mcol:1;--mspan:4" data-role="documentary"><img src="assets/images/coin-2024.png" alt="Official Cosmostatistics Initiative COIN mark"></figure></section>''')
-    work = next(item for item in writing["works"] if item["id"] == data["featured_writing_id"])
-    authors = work["authors"] if isinstance(work["authors"], str) else " and ".join(work["authors"])
-    parts.append(f'''<section class="object-section grid writing-section"><h2 class="slot label" style="--col:1;--span:2;--tcol:1;--tspan:1;--mcol:1;--mspan:4">Writing</h2><div class="slot" style="--col:3;--span:6;--tcol:2;--tspan:5;--mcol:1;--mspan:4"><blockquote class="literary-excerpt">{esc(work["excerpt"]).replace(chr(10), '<br>')}</blockquote><p class="caption"><cite>{esc(work["title"])}</cite><br>{esc(authors)}</p></div><figure class="slot" style="--col:10;--span:2;--tcol:7;--tspan:2;--mcol:1;--mspan:2" data-role="documentary"><img src="{esc(work["cover"])}" alt="{esc(work["cover_alt"])}"></figure></section>''')
-    elsewhere = data["elsewhere"]
-    parts.append(f'''<section class="object-section grid elsewhere-section"><h2 class="slot label" style="--col:1;--span:2;--tcol:1;--tspan:1;--mcol:1;--mspan:4">{esc(elsewhere["label"])}</h2><div class="slot" style="--col:3;--span:6;--tcol:2;--tspan:6;--mcol:1;--mspan:4"><p>{esc(elsewhere["body"])}</p><p class="caption"><a href="{esc(elsewhere["url"])}">{esc(elsewhere["citation"])}</a></p></div></section>''')
-    end_links = "".join(f'<a href="{esc(item["url"])}">{esc(item["label"].format(publication_count=publication_count))}</a>' for item in data["end_links"])
-    parts.append(f'<nav class="object-section grid"><div class="slot link-line" style="--col:3;--span:8;--tcol:2;--tspan:6;--mcol:1;--mspan:4">{end_links}</div></nav>')
-    return "\n".join(parts)
+def explorer_index():
+    tools = {p["name"]:p for p in load("software.json")["published"]}
+    methods = [("SAGUI","sagui","JWST photometry"),
+               ("CAPIVARA","capivara","MaNGA spectra"),
+               ("RadialPaths","radialpaths","JADES profiles"),
+               ("spectropath","spectropath","MaNGA velocities"),
+               ("SCONCE-SCMS","sconce","The 3D cosmic web")]
+    entries=[]
+    for name,slug,label in methods:
+        p=tools[name]
+        guide=esc(p["getting_started_url"])
+        tag='<span class="preprint-label">arXiv preprint</span>' if "arXiv" in p["status"] else ""
+        entries.append(f"""<div><a href="{slug}.html" class="method-entry"><img width="53" height="53" alt="" src="assets/images/marks/{slug}.svg"><b>{name.split("-")[0]}</b><span>{label}</span></a><a href="{guide}" class="manual" aria-label="{name} · {p["tutorial_label"]}">{p["tutorial_label"]}</a>{tag}</div>""")
+    return "".join(entries)
+
+def render_home(data, programme, publication_count):
+    person, study, book = data["identity"], data["study"], data["book"]
+    fig = study['figure']
+    work = next(w for w in load('writing.json')['works'] if w.get('id')==data['featured_writing_id'])
+    art = person['art']
+    highlights = ''.join(f'<a href="{esc(story["url"])}"><span class="kicker">{esc(story["label"])}</span><h2>{esc(story["title"])}</h2><p>{esc(story["body"])}</p></a>' for story in data["features"])
+    programme_links = ''.join(f"""<a href="programme.html#{group['slug']}" class="discipline"><img src="assets/images/observatory/{group['diagram']}.svg" width="280" height="136" alt=""><h3>{esc(group['title'])}</h3><p>{esc(group['short'])}</p></a>""" for group in programme['groups'])
+    plates, notes = [], []
+    gallery = data['gallery']
+    for i, slide in enumerate(gallery):
+        priority = 'high' if i == 0 else 'low'
+        off = '' if i == 0 else ' hidden'
+        plates.append(f'''<img class="sky-plate" src="assets/images/observatory/{esc(slide["slug"])}.webp" alt="{esc(slide["alt"])}" width="2256" height="1410" aria-hidden="{str(i!=0).lower()}" fetchpriority="{priority}">''')
+        notes.append(f'''<div class="plate-note"{off}><span><span class="plate-index">{i+1:02} / {len(gallery):02} &nbsp; · &nbsp; </span>{esc(slide["label"])} · Illustration</span><a href="{esc(slide["url"])}">{esc(slide["title"])}<svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16L16 4M5 4h11v11"/></svg></a></div>''')
+    return f'''<section class="night" id="home" aria-label="Research illustrations" aria-roledescription="carousel">
+      <div class="skyscape">{''.join(plates)}</div>
+      <div class="frame vista">
+        <div class="identity">
+          <p class="overline">{esc(person['field'])}</p>
+          <h1>{esc(person["name"])}</h1>
+          <p class="vita">{esc(person['biography'])}</p>
+          <p class="leadership"><a href="coin.html">Founder of COIN</a><span aria-hidden="true"> · </span><a href="about.html">Chair of the ISI Astrostatistics SIG</a></p>
+          <nav class="start" aria-label="Explore">
+            <a class="programme-cta" href="programme.html">Research Programme</a>
+            <a class="cvlink" href="assets/cv/cv.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M6 2.5h8L19 8v13.5H6zM13.5 3v5H19M9 12h7m-7 4h7"/></svg>Curriculum vitae</a>
+          </nav>
+        </div>
+        <div class="plate-strip">
+          <div class="plate-caption" aria-live="off" aria-atomic="true">{''.join(notes)}</div>
+          <div class="plate-controls" hidden>
+            <button type="button" data-move="-1" aria-label="Previous illustration"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+            <button type="button" data-rotation aria-label="Pause gallery"><svg class="pause-mark" viewBox="0 0 24 24"><path d="M8.5 5v14m7-14v14" stroke-width="2.8"/></svg><svg class="play-mark" viewBox="0 0 24 24"><path d="M6.5 4 19 12 6.5 20Z" fill="currentColor" stroke="none"/></svg></button>
+            <button type="button" data-move="1" aria-label="Next illustration"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="frame editorial">
+    <section id="programme"><header class="spread-head"><h2>Research Programme</h2>
+      <nav class="research-shortcuts" aria-label="Research shortcuts"><a class="readmore" href="#explorers">Interactive figures</a><a class="readmore" href="programme.html#directory">Explore all {sum(len(g['sections']) for g in programme["groups"])} themes</a></nav></header>
+      <p class="personal-line">{esc(data['statement'])}</p>
+      <div class="discipline-nav">{programme_links}</div>
+    </section>
+    <section class="feature-paper" id="sagui">
+      <div><p class="kicker">{esc(study['label'])}</p><h2>{esc(study['title'])}</h2>
+      <p>{esc(study['body'])}</p>{links(study['links'],classes='actions')}</div>
+      <figure class="galaxy">
+      <a href="{fig['src']}" aria-label="Enlarge the SAGUI segmentation maps">
+        <img{attrs(src=fig['src'],alt=fig['alt'],width=fig['width'],height=fig['height'])} loading="lazy">
+      </a>
+      <figcaption>{esc(fig['caption'])} <a href="https://github.com/RafaelSdeSouza/sagui/blob/main/man/figures/sagui_segmentation_mosaic.png">Source</a></figcaption>
+      </figure>
+    </section>
+    <section class="work"><header class="spread-head"><h2><a href="contributions.html">Recent work</a></h2><a class="readmore" href="publications.html">All {publication_count} scholarly works</a></header>
+    <div class="triptych">{highlights}</div>
+    </section>
+    <section id="explorers"><header class="spread-head"><h2>Interactive figures</h2><a class="readmore" href="software.html">Software &amp; tutorials</a></header>
+    <nav class="lab-atlas" aria-label="Interactive figures and tutorials">{explorer_index()}</nav>
+    <nav class="hands-on" aria-label="Other ways to explore"><a href="line-profiles.html">Synthetic lines</a><a href="amada/">Open AMADA</a><a href="research.html#elsewhere">Forest ecology</a></nav></section>
+    <div class="closing-duo"><section id="bayesian-models"><a href="{book['url']}"><img width="494" height="648" loading="lazy" src="{book['cover']}" alt="{esc(book['cover_alt'])}"></a><div><p class="kicker">PROSE Award · 2018</p><h2><a href="{book['url']}">{esc(book['title'])}</a></h2><p>{esc(book['authors'])}</p><p>Cambridge University Press, 2017</p></div></section>
+    <section><a href="coin.html"><img src="assets/images/coin-2024.png" loading="lazy" alt="COIN"></a><div><p class="kicker">Collaboration</p><h2><a href="coin.html">Cosmostatistics Initiative</a></h2><p>{esc(data['coin']['body'])}</p><nav class="actions"><a href="people.html">People &amp; Teaching</a><a href="coin.html">COIN residences</a></nav></div></section></div>
+    <section class="story-window" id="writing" aria-labelledby="fiction-title">
+      <img class="story-art" src="{esc(art['src'])}" alt="{esc(art['alt'])}" loading="lazy">
+      <div class="story-words"><p class="kicker"><a href="writing.html">Science fiction &amp; essays</a></p>
+      <blockquote>{esc(work['excerpt']).replace(chr(10), '<br>')}</blockquote>
+      <h2 id="fiction-title"><a href="{esc(work['url'])}">{esc(work['title'])}</a></h2>
+      <p>{esc(' and '.join(work['authors']))}</p>
+      <nav class="actions"><a href="writing.html">Explore my writing</a></nav></div>
+      <a class="story-book" href="{esc(work['url'])}"><img src="{esc(work['cover'])}" alt="{esc(work['cover_alt'])}" loading="lazy"></a>
+    </section>
+    <aside class="rio" id="rio"><a href="about.html#rio" class="skyline"><img src="assets/images/marks/rio.svg" width="560" height="175" loading="lazy" alt="Sugarloaf Mountain and the cable car above Guanabara Bay"><span>Pão de Açúcar · Rio de Janeiro</span></a>
+    <div><p class="kicker">Rio de Janeiro, Brasil</p><h2>My first sky</h2><p>I’m from Rio. I studied astronomy there before moving to São Paulo for my PhD. The cable car in the drawing is the bondinho, on its way to Pão de Açúcar.</p><nav class="actions"><a href="about.html">More about me</a><a href="writing.html">My fiction and essays</a></nav></div></aside>
+    <p class="credit" id="credits">Gallery · Original Blender illustrations inspired by SAGUI, RadialPaths, spectropath and SCONCE. The scenes are synthetic. <a href="people.html#wavelengths">Hubble and Webb observations</a></p></div>'''
+
+
+def publication_status(record):
+    if "accepted for publication" in record["bibtex"].lower():
+        return "Accepted · arXiv preprint"
+    return "arXiv preprint" if "preprint" in record["facets"] else ""
+
+def render_programme(programme, papers):
+    lookup = {item['id']:item for item in papers}
+    menu, sections = [], []
+    for g, group in enumerate(programme['groups']):
+        choices = ''.join(f'<li><a href="#{v["id"]}"><img src="assets/images/marks/{v["id"]}.svg" alt="" width="30" height="30">{esc(v["theme"])}</a></li>' for v in group['sections'])
+        menu.append(f'<div><img class="glyph" src="assets/images/observatory/{group["diagram"]}.svg" alt="" width="280" height="136"><h2>{esc(group["title"])}</h2><ul>{choices}</ul></div>')
+        sections.append(f'<div class="group-head" id="{group["slug"]}"><h2>{esc(group["title"])}</h2><a href="#directory">All themes</a></div>')
+        for topic in group['sections']:
+            selected = []
+            for key in topic['examples']:
+                p = lookup[key]
+                title = esc(p['title'])
+                href = p['links'][0]['url'] if p['links'] else 'publications.html?topic='+topic['id']
+                status = publication_status(p)
+                if status: title += f' <span class="preprint-label">{status}</span>'
+                selected.append(f'<li><time>{p["year"]}</time><a href="{esc(href)}">{title}</a></li>')
+            related = [dict(label='View related publications ('+str(len(topic['records']))+')', url='publications.html?topic='+topic['id'])]+topic['links']
+            sections.append(f'''<article class="topic" id="{topic['id']}">
+              <div><p class="kicker"><img width="44" height="44" src="assets/images/marks/{topic['id']}.svg" alt="">{esc(topic['theme'])}</p><h3>{esc(topic['title'])}</h3>{paragraphs(topic['paragraphs'])}</div>
+              <aside><h4>Selected work</h4><ul>{''.join(selected)}</ul>{links(related, classes='actions')}</aside>
+            </article>''')
+    return f'''<div class="programme-opening">
+    <header class="new-head"><h1>Research Programme</h1><p class="lead-question">{esc(programme['headline'])}</p><p>{esc(programme['intro'])}</p><nav class="actions"><a href="#directory">Browse themes</a><a href="research.html">Research archive</a><a href="contributions.html">Selected work</a></nav></header>
+    <figure class="depth" id="depth">
+      <div class="relief">
+        <img src="assets/images/observatory/radial-depth-2.webp" alt="Two peaks on a single irregular footprint. Blue and copper regions indicate which centre is closer." width="1680" height="1120" data-shape="2">
+        <img src="assets/images/observatory/radial-depth-1.webp" alt="The same footprint with one centre. The second peak disappears and the contours extend across the entire footprint." width="1680" height="1120" data-shape="1" aria-hidden="true">
+      </div>
+      <div class="depth-controls" role="group" aria-label="RadialPaths reference centres" hidden>
+        <button type="button" data-centres="1" aria-pressed="false">One centre</button>
+        <button type="button" data-centres="2" aria-pressed="true">Two centres</button>
+      </div>
+      <figcaption><a href="research.html#radialpaths">RadialPaths</a> · arXiv preprint · Synthetic example. <span aria-live="polite">Colour marks the nearer centre. Height shows how far inward a point lies between the boundary and that centre.</span></figcaption>
+    </figure>
+    </div>
+    <nav id="directory" aria-label="Research themes">{''.join(menu)}</nav>
+    <div class="programme">{''.join(sections)}</div>
+    <nav class="actions"><a href="research.html">Research archive</a><a href="people.html">People &amp; Teaching</a><a href="contact.html">Contact</a><a href="#directory">All themes</a></nav>'''
+
+
+def render_teaching_example(pair):
+    photo_credit = f'<a href="{esc(pair["source"])}">{esc(pair["object"])}</a> · {esc(pair["credit"])}'
+    return f'''<section class="light-lesson" id="wavelengths">
+      <p class="kicker">Classroom exercise</p>
+      <h2>Where does the dust go?</h2>
+      <p>Find a dark lane in a spiral arm of NGC 628. Follow it into the infrared image. Why does the same dust that obscures starlight at visible wavelengths look bright in the infrared?</p>
+      <button type="button" hidden data-compare aria-haspopup="dialog">Compare Hubble and Webb</button>
+      <p class="lesson-credit">Images from the PHANGS team · <a href="{esc(pair['source'])}">NASA Scientific Visualization Studio</a></p>
+    </section>
+    <dialog id="compare" aria-labelledby="compare-heading">
+      <div class="lightbox-top"><h2 id="compare-heading">NGC 628 <em>in two lights</em></h2><button type="button" data-close aria-label="Close comparison" autofocus>×</button></div>
+      <div class="reveal">
+        <img src="{pair['webb']}" alt="Orange filaments of dust define the arms of NGC 628 in the infrared Webb image." width="2304" height="1443">
+        <img src="{pair['hubble']}" alt="Young blue stars stand out along the same arms in the Hubble view." width="2304" height="1443">
+        <span class="scope-left">Hubble</span><span class="scope-right">Webb</span><i aria-hidden="true"></i>
+        <input type="range" value="50" min="0" max="100" aria-label="Amount of the Hubble image visible" aria-describedby="comparison-help">
+      </div>
+      <p id="comparison-help">Drag the divider or use the arrow keys. Follow a dark dust lane in the Hubble image to see where it glows in Webb’s infrared view.</p>
+      <p class="scope-credit">{photo_credit}</p>
+    </dialog>
+'''
+
+
+def render_people_features(data):
+    feature, exercise=data['feature'],data['exercise']
+    return f'''<header class="new-head"><h1>People &amp; Teaching</h1><p>{esc(data['summary'])}</p>
+    <nav class="actions"><a href="#mentorship">Research students</a><a href="#teaching">Courses</a><a href="#wavelengths">Image comparison</a><a href="programme.html">Research Programme</a></nav></header>
+    <div class="twins"><section><p class="kicker">Student-led research</p><h2>{esc(feature['title'])}</h2><p>{esc(feature['body'])}</p>{links(feature['links'],classes='actions')}</section>
+    <section><p class="kicker">Classroom exercise</p><h2>{esc(exercise['title'])}</h2><p>{esc(exercise['body'])}</p>{links(exercise['links'],classes='actions')}</section></div>'''
+
+
+def render_contact(profile):
+    return f'''<header class="new-head"><h1>Contact</h1><p class="lead-question"><a href="mailto:{esc(profile['email'])}">{esc(profile['email'])}</a></p>
+    <nav class="actions"><a href="assets/cv/cv.pdf">Academic CV</a><a href="{esc(profile['links']['github'])}">GitHub</a><a href="{esc(profile['links']['linkedin'])}">LinkedIn</a><a href="coin.html">COIN</a><a href="about.html">Biography</a></nav></header>
+    <section class="triptych">''' + ''.join(f'<a href="{esc(item["url"])}"><span class="kicker">{esc(item["role"])}</span><h2>{esc(item["institution"])}</h2></a>' for item in profile['affiliations']) + '</section>'
+
+
+def branch_map(data):
+    return '<section class="lineages"><h2>Research collaborations</h2><p class="kicker">Cosmostatistics Initiative</p><div>'+''.join(
+        f'<article><p class="kicker">{esc(rec["field"])}</p><h3>{esc(rec["title"])}</h3><p>{esc(rec["result"])}</p>{links(rec["links"],classes="actions")}</article>' for rec in data['branches']
+    )+'</div>'+ links(data['project_links'],classes="actions")+'</section>'
+
+
+def archive_index(programme):
+    items = ''.join(f'<option value="{t["id"]}">{esc(t["theme"])}</option>' for group in programme["groups"] for t in group["sections"])
+    return f'<div class="by-topic" hidden><label for="topic-filter">Research theme</label><select id="topic-filter"><option value="">All themes</option>{items}</select><button type="button" id="reset-filters">Clear filters</button></div>'
 
 
 RESEARCH_LAYOUTS = {
@@ -353,24 +479,18 @@ def research_entry(item: dict) -> str:
 
 def render_research(data: dict) -> str:
     opening = paragraphs(data["opening"])
-    question_styles = (
-        "--col:3;--span:5;--tcol:2;--tspan:4;--mcol:1;--mspan:4",
-        "--col:9;--span:4;--tcol:6;--tspan:3;--mcol:1;--mspan:4",
-    )
-    questions = "".join(
-        f'<article class="slot proposition" style="{question_styles[index]}" id="{esc(item["id"])}"><h2 class="ordinary-title">{esc(item["title"])}</h2><p class="metadata">{esc(item["status"])}</p><div class="scientific-prose">{paragraphs(item["body"])}</div></article>'
-        for index, item in enumerate(data["current_questions"])
-    )
     entries = "\n".join(research_entry(item) for item in data["current_work"])
     trajectory = "\n".join(research_entry(item) for item in data["trajectory"])
     domains = "".join(f'<li><a href="{esc(item["url"])}">{esc(item["label"])}</a></li>' for item in data["domains"])
     return f'''<span class="anchor-compat" id="research-interest-grid"></span><span class="anchor-compat" id="research-application-grid"></span><span class="anchor-compat" id="research-video-grid"></span><span class="anchor-compat" id="videos"></span>
 <header class="page-opening grid"><h1 class="slot label" style="--col:1;--span:2;--tcol:1;--tspan:2;--mcol:1;--mspan:4">Research</h1><div class="slot reflection" style="--col:3;--span:7;--tcol:2;--tspan:6;--mcol:1;--mspan:4">{opening}</div></header>
-<section class="question-pair grid" id="current-work">{questions}</section>
+<nav class="actions jump"><a href="programme.html">Research Programme</a><a href="contributions.html">Selected work</a><a href="#domains">Browse by subject</a><a href="#elsewhere">Ecology</a></nav>
+<span id="current-work"></span>
 {entries}
 <div class="sequence-marker" aria-label="Recent to early"><span>Recent</span><i aria-hidden="true"></i><span>Early</span></div>
 {trajectory}
-<section class="object-section grid research-terminal-index"><h2 class="slot label" style="--col:1;--span:2;--tcol:1;--tspan:1;--mcol:1;--mspan:4">Across astronomy</h2><div class="slot" style="--col:3;--span:9;--tcol:2;--tspan:7;--mcol:1;--mspan:4"><ol class="domain-sequence" aria-label="Physical scales and observational settings">{domains}</ol>{links(data["end_links"], classes="link-line citation-links")}</div></section>'''
+<section class="open-strip" id="elsewhere"><p class="kicker">Ecology</p><div><h2>Forest expansion in Italy since the 1930s</h2><p>{esc(data["elsewhere"]["body"])}</p><a href="{data['elsewhere']['url']}">{esc(data["elsewhere"]["citation"])}</a></div></section>
+<span id="domains"></span><section class="object-section grid research-terminal-index"><h2 class="slot label" style="--col:1;--span:2;--tcol:1;--tspan:1;--mcol:1;--mspan:4">Across astronomy</h2><div class="slot" style="--col:3;--span:9;--tcol:2;--tspan:7;--mcol:1;--mspan:4"><ol class="domain-sequence" aria-label="Physical scales and observational settings">{domains}</ol>{links(data["end_links"], classes="link-line citation-links")}</div></section>'''
 
 
 def appointment_rows(records: list[dict]) -> str:
@@ -418,7 +538,7 @@ def render_about(data: dict, writing: dict) -> str:
     return f'''<section class="opening grid bio-opening" aria-labelledby="about-title">
 <h1 class="label slot" style="--col:1;--span:2;--tcol:1;--tspan:1;--mcol:1;--mspan:4" id="about-title">Bio</h1>
 <h2 class="slot bio-name" style="--col:3;--span:5;--tcol:2;--tspan:4;--mcol:1;--mspan:4">{esc(opening["name"])}</h2>
-<figure class="slot image-portrait bio-portrait" style="--col:9;--span:4;--tcol:6;--tspan:3;--mcol:1;--mspan:4" data-role="portrait"><img{attrs(src=opening["portrait"], alt=opening["portrait_alt"], width=opening["portrait_width"], height=opening["portrait_height"])}></figure>
+<figure class="slot image-portrait bio-portrait" style="--col:9;--span:4;--tcol:6;--tspan:3;--mcol:1;--mspan:4" data-role="portrait"><img{attrs(src=opening["portrait"], alt=opening["portrait_alt"], width=opening["portrait_width"], height=opening["portrait_height"])}><figcaption id="rio"><img src="assets/images/marks/rio.svg" width="560" height="175" alt="" loading="lazy">Pão de Açúcar (Sugarloaf Mountain) · Rio de Janeiro</figcaption></figure>
 <div class="slot bio-narrative" style="--col:3;--span:5;--tcol:2;--tspan:4;--mcol:1;--mspan:4">{biography}</div>
 {links(opening["links"], classes="slot link-line bio-opening-links", aria_label="Biography links")}
 </section>
@@ -447,16 +567,18 @@ def mentoring_rows(data: dict) -> tuple[str, int]:
         rows = []
         for person in group["records"]:
             total += 1
-            details = [person["degree"]]
-            if person.get("institution"):
+            project = person.get("project")
+            details = [person["degree"]] if project else []
+            if project and person.get("institution"):
                 details.append(person["institution"])
             if person.get("outcome"):
                 details.append(person["outcome"])
+            if not project:details.append(person['degree'])
             detail_markup = "".join(f"<p>{esc(item)}</p>" for item in details)
             name = esc(person["name"])
             if person.get("url"):
                 name = f'<a href="{esc(person["url"])}">{name}</a>'
-            rows.append(f'<article class="mentor-row grid"><div class="slot marginal mentor-date" style="--col:1;--span:2;--tcol:1;--tspan:1;--mcol:1;--mspan:4"><p>{esc(year_range(person))}</p><p>{esc(person["status"])}</p></div><h3 class="slot mentor-name" style="--col:3;--span:4;--tcol:2;--tspan:3;--mcol:1;--mspan:4">{name}</h3><p class="slot mentor-project" style="--col:7;--span:4;--tcol:5;--tspan:3;--mcol:1;--mspan:4">{esc(person["project"])}</p><div class="slot mentor-meta" style="--col:11;--span:2;--tcol:8;--tspan:1;--mcol:1;--mspan:4">{detail_markup}</div></article>')
+            rows.append(f'<article class="mentor-row grid"><div class="slot marginal mentor-date" style="--col:1;--span:2;--tcol:1;--tspan:1;--mcol:1;--mspan:4"><p>{esc(year_range(person))}</p><p>{esc(person["status"])}</p></div><h3 class="slot mentor-name" style="--col:3;--span:4;--tcol:2;--tspan:3;--mcol:1;--mspan:4">{name}</h3><p class="slot mentor-project" style="--col:7;--span:4;--tcol:5;--tspan:3;--mcol:1;--mspan:4">{esc(project or person.get("institution",""))}</p><div class="slot mentor-meta" style="--col:11;--span:2;--tcol:8;--tspan:1;--mcol:1;--mspan:4">{detail_markup}</div></article>')
         groups.append(f'<section class="mentor-group" aria-labelledby="people-{esc(group["id"])}"><h2 class="label people-section-label" id="people-{esc(group["id"])}">{esc(group["label"])}</h2>{"".join(rows)}</section>')
     return "".join(groups), total
 
@@ -471,28 +593,38 @@ def teaching_rows(data: dict) -> tuple[str, int]:
 def render_people(data: dict) -> tuple[str, int, int]:
     mentoring, mentoring_count = mentoring_rows(data)
     teaching, teaching_count = teaching_rows(data)
-    markup = f'<header class="page-opening archive-opening grid"><h1 class="slot label" style="--col:1;--span:2;--tcol:1;--tspan:2;--mcol:1;--mspan:4">Mentoring</h1><p class="slot archive-summary" style="--col:3;--span:8;--tcol:2;--tspan:6;--mcol:1;--mspan:4">{esc(data["summary"])}</p></header><section class="people-catalogue" data-people-catalogue>{mentoring}</section><h2 class="label people-section-label">Teaching</h2><section class="catalogue teaching-catalogue" data-teaching-catalogue>{teaching}</section>'
+    markup = render_people_features(data) + f'<section id="mentorship" class="people-catalogue" data-people-catalogue>{mentoring}</section><h2 id="teaching" class="label people-section-label">Teaching</h2><p class="course-link"><a href="https://github.com/RafaelSdeSouza/astrostats-2025">Astrostatistics at IAG, University of São Paulo · 2025 course materials</a></p><section class="catalogue teaching-catalogue" data-teaching-catalogue>{teaching}</section>'
+    markup += render_teaching_example(load("home.json")["observation"])
     return markup, mentoring_count, teaching_count
 
 
 SOFTWARE_ACTIONS = (
     ("app_url", "Open app"),
     ("paper_url", "Paper"), ("docs_url", "Docs"),
-    ("getting_started_url", "Get Started"), ("github_url", "GitHub"),
+    ("notebook_url", "Notebook"), ("arxiv_url","arXiv version"), ("github_url", "GitHub"),
     ("release_url", "Release"),
 )
 
 
 def software_rows(catalogue: dict) -> tuple[str, int]:
     indexed = []
-    for group in ("published", "systems", "development"):
+    for group in ("published", "systems"):
         for project in catalogue[group]:
             indexed.append((len(indexed), project))
     indexed.sort(key=lambda pair: (-(int(pair[1]["year"]) if pair[1].get("year") else -1), pair[0]))
     rows = []
     for _, project in indexed:
         display = project.get("display_name") or project["name"]
-        actions = [(label, project[field]) for field, label in SOFTWARE_ACTIONS if project.get(field)]
+        actions = [(project['tutorial_label'], project['getting_started_url'])]
+        actions.extend((('arXiv preprint' if field=='paper_url' and 'arxiv.org' in project[field] else label), project[field])
+                       for field, label in SOFTWARE_ACTIONS if project.get(field))
+        if project['name'] in ('SAGUI','CAPIVARA'):
+            actions.insert(0,('Explore regional data',project['name'].lower()+'.html'))
+        if project['name'] in ('RadialPaths','spectropath'):
+            label='Explore JADES' if project['name']=='RadialPaths' else 'Explore MaNGA'
+            actions.insert(0,(label,project['name'].lower()+'.html'))
+        if project['name']=='SCONCE-SCMS':
+            actions.insert(0,('Explore the 3D cosmic web','sconce.html'))
         if project.get("registry_url"):
             actions.append((project.get("registry_label") or "Registry", project["registry_url"]))
         primary = next((project.get(field) for field in ("app_url", "docs_url", "github_url", "paper_url", "release_url", "registry_url") if project.get(field)), None)
@@ -522,6 +654,11 @@ def format_venue(record: dict) -> str:
 
 
 def publication_rows(records: list[dict]) -> str:
+    topics = {}
+    for group in load("programme.json")["groups"]:
+        for item in group["sections"]:
+            for key in item["records"]:
+                topics.setdefault(key, []).append(item["id"])
     rows = []
     preferred = ("DOI", "ADS", "arXiv")
     for record in records:
@@ -534,8 +671,18 @@ def publication_rows(records: list[dict]) -> str:
         facets = " ".join(str(item) for item in record.get("facets", []))
         search_parts = [record.get(key) for key in ("title", "authors", "year", "venue", "publisher", "volume", "number", "pages", "eid")] + [link.get("url") for link in record_links]
         search = " ".join(str(item) for item in search_parts if item).lower()
+        names = record["authors"].split(" and ")
+        def author(s):
+            return '<strong>'+esc(s)+'</strong>' if re.match(r'^de souza, (r[. ]|rafael)',s,re.I) else esc(s)
+        full_list = ' · '.join(author(n) for n in names)
+        if len(names) > 5:
+            author_block = (f'<details class="catalogue-authors"><summary>{author(names[0])} et al. '
+                            f'<span>All {len(names)} authors</span></summary><p>{full_list}</p></details>')
+        else:
+            author_block = f'<p class="catalogue-authors">{full_list}</p>'
+        status = publication_status(record) or record['type']
         displayed_bibtex = "\n".join(line.rstrip() for line in record["bibtex"].splitlines())
-        rows.append(f'<article class="catalogue-row grid publication-row" data-id="{esc(record["id"])}" data-facets="{esc(facets)}" data-first-author="{str(bool(record.get("firstAuthor"))).lower()}" data-search="{esc(search)}"><div class="slot marginal" style="--col:1;--span:2;--tcol:1;--tspan:1;--mcol:1;--mspan:1"><p>{esc(record["year"])}</p><p>{esc(record["type"])}</p></div><div class="slot" style="--col:3;--span:7;--tcol:2;--tspan:5;--mcol:2;--mspan:3"><h2 class="catalogue-title">{title}</h2><p class="catalogue-authors">{esc(record["authors"])}</p></div><div class="slot catalogue-meta" style="--col:10;--span:3;--tcol:7;--tspan:2;--mcol:2;--mspan:3"><p>{esc(format_venue(record))}</p><nav class="link-line">{link_markup}</nav><details><summary>BibTeX</summary><pre>{esc(displayed_bibtex)}</pre></details></div></article>')
+        rows.append(f'<article class="catalogue-row grid publication-row" data-id="{esc(record["id"])}" data-topics="{" ".join(topics.get(record["id"], []))}" data-facets="{esc(facets)}" data-first-author="{str(bool(record.get("firstAuthor"))).lower()}" data-search="{esc(search)}"><div class="slot marginal" style="--col:1;--span:2;--tcol:1;--tspan:1;--mcol:1;--mspan:1"><p>{esc(record["year"])}</p><p>{esc(status)}</p></div><div class="slot" style="--col:3;--span:7;--tcol:2;--tspan:5;--mcol:2;--mspan:3"><h2 class="catalogue-title">{title}</h2>{author_block}</div><div class="slot catalogue-meta" style="--col:10;--span:3;--tcol:7;--tspan:2;--mcol:2;--mspan:3"><p>{esc(format_venue(record))}</p><nav class="link-line">{link_markup}</nav><details><summary>BibTeX</summary><pre>{esc(displayed_bibtex)}</pre></details></div></article>')
     return "\n".join(rows)
 
 
@@ -572,6 +719,14 @@ def render_publication_summary(path: Path, publication_count: int, *, check: boo
         path.write_text(updated, encoding="utf-8")
 
 
+def timepiece():
+    """Parametric clock face. The next dial contracts and rotates inside the last."""
+    ticks = ''.join(f'<path d="M0 -98v{10 if j%5==0 else 4}" stroke-width="{1.8 if j%5==0 else .8}" transform="rotate({j*6})"/>' for j in range(60))
+    dial = f'<defs><g id="city-dial"><circle r="100"/>{ticks}<path d="M-48 -21L0 -74L37 -51" stroke="#b05125" stroke-width="2.3"/></g></defs>'
+    dials = ''.join(f'<use href="#city-dial" transform="rotate({i*23}) scale({.78**i:.5f})"/>' for i in range(10))
+    return '<svg viewBox="-106 -106 212 212" fill="none" stroke="currentColor" stroke-width=".7">' + dial + dials + '</svg>'
+
+
 def writing_rows(data: dict) -> tuple[str, int]:
     rows = []
     works = [work for work in data["works"] if not work.get("featured")]
@@ -584,6 +739,8 @@ def writing_rows(data: dict) -> tuple[str, int]:
         if work.get("cover"):
             alt = work.get("cover_alt") or f'Cover of {work["title"]}'
             cover = f'<figure class="slot writing-cover" style="{cover_style}"><a href="{esc(work["url"])}"><img loading="lazy" src="{esc(work["cover"])}" alt="{esc(alt)}"></a></figure>'
+        if work['id'] == 'a-journey-into-the-void':
+            cover = cover.replace('</figure>', '<figcaption>Cover text · <em>Beyond the Veil</em></figcaption></figure>')
         if work.get("cover"):
             copy_style = "--col:3;--span:6;--tcol:2;--tspan:5;--mcol:1;--mspan:4" if essay else "--col:6;--span:6;--tcol:4;--tspan:5;--mcol:1;--mspan:4"
         else:
@@ -595,8 +752,11 @@ def writing_rows(data: dict) -> tuple[str, int]:
         classes = "writing-item writing-object" if cover else "writing-item writing-text"
         if essay:
             classes += " writing-essay"
-        objects = copy + cover if essay else cover + copy
-        rows.append(f'<article class="{classes} grid"><p class="slot writing-meta" style="--col:1;--span:2;--tcol:1;--tspan:1;--mcol:1;--mspan:4">{esc(meta)}</p>{objects}</article>')
+        if work['id'] == 'the-city-of-endless-time':
+            cover = '<div class="slot city-plate" aria-hidden="true" style="--col:10;--span:3;--tcol:6;--tspan:3;--mcol:1;--mspan:4">' + timepiece() + '</div>'
+            copy = copy.replace('--tcol:2;--tspan:6;', '--tcol:2;--tspan:4;')
+        objects = copy + cover if essay or work['id']=='the-city-of-endless-time' else cover + copy
+        rows.append(f'<article class="{classes} grid" id="{work["id"]}"><p class="slot writing-meta" style="--col:1;--span:2;--tcol:1;--tspan:1;--mcol:1;--mspan:4">{esc(meta)}</p>{objects}</article>')
     return "\n".join(rows), len(works)
 
 
@@ -604,7 +764,7 @@ def render_writing(data: dict) -> tuple[str, int]:
     featured = next(item for item in data["works"] if item.get("featured"))
     authors = featured["authors"] if isinstance(featured["authors"], str) else " and ".join(featured["authors"])
     archive, count = writing_rows(data)
-    return f'''<header class="page-opening writing-feature grid"><h1 class="slot label" style="--col:1;--span:2;--tcol:1;--tspan:2;--mcol:1;--mspan:4">Writing</h1><div class="slot feature-text" style="--col:3;--span:6;--tcol:2;--tspan:5;--mcol:1;--mspan:4"><blockquote class="literary-excerpt">{esc(featured["excerpt"]).replace(chr(10), '<br>')}</blockquote><p class="caption"><cite>{esc(featured["title"])}</cite><br>{esc(authors)}</p><nav class="link-line"><a href="{esc(featured["url"])}">Read</a></nav></div><figure class="slot feature-cover" style="--col:10;--span:2;--tcol:7;--tspan:2;--mcol:2;--mspan:2" data-role="documentary"><img src="{esc(featured["cover"])}" alt="{esc(featured["cover_alt"])}"></figure></header><section class="writing-catalogue" id="writing-grid" aria-labelledby="writing-archive-title"><h2 class="label" id="writing-archive-title">Writing archive</h2><div data-writing-archive>{archive}</div></section>''', count
+    return f'''<header class="page-opening writing-feature grid"><h1 class="slot label" style="--col:1;--span:2;--tcol:1;--tspan:2;--mcol:1;--mspan:4">Writing</h1><div class="slot feature-text" style="--col:3;--span:6;--tcol:2;--tspan:5;--mcol:1;--mspan:4"><p class="kicker">Science fiction</p><blockquote class="literary-excerpt">{esc(featured["excerpt"]).replace(chr(10), '<br>')}</blockquote><p class="caption"><cite>{esc(featured["title"])}</cite><br>{esc(authors)}</p><nav class="link-line"><a href="{esc(featured["url"])}">Read on Wattpad</a></nav></div><figure class="slot feature-cover" style="--col:10;--span:2;--tcol:7;--tspan:2;--mcol:2;--mspan:2" data-role="documentary"><a href="{esc(featured["url"])}"><img src="{esc(featured["cover"])}" alt="{esc(featured["cover_alt"])}"></a></figure></header><section class="writing-catalogue" id="writing-grid" aria-labelledby="writing-archive-title"><h2 class="label" id="writing-archive-title">More fiction &amp; essays</h2><div data-writing-archive>{archive}</div></section>''', count
 
 
 def render_coin(data: dict) -> str:
@@ -613,9 +773,9 @@ def render_coin(data: dict) -> str:
     first = data["first_residence"]
     projects = "".join(f'<a href="{esc(item["url"])}">{esc(item["title"])}</a>' for item in data["projects"])
     return f'''<header class="page-opening coin-feature grid"><h1 class="slot label" style="--col:1;--span:2;--tcol:1;--tspan:2;--mcol:1;--mspan:4">COIN</h1><div class="slot coin-copy" style="--col:3;--span:6;--tcol:2;--tspan:5;--mcol:1;--mspan:4"><h2 class="major-title">{esc(data["name"])}</h2><p class="metadata">Founded {esc(data["founded"])}</p><div class="scientific-prose">{opening}</div>{links(data["links"])}</div><figure class="slot coin-mark" style="--col:10;--span:2;--tcol:7;--tspan:2;--mcol:2;--mspan:2"><img src="{esc(data["mark"])}" alt="{esc(data["mark_alt"])}"></figure></header>
-<section class="coin-residences" aria-labelledby="residences-title"><h2 class="label" id="residences-title">Residence programmes</h2><div class="coin-chronology grid">{residences}</div></section>
+<section class="coin-residences" aria-labelledby="residences-title"><h2 class="label" id="residences-title">Early residence programmes</h2><div class="coin-chronology grid">{residences}</div></section>
 <section class="coin-first grid" aria-labelledby="first-residence-title"><p class="slot metadata" style="--col:1;--span:2;--tcol:1;--tspan:1;--mcol:1;--mspan:4">{esc(first["label"])}</p><div class="slot coin-first-copy" style="--col:3;--span:7;--tcol:2;--tspan:6;--mcol:1;--mspan:4"><h2 id="first-residence-title">{esc(first["title"])}</h2><p>{esc(first["body"])}</p>{links(first["links"])}</div></section>
-<section class="coin-projects grid" aria-labelledby="coin-projects-title"><h2 class="slot label" id="coin-projects-title" style="--col:1;--span:2;--tcol:1;--tspan:2;--mcol:1;--mspan:4">COIN projects</h2><div class="slot project-list" style="--col:3;--span:8;--tcol:2;--tspan:7;--mcol:1;--mspan:4">{projects}{links(data["project_links"])}</div></section>'''
+{branch_map(data)}'''
 
 
 CONTRIBUTION_LAYOUTS = {
@@ -636,9 +796,12 @@ def render_contributions(data: dict) -> str:
         figure = ""
         if item.get("figure"):
             fig = item["figure"]
-            figure = f'<figure class="slot contribution-figure" style="{figure_style}"><img{attrs(src=fig["src"], alt=fig["alt"], width=fig.get("width"), height=fig.get("height"))}><figcaption>{esc(fig["caption"])}</figcaption></figure>'
+            graphic = f'<img{attrs(src=fig["src"], alt=fig["alt"], width=fig.get("width"), height=fig.get("height"))} loading="lazy">'
+            if item.get('id') in {'sagui','radialpaths','capivara'}:
+                graphic = f'<a href="{esc(fig["src"])}" aria-label="Enlarge figure for {esc(item["title"])}">{graphic}</a>'
+            figure = f'<figure class="slot contribution-figure" style="{figure_style}">{graphic}<figcaption>{esc(fig["caption"])}</figcaption></figure>'
         objects = figure + copy if order == "before" else copy + figure
-        records.append(f'<article class="contribution-item {css_class} grid"><p class="slot contribution-year" style="--col:1;--span:2;--tcol:1;--tspan:1;--mcol:1;--mspan:4">{esc(item["year"])}</p>{objects}</article>')
+        records.append(f'<article class="contribution-item {css_class} grid"{attrs(id=item.get("id"))}><p class="slot contribution-year" style="--col:1;--span:2;--tcol:1;--tspan:1;--mcol:1;--mspan:4">{esc(item["year"])}</p>{objects}</article>')
     opening_links = "".join(f'<a href="{esc(item["url"])}">{esc(item["label"])}</a>' for item in data["opening_links"])
     return f'<header class="page-opening grid selected-opening"><h1 class="slot label" style="--col:1;--span:2;--tcol:1;--tspan:2;--mcol:1;--mspan:4">Selected Contributions</h1><nav class="slot link-line" style="--col:3;--span:7;--tcol:2;--tspan:6;--mcol:1;--mspan:4">{opening_links}</nav></header><section class="contribution-sequence" aria-label="Selected scientific contributions">{"".join(records)}</section>'
 
@@ -651,6 +814,10 @@ def main() -> None:
     site = load("site.json")
     profile = load("profile.json")
     publications = load("publications.json")
+    programme = load("programme.json")
+    replace_main(ROOT / "programme.html", "programme", render_programme(programme, publications), check=args.check)
+    replace_main(ROOT / "contact.html", "profile", render_contact(profile), check=args.check)
+    replace_generated(ROOT / "publications.html", "programme", archive_index(programme), check=args.check)
     software = load("software.json")
     writing = load("writing.json")
     home = load("home.json")
@@ -667,7 +834,7 @@ def main() -> None:
     replace_generated(ROOT / "publications.html", "publications", publication_rows(publications), check=args.check)
     render_publication_summary(ROOT / "publications.html", len(publications), check=args.check)
     replace_generated(ROOT / "software.html", "software", software_markup, check=args.check)
-    replace_main(ROOT / "index.html", "home", render_home(home, writing, len(publications)), check=args.check)
+    replace_main(ROOT / "index.html", "home", render_home(home, programme, len(publications)), check=args.check)
     replace_main(ROOT / "research.html", "research", render_research(research), check=args.check)
     replace_main(ROOT / "about.html", "about", render_about(about, writing), check=args.check)
     replace_main(ROOT / "people.html", "people", people_markup, check=args.check)
