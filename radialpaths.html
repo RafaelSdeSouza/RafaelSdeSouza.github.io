@@ -2,18 +2,18 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RadialPaths · Two centres in JADES — Rafael S. de Souza</title>
-<meta name="description" content="A pixel can lie close to the edge of a galaxy and still be halfway along a tidal arm. Pick a pixel, then switch the radial coordinate to see where its light enters the profile.">
+<meta name="description" content="In GDS 2859, pixel (105, 105) lies near the edge. Its distance from centre B is less than half that of the most distant pixel in B’s region. Switch coordinates to see where it falls on each profile.">
 <meta property="og:title" content="RadialPaths · Two centres in JADES">
-<meta property="og:description" content="A pixel can lie close to the edge of a galaxy and still be halfway along a tidal arm. Pick a pixel, then switch the radial coordinate to see where its light enters the profile.">
+<meta property="og:description" content="In GDS 2859, pixel (105, 105) lies near the edge. Its distance from centre B is less than half that of the most distant pixel in B’s region. Switch coordinates to see where it falls on each profile.">
 <meta property="og:url" content="https://rafaelsdesouza.com.br/radialpaths.html">
 <link rel="canonical" href="https://rafaelsdesouza.com.br/radialpaths.html">
 <link rel="icon" href="assets/images/favicon.png">
-<link rel="stylesheet" href="styles.css?v=20270101-3">
-<link rel="stylesheet" href="galaxies.css?v=20270101-3">
-<link rel="stylesheet" href="paths.css?v=20270101-3">
-<script defer src="script.js?v=20270101-3"></script>
+<link rel="stylesheet" href="styles.css?v=20270101-7">
+<link rel="stylesheet" href="galaxies.css?v=20270101-7">
+<link rel="stylesheet" href="paths.css?v=20270101-7">
+<script defer src="script.js?v=20270101-7"></script>
 <script defer src="assets/vendor/d3.v5.9.2.min.js"></script>
-<script defer src="paths.js?v=20270101-3"></script>
+<script defer src="paths.js?v=20270101-7"></script>
 </head>
 <body data-page="radialpaths">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
 <!-- generated:site-header:end -->
 <main id="main" class="frame gl paths">
 <header class="gl-heading"><div><p class="kicker">JWST · JADES GOODS–South</p><h1>RadialPaths</h1></div>
-<div><p>A pixel can lie close to the edge of a galaxy and still be halfway along a tidal arm. Pick a pixel, then switch the radial coordinate to see where its light enters the profile.</p><nav aria-label="Related work"><a href="programme.html#galaxies">Research Programme</a><a href="https://arxiv.org/abs/2608.26326">arXiv preprint</a><a href="https://github.com/RafaelSdeSouza/radialpaths">Code</a><a class="lab-guide" href="https://rafaelsdesouza.com.br/radialpaths/tutorial/">Tutorial</a></nav></div>
+<div><p>In GDS 2859, pixel (105, 105) lies near the edge. Its distance from centre B is less than half that of the most distant pixel in B’s region. Switch coordinates to see where it falls on each profile.</p><nav aria-label="Related work"><a href="programme.html#galaxies">Research Programme</a><a href="https://arxiv.org/abs/2608.26326">arXiv preprint</a><a href="https://github.com/RafaelSdeSouza/radialpaths">Code</a><a class="lab-guide" href="https://rafaelsdesouza.com.br/radialpaths/tutorial/">Tutorial</a></nav></div>
 </header>
 <section aria-label="Two centres in JADES" id="workspace">
 <p id="gl-status" role="status">Loading measurements…</p>
@@ -57,9 +57,9 @@
 </div></section>
 
 <section class="gl-notes" id="methods"><div><h2>Data and methods</h2><nav><a href="https://github.com/RafaelSdeSouza/radialpaths/blob/307719bce67f74a58109aadd0fe6d20da016356d/tests/data/jades_preprocessing_reference.npz">JADES input data</a><a href="research.html#radialpaths">Original construction figure</a></nav></div>
-<div><p>In these two JADES DR2 images, a straight line between two pixels can cross empty sky. I measure distance along paths that stay inside the source mask. The shorter of the paths to A and B determines which centre receives the pixel. A step along a row or column costs one pixel and a diagonal step costs √2.</p>
-<p>Let <i>d</i> be the distance to that centre, <i>b</i> the distance to the mask boundary and <i>R</i> the greatest centre distance in its assigned region. Depth, <i>ρ</i><sub>D</sub> = <i>d</i> / (<i>d</i> + <i>b</i>), responds to a nearby edge. Progression, <i>ρ</i><sub>X</sub> = <i>d</i> / <i>R</i>, measures how far the pixel lies along the region. Try switching between the two on the same pixel.</p>
-<p>These are the F277W measurements behind Figures 4 and 5. The background-subtracted intensity is divided by the brightest value inside each mask. The image uses an asinh stretch. The graph shows medians in 30 equal bins on a symmetric log scale, linear near zero. Shading shows the spread of pixel values in each bin. Bins with fewer than six pixels have no plotted estimate.</p>
+<div><p>In either of these JADES DR2 images, a straight line from a pixel to a centre can cross empty sky. I assign each pixel to whichever centre, A or B, it can reach by the shorter path inside the source mask. A horizontal or vertical step counts as one pixel and a diagonal step as √2.</p>
+<p>Let <i>d</i> be the distance to that centre, <i>b</i> the distance to the boundary and <i>R</i> the largest centre distance in its region. Depth, <i>ρ</i><sub>D</sub> = <i>d</i> / (<i>d</i> + <i>b</i>), approaches one near the edge. Progression, <i>ρ</i><sub>X</sub> = <i>d</i> / <i>R</i>, reaches one only at the greatest distance from the centre.</p>
+<p>The F277W intensities from Figures 4 and 5 are background-subtracted and divided by the peak inside each mask. The image uses an asinh stretch. The curves give median intensity in 30 equal radial bins on a symmetric log scale, linear near zero. Shading spans the 16th to 84th percentiles. I omit bins with fewer than six pixels.</p>
 <p>JWST/NIRCam · JADES GOODS–South · approximately 0.030″ per pixel. Image coordinates start at zero in the lower left of the full cutout. The first view crops the surrounding sky.</p></div></section>
 <nav class="gl-next" aria-label="More interactive research"><a href="sagui.html">SAGUI photometry</a><a href="spectropath.html">spectropath in MaNGA</a><a href="programme.html">Research Programme</a></nav>
 </main>
@@ -67,7 +67,7 @@
 <!-- GENERATED FROM content/site.json. DO NOT EDIT DIRECTLY. -->
 <footer class="site-footer frame grid">
 <p class="slot" style="--col:1;--span:3;--tcol:1;--tspan:3;--mcol:1;--mspan:4">Rafael S. de Souza</p>
-<nav class="slot link-line" style="--col:7;--span:6;--tcol:4;--tspan:5;--mcol:1;--mspan:4" aria-label="Scholarly profiles"><a href="research.html">Research archive</a><a href="contributions.html">Selected work</a><a href="writing.html">Writing</a><a href="assets/cv/cv.pdf">CV</a><a href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0001-7207-4584&amp;sort=date%20desc%2C%20bibcode%20desc&amp;p_=0">ADS</a><a href="https://orcid.org/0000-0001-7207-4584">ORCID</a><a href="https://scholar.google.com/citations?view_op=search_authors&amp;mauthors=Rafael+S.+de+Souza">Google Scholar</a><a href="https://github.com/RafaelSdeSouza">GitHub</a><a href="contact.html">Contact</a></nav>
+<nav class="slot link-line" style="--col:7;--span:6;--tcol:4;--tspan:5;--mcol:1;--mspan:4" aria-label="Scholarly profiles"><a href="contributions.html">Selected contributions</a><a href="methods.html">Mathematics &amp; statistics</a><a href="research.html">Research archive</a><a href="leadership.html">Leadership</a><a href="impact.html">Research in use</a><a href="talks.html">Talks</a><a href="writing.html">Writing</a><a href="cv.html">CV</a><a href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0001-7207-4584&amp;sort=date%20desc%2C%20bibcode%20desc&amp;p_=0">ADS</a><a href="https://orcid.org/0000-0001-7207-4584">ORCID</a><a href="https://github.com/RafaelSdeSouza">GitHub</a><a href="contact.html">Contact</a></nav>
 </footer>
 <!-- generated:site-footer:end -->
 </body></html>

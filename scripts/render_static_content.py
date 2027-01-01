@@ -13,11 +13,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content"
 VISITOR_PAGES = (
+    "gallery.html",
+    "cv.html",
+    "methods.html", "leadership.html", "talks.html", "impact.html",
     "index.html", "programme.html", "line-profiles.html", "sconce.html", "radialpaths.html", "spectropath.html", "sagui.html", "capivara.html", "research.html", "contributions.html", "publications.html",
     "software.html", "coin.html", "people.html", "writing.html", "about.html",
     "contact.html",
 )
 PAGE_KEYS = {
+    "gallery.html":"gallery",
+    "cv.html":"cv",
+    "methods.html":"research",
+    "leadership.html":"about", "talks.html":"talks", "impact.html":"research",
     "index.html": "home",
     "line-profiles.html": "research",
     "sconce.html": "research",
@@ -126,9 +133,10 @@ def replace_main(
     text = path.read_text(encoding="utf-8")
     start = f"<!-- generated:{key}:start -->"
     end = f"<!-- generated:{key}:end -->"
+    origin = "assets/cv/cv.json" if key == "cv-reader" else f"content/{source or key}.json"
     generated = (
         f"{start}\n"
-        f"<!-- GENERATED FROM content/{source or key}.json. DO NOT EDIT THIS SECTION DIRECTLY. -->\n"
+        f"<!-- GENERATED FROM {origin}. DO NOT EDIT THIS SECTION DIRECTLY. -->\n"
         f"{body.rstrip()}\n{end}"
     )
     if start in text:
@@ -251,8 +259,8 @@ def render_home(data, programme, publication_count):
     for i, slide in enumerate(gallery):
         priority = 'high' if i == 0 else 'low'
         off = '' if i == 0 else ' hidden'
-        plates.append(f'''<img class="sky-plate" src="assets/images/observatory/{esc(slide["slug"])}.webp" alt="{esc(slide["alt"])}" width="2256" height="1410" aria-hidden="{str(i!=0).lower()}" fetchpriority="{priority}">''')
-        notes.append(f'''<div class="plate-note"{off}><span><span class="plate-index">{i+1:02} / {len(gallery):02} &nbsp; · &nbsp; </span>{esc(slide["label"])} · Illustration</span><a href="{esc(slide["url"])}">{esc(slide["title"])}<svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16L16 4M5 4h11v11"/></svg></a></div>''')
+        plates.append(f'''<img class="sky-plate" src="assets/images/observatory/{esc(slide["slug"])}.webp" srcset="assets/images/observatory/{esc(slide["slug"])}-small.webp 1120w, assets/images/observatory/{esc(slide["slug"])}.webp 2256w" sizes="(max-width: 680px) 150vw, 88vw" alt="{esc(slide["alt"])}" width="2256" height="1410" aria-hidden="{str(i!=0).lower()}" fetchpriority="{priority}">''')
+        notes.append(f'''<div class="plate-note"{off}><span><span class="plate-index">{i+1:02} / {len(gallery):02} &nbsp; · &nbsp; </span>{esc(slide["label"])} <a class="art-note" href="gallery.html#{esc(slide['slug'])}" aria-label="Image notes for {esc(slide['title'])}">Image notes</a></span><a href="{esc(slide["url"])}">{esc(slide["title"])}<svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16L16 4M5 4h11v11"/></svg></a></div>''')
     return f'''<section class="night" id="home" aria-label="Research illustrations" aria-roledescription="carousel">
       <div class="skyscape">{''.join(plates)}</div>
       <div class="frame vista">
@@ -260,10 +268,10 @@ def render_home(data, programme, publication_count):
           <p class="overline">{esc(person['field'])}</p>
           <h1>{esc(person["name"])}</h1>
           <p class="vita">{esc(person['biography'])}</p>
-          <p class="leadership"><a href="coin.html">Founder of COIN</a><span aria-hidden="true"> · </span><a href="about.html">Chair of the ISI Astrostatistics SIG</a></p>
+          <p class="leadership"><a href="coin.html">Founder of COIN</a><span aria-hidden="true"> · </span><a href="leadership.html">Chair of the ISI Astrostatistics SIG</a></p>
           <nav class="start" aria-label="Explore">
             <a class="programme-cta" href="programme.html">Research Programme</a>
-            <a class="cvlink" href="assets/cv/cv.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M6 2.5h8L19 8v13.5H6zM13.5 3v5H19M9 12h7m-7 4h7"/></svg>Curriculum vitae</a>
+            <a class="cvlink" href="cv.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M6 2.5h8L19 8v13.5H6zM13.5 3v5H19M9 12h7m-7 4h7"/></svg>Curriculum vitae</a>
           </nav>
         </div>
         <div class="plate-strip">
@@ -277,6 +285,7 @@ def render_home(data, programme, publication_count):
       </div>
     </section>
     <div class="frame editorial">
+    {ribbon()}
     <section id="programme"><header class="spread-head"><h2>Research Programme</h2>
       <nav class="research-shortcuts" aria-label="Research shortcuts"><a class="readmore" href="#explorers">Interactive figures</a><a class="readmore" href="programme.html#directory">Explore all {sum(len(g['sections']) for g in programme["groups"])} themes</a></nav></header>
       <p class="personal-line">{esc(data['statement'])}</p>
@@ -292,13 +301,16 @@ def render_home(data, programme, publication_count):
       <figcaption>{esc(fig['caption'])} <a href="https://github.com/RafaelSdeSouza/sagui/blob/main/man/figures/sagui_segmentation_mosaic.png">Source</a></figcaption>
       </figure>
     </section>
-    <section class="work"><header class="spread-head"><h2><a href="contributions.html">Recent work</a></h2><a class="readmore" href="publications.html">All {publication_count} scholarly works</a></header>
+    <section class="work"><header class="spread-head"><h2><a href="publications.html">Recent work</a></h2><a class="readmore" href="publications.html">All {publication_count} scholarly works</a></header>
     <div class="triptych">{highlights}</div>
     </section>
     <section id="explorers"><header class="spread-head"><h2>Interactive figures</h2><a class="readmore" href="software.html">Software &amp; tutorials</a></header>
     <nav class="lab-atlas" aria-label="Interactive figures and tutorials">{explorer_index()}</nav>
-    <nav class="hands-on" aria-label="Other ways to explore"><a href="line-profiles.html">Synthetic lines</a><a href="amada/">Open AMADA</a><a href="research.html#elsewhere">Forest ecology</a></nav></section>
-    <div class="closing-duo"><section id="bayesian-models"><a href="{book['url']}"><img width="494" height="648" loading="lazy" src="{book['cover']}" alt="{esc(book['cover_alt'])}"></a><div><p class="kicker">PROSE Award · 2018</p><h2><a href="{book['url']}">{esc(book['title'])}</a></h2><p>{esc(book['authors'])}</p><p>Cambridge University Press, 2017</p></div></section>
+    <nav class="hands-on" aria-label="Other ways to explore"><a href="methods.html#counts">Count distributions</a><a href="line-profiles.html">Synthetic lines</a><a href="amada/">Open AMADA</a><a href="research.html#elsewhere">Forest ecology</a></nav></section>
+    <section class="fr-lead"><div><p class="kicker">Research leadership</p><h2>From galaxy clusters to exoplanets</h2></div>
+    <div><p>At our first COIN residency we began developing CosmoABC to infer cosmological parameters from counts of galaxy clusters. Years later, other astronomers used the same code to infer how often stars host planets.</p>
+    <nav class="actions"><a href="impact.html#cosmoabc">Kepler and TESS studies</a><a href="leadership.html">Funding and leadership</a><a href="talks.html">Talks and slides</a></nav></div></section>
+    <div class="closing-duo"><section id="bayesian-models"><a href="{book['url']}"><img width="494" height="648" loading="lazy" src="{book['cover']}" alt="{esc(book['cover_alt'])}"></a><div><p class="kicker">PROSE Award · 2018</p><h2><a href="{book['url']}">{esc(book['title'])}</a></h2><p>{esc(book['authors'])}</p><p>Cambridge University Press, 2017</p><nav class="actions"><a href="impact.html#book">Course syllabi</a></nav></div></section>
     <section><a href="coin.html"><img src="assets/images/coin-2024.png" loading="lazy" alt="COIN"></a><div><p class="kicker">Collaboration</p><h2><a href="coin.html">Cosmostatistics Initiative</a></h2><p>{esc(data['coin']['body'])}</p><nav class="actions"><a href="people.html">People &amp; Teaching</a><a href="coin.html">COIN residences</a></nav></div></section></div>
     <section class="story-window" id="writing" aria-labelledby="fiction-title">
       <img class="story-art" src="{esc(art['src'])}" alt="{esc(art['alt'])}" loading="lazy">
@@ -310,8 +322,8 @@ def render_home(data, programme, publication_count):
       <a class="story-book" href="{esc(work['url'])}"><img src="{esc(work['cover'])}" alt="{esc(work['cover_alt'])}" loading="lazy"></a>
     </section>
     <aside class="rio" id="rio"><a href="about.html#rio" class="skyline"><img src="assets/images/marks/rio.svg" width="560" height="175" loading="lazy" alt="Sugarloaf Mountain and the cable car above Guanabara Bay"><span>Pão de Açúcar · Rio de Janeiro</span></a>
-    <div><p class="kicker">Rio de Janeiro, Brasil</p><h2>My first sky</h2><p>I’m from Rio. I studied astronomy there before moving to São Paulo for my PhD. The cable car in the drawing is the bondinho, on its way to Pão de Açúcar.</p><nav class="actions"><a href="about.html">More about me</a><a href="writing.html">My fiction and essays</a></nav></div></aside>
-    <p class="credit" id="credits">Gallery · Original Blender illustrations inspired by SAGUI, RadialPaths, spectropath and SCONCE. The scenes are synthetic. <a href="people.html#wavelengths">Hubble and Webb observations</a></p></div>'''
+    <div><p class="kicker">Rio de Janeiro, Brasil</p><h2>My first sky</h2><p>I’m from Rio de Janeiro, where I studied astronomy before moving to São Paulo for my PhD. That little cable car on its way up Pão de Açúcar is what we call the bondinho.</p><nav class="actions"><a href="about.html">More about me</a><a href="writing.html">My fiction and essays</a></nav></div></aside>
+    <p class="credit" id="credits"><a href="gallery.html">Research gallery</a> · Seven Blender illustrations based on data, figures and results from my work.  <a href="people.html#wavelengths">Hubble and Webb observations</a></p></div>'''
 
 
 def publication_status(record):
@@ -340,7 +352,7 @@ def programme_feature(programme, lookup):
       <header class="rp-intro">
         <h1 id="rp-title">Research <em>Programme</em></h1>
         <p>{esc(programme['intro'])}</p>
-        <nav class="sky-nav"><a href="#directory">Browse all 16 themes <span aria-hidden="true">↓</span></a><a href="research.html">Research archive</a></nav>
+        <nav class="sky-nav"><a href="methods.html">Mathematics &amp; statistics</a><a href="#directory">All 16 themes <span aria-hidden="true">↓</span></a><a href="research.html">Research archive</a></nav>
       </header>
       <div class="rp-feature">
         <p class="rp-label">RadialPaths <span>·</span> {reference['year']} <span>·</span> {publication_status(reference)}</p>
@@ -470,7 +482,7 @@ def render_programme(programme, papers):
 
 def programme_synthetic():
     return f'''<div class="rp-synthetic">
-    <div><p class="kicker">RadialPaths · Teaching example</p><h3>Adding a second centre</h3><p>Keep the outline fixed and give the second peak a centre of its own. Watch the contours between the peaks. Points on opposite sides of that divide now contribute to different profiles.</p><a href="#gds4608">Return to the Webb observation ↑</a></div>
+    <div><p class="kicker">RadialPaths · Teaching example</p><h3>Adding a second centre</h3><p>With one centre, both peaks contribute to a single radial profile. Give the second peak a centre of its own and follow the contours between them. The outline stays the same, yet each peak now has its own profile.</p><a href="#gds4608">Return to the Webb observation ↑</a></div>
     <figure class="depth" id="depth">
       <div class="relief">
         <img src="assets/images/observatory/radial-depth-2.webp" alt="Two peaks on a single irregular footprint. Blue and copper regions indicate which centre is closer." width="1680" height="1120" data-shape="2">
@@ -488,8 +500,8 @@ def render_teaching_example(pair):
     photo_credit = f'<a href="{esc(pair["source"])}">{esc(pair["object"])}</a> · {esc(pair["credit"])}'
     return f'''<section class="light-lesson" id="wavelengths">
       <p class="kicker">Classroom exercise</p>
-      <h2>Where does the dust go?</h2>
-      <p>Find a dark lane in a spiral arm of NGC 628. Follow it into the infrared image. Why does the same dust that obscures starlight at visible wavelengths look bright in the infrared?</p>
+      <h2>Dust lanes in visible and infrared light</h2>
+      <p>Follow a dark lane along one of the spiral arms of NGC 628. As you slide from the Hubble image to the Webb image, look for the infrared glow of the very dust that obscures the stars in visible light.</p>
       <button type="button" hidden data-compare aria-haspopup="dialog">Compare Hubble and Webb</button>
       <p class="lesson-credit">Images from the PHANGS team · <a href="{esc(pair['source'])}">NASA Scientific Visualization Studio</a></p>
     </section>
@@ -517,7 +529,7 @@ def render_people_features(data):
 
 def render_contact(profile):
     return f'''<header class="new-head"><h1>Contact</h1><p class="lead-question"><a href="mailto:{esc(profile['email'])}">{esc(profile['email'])}</a></p>
-    <nav class="actions"><a href="assets/cv/cv.pdf">Academic CV</a><a href="{esc(profile['links']['github'])}">GitHub</a><a href="{esc(profile['links']['linkedin'])}">LinkedIn</a><a href="coin.html">COIN</a><a href="about.html">Biography</a></nav></header>
+    <nav class="actions"><a href="cv.html">Academic CV</a><a href="{esc(profile['links']['github'])}">GitHub</a><a href="{esc(profile['links']['linkedin'])}">LinkedIn</a><a href="coin.html">COIN</a><a href="about.html">Biography</a></nav></header>
     <section class="triptych">''' + ''.join(f'<a href="{esc(item["url"])}"><span class="kicker">{esc(item["role"])}</span><h2>{esc(item["institution"])}</h2></a>' for item in profile['affiliations']) + '</section>'
 
 
@@ -608,8 +620,8 @@ def render_research(data: dict) -> str:
     trajectory = "\n".join(research_entry(item) for item in data["trajectory"])
     domains = "".join(f'<li><a href="{esc(item["url"])}">{esc(item["label"])}</a></li>' for item in data["domains"])
     return f'''<span class="anchor-compat" id="research-interest-grid"></span><span class="anchor-compat" id="research-application-grid"></span><span class="anchor-compat" id="research-video-grid"></span><span class="anchor-compat" id="videos"></span>
-<header class="page-opening grid"><h1 class="slot label" style="--col:1;--span:2;--tcol:1;--tspan:2;--mcol:1;--mspan:4">Research</h1><div class="slot reflection" style="--col:3;--span:7;--tcol:2;--tspan:6;--mcol:1;--mspan:4">{opening}</div></header>
-<nav class="actions jump"><a href="programme.html">Research Programme</a><a href="contributions.html">Selected work</a><a href="#domains">Browse by subject</a><a href="#elsewhere">Ecology</a></nav>
+<header class="page-opening grid"><h1 class="slot label" style="--col:1;--span:2;--tcol:1;--tspan:2;--mcol:1;--mspan:4">Research archive</h1><div class="slot reflection" style="--col:3;--span:7;--tcol:2;--tspan:6;--mcol:1;--mspan:4">{opening}</div></header>
+<nav class="actions jump"><a href="programme.html">Research Programme</a><a href="contributions.html">Selected work</a><a href="methods.html">Mathematics &amp; statistics</a><a href="#domains">Browse by subject</a><a href="#elsewhere">Ecology</a></nav>
 <span id="current-work"></span>
 {entries}
 <div class="sequence-marker" aria-label="Recent to early"><span>Recent</span><i aria-hidden="true"></i><span>Early</span></div>
@@ -667,6 +679,7 @@ def render_about(data: dict, writing: dict) -> str:
 <div class="slot bio-narrative" style="--col:3;--span:5;--tcol:2;--tspan:4;--mcol:1;--mspan:4">{biography}</div>
 {links(opening["links"], classes="slot link-line bio-opening-links", aria_label="Biography links")}
 </section>
+{ribbon()}
 <section class="archive-section bio-current" aria-labelledby="current-title"><h2 class="label section-label" id="current-title">Current</h2><div class="archive-list">{''.join(current)}</div></section>
 <section class="archive-section compact-appointments" id="career" aria-labelledby="trajectory-title"><h2 class="label section-label" id="trajectory-title">Trajectory · 2010—present</h2><div class="archive-list">{appointment_rows(data["appointments"])}</div></section>
 <section class="archive-section bio-recognition" aria-labelledby="recognition-title"><h2 class="label section-label" id="recognition-title">Recognition</h2><div class="archive-list">{''.join(recognition)}</div></section>
@@ -680,7 +693,7 @@ def render_about(data: dict, writing: dict) -> str:
 <section class="archive-section grid bio-end" aria-label="Short biography and curriculum vitae">
 <div class="slot short-bio" style="--col:1;--span:2;--tcol:1;--tspan:1;--mcol:1;--mspan:4"><h2 class="label">Short bio</h2></div>
 <div class="slot short-bio-copy" style="--col:3;--span:6;--tcol:2;--tspan:4;--mcol:1;--mspan:4"><p>{esc(data["short_bio"])}</p></div>
-<div class="slot full-cv" style="--col:10;--span:3;--tcol:6;--tspan:3;--mcol:1;--mspan:4"><h2 class="label">Full curriculum vitae</h2><p><a href="assets/cv/cv.pdf">View / download CV</a></p></div>
+<div class="slot full-cv" style="--col:10;--span:3;--tcol:6;--tspan:3;--mcol:1;--mspan:4"><h2 class="label">Full curriculum vitae</h2><p><a href="cv.html">Read or download the full CV</a></p></div>
 {links(data["selected_links"], classes="slot link-line bio-selected-links", aria_label="Selected professional links")}
 </section>'''
 
@@ -715,10 +728,16 @@ def teaching_rows(data: dict) -> tuple[str, int]:
     return "".join(rows), len(rows)
 
 
+def student_path():
+    return """<section class="fr-lead"><div><p class="kicker">Student-led research</p><h2>From masking to morphology</h2></div>
+    <div><p>How do we compare galaxy shapes when foreground stars interfere? Yash Gondhalekar led the galmask paper on removing contaminating sources. He then led our study of jellyfish galaxy candidates in Fornax, Antlia and Hydra, using the software to prepare S-PLUS images for comparison.</p>
+    <nav class="actions"><a href="https://doi.org/10.3847/2515-5172/ac780b">galmask</a><a href="https://doi.org/10.1093/mnras/stae1410">S-PLUS study</a><a href="impact.html#book">Teaching resources</a><a href="talks.html">Talks and slides</a></nav></div></section>"""
+
+
 def render_people(data: dict) -> tuple[str, int, int]:
     mentoring, mentoring_count = mentoring_rows(data)
     teaching, teaching_count = teaching_rows(data)
-    markup = render_people_features(data) + f'<section id="mentorship" class="people-catalogue" data-people-catalogue>{mentoring}</section><h2 id="teaching" class="label people-section-label">Teaching</h2><p class="course-link"><a href="https://github.com/RafaelSdeSouza/astrostats-2025">Astrostatistics at IAG, University of São Paulo · 2025 course materials</a></p><section class="catalogue teaching-catalogue" data-teaching-catalogue>{teaching}</section>'
+    markup = render_people_features(data) + student_path() + f'<section id="mentorship" class="people-catalogue" data-people-catalogue>{mentoring}</section><h2 id="teaching" class="label people-section-label">Teaching</h2><p class="course-link"><a href="https://github.com/RafaelSdeSouza/astrostats-2025">Astrostatistics at IAG, University of São Paulo · 2025 course materials</a></p><section class="catalogue teaching-catalogue" data-teaching-catalogue>{teaching}</section>'
     markup += render_teaching_example(load("home.json")["observation"])
     return markup, mentoring_count, teaching_count
 
@@ -750,6 +769,8 @@ def software_rows(catalogue: dict) -> tuple[str, int]:
             actions.insert(0,(label,project['name'].lower()+'.html'))
         if project['name']=='SCONCE-SCMS':
             actions.insert(0,('Explore the 3D cosmic web','sconce.html'))
+        if project['name'] in ('SCONCE-SCMS','cosmoabc'):
+            actions.append(('Independent applications', 'impact.html#'+('sconce' if project['name']=='SCONCE-SCMS' else 'cosmoabc')))
         if project.get("registry_url"):
             actions.append((project.get("registry_label") or "Registry", project["registry_url"]))
         primary = next((project.get(field) for field in ("app_url", "docs_url", "github_url", "paper_url", "release_url", "registry_url") if project.get(field)), None)
@@ -898,37 +919,143 @@ def render_coin(data: dict) -> str:
     first = data["first_residence"]
     projects = "".join(f'<a href="{esc(item["url"])}">{esc(item["title"])}</a>' for item in data["projects"])
     return f'''<header class="page-opening coin-feature grid"><h1 class="slot label" style="--col:1;--span:2;--tcol:1;--tspan:2;--mcol:1;--mspan:4">COIN</h1><div class="slot coin-copy" style="--col:3;--span:6;--tcol:2;--tspan:5;--mcol:1;--mspan:4"><h2 class="major-title">{esc(data["name"])}</h2><p class="metadata">Founded {esc(data["founded"])}</p><div class="scientific-prose">{opening}</div>{links(data["links"])}</div><figure class="slot coin-mark" style="--col:10;--span:2;--tcol:7;--tspan:2;--mcol:2;--mspan:2"><img src="{esc(data["mark"])}" alt="{esc(data["mark_alt"])}"></figure></header>
+<section class="fr-feature fr-coin"><div><p class="kicker">Eighth residence · Brazil · September 2025</p><h2>Reading galaxies in colour</h2>
+<p>At our eighth residency, in Brazil, we worked on the colours of galaxies in Webb images. The project grew into our 2026 paper on SAGUI. In the interactive figure, select a region of the galaxy to see how its light varies from one filter to the next.</p>
+<nav class="actions"><a href="sagui.html">Explore the data</a><a href="https://cosmostatistics-initiative.org/projects/sagui/">Team and results</a><a href="https://cosmostatistics-initiative.org/residence-programs/crp-8-08-15-sep-2025-brazil/">Residency</a><a href="leadership.html">Research leadership</a></nav></div>
+<a href="sagui.html"><img src="assets/images/research/sagui-segmentation-mosaic.png" width="4200" height="2800" alt="Six colour-coded galaxy segmentations from the SAGUI paper"></a></section>
 <section class="coin-residences" aria-labelledby="residences-title"><h2 class="label" id="residences-title">Early residence programmes</h2><div class="coin-chronology grid">{residences}</div></section>
-<section class="coin-first grid" aria-labelledby="first-residence-title"><p class="slot metadata" style="--col:1;--span:2;--tcol:1;--tspan:1;--mcol:1;--mspan:4">{esc(first["label"])}</p><div class="slot coin-first-copy" style="--col:3;--span:7;--tcol:2;--tspan:6;--mcol:1;--mspan:4"><h2 id="first-residence-title">{esc(first["title"])}</h2><p>{esc(first["body"])}</p>{links(first["links"])}</div></section>
+<section class="coin-first grid" aria-labelledby="first-residence-title"><p class="slot metadata" style="--col:1;--span:2;--tcol:1;--tspan:1;--mcol:1;--mspan:4">{esc(first["label"])}</p><div class="slot coin-first-copy" style="--col:3;--span:7;--tcol:2;--tspan:6;--mcol:1;--mspan:4"><h2 id="first-residence-title">{esc(first["title"])}</h2><p>{esc(first["body"])}</p>{links(first["links"])}<p><a class="fr-credit" href="impact.html#cosmoabc">CosmoABC in exoplanet studies</a></p></div></section>
 {branch_map(data)}'''
 
 
-CONTRIBUTION_LAYOUTS = {
-    "scientific-plate": ("contribution-plate", "--col:3;--span:3;--tcol:2;--tspan:3;--mcol:1;--mspan:4", "--col:6;--span:7;--tcol:5;--tspan:4;--mcol:1;--mspan:4", "after"),
-    "quiet": ("contribution-quiet", "--col:3;--span:7;--tcol:2;--tspan:6;--mcol:1;--mspan:4", None, ""),
-    "object-left": ("contribution-map", "--col:9;--span:4;--tcol:6;--tspan:3;--mcol:1;--mspan:4", "--col:3;--span:5;--tcol:2;--tspan:4;--mcol:1;--mspan:4", "before"),
-    "compact": ("contribution-compact", "--col:3;--span:6;--tcol:2;--tspan:5;--mcol:1;--mspan:4", None, ""),
-    "offset": ("contribution-compact contribution-offset", "--col:5;--span:6;--tcol:3;--tspan:5;--mcol:1;--mspan:4", None, ""),
-    "documentary": ("contribution-book", "--col:6;--span:6;--tcol:4;--tspan:5;--mcol:1;--mspan:4", "--col:3;--span:2;--tcol:2;--tspan:2;--mcol:1;--mspan:2", "before"),
-}
+def ribbon():
+    return """<nav class="fr-ribbon" aria-label="Research and teaching">
+    <a href="methods.html">Mathematics &amp; statistics</a><a href="contributions.html">Selected contributions</a><a href="leadership.html">Leadership</a>
+    <a href="impact.html">Research in use</a><a href="talks.html">Talks &amp; seminars</a></nav>"""
 
 
-def render_contributions(data: dict) -> str:
-    records = []
-    for item in data["items"]:
-        css_class, copy_style, figure_style, order = CONTRIBUTION_LAYOUTS[item["layout"]]
-        copy = f'<div class="slot contribution-copy" style="{copy_style}"><h2>{esc(item["title"])}</h2><p>{esc(item["body"])}</p>{links(item["links"])}</div>'
-        figure = ""
-        if item.get("figure"):
-            fig = item["figure"]
-            graphic = f'<img{attrs(src=fig["src"], alt=fig["alt"], width=fig.get("width"), height=fig.get("height"))} loading="lazy">'
-            if item.get('id') in {'sagui','radialpaths','capivara'}:
-                graphic = f'<a href="{esc(fig["src"])}" aria-label="Enlarge figure for {esc(item["title"])}">{graphic}</a>'
-            figure = f'<figure class="slot contribution-figure" style="{figure_style}">{graphic}<figcaption>{esc(fig["caption"])}</figcaption></figure>'
-        objects = figure + copy if order == "before" else copy + figure
-        records.append(f'<article class="contribution-item {css_class} grid"{attrs(id=item.get("id"))}><p class="slot contribution-year" style="--col:1;--span:2;--tcol:1;--tspan:1;--mcol:1;--mspan:4">{esc(item["year"])}</p>{objects}</article>')
-    opening_links = "".join(f'<a href="{esc(item["url"])}">{esc(item["label"])}</a>' for item in data["opening_links"])
-    return f'<header class="page-opening grid selected-opening"><h1 class="slot label" style="--col:1;--span:2;--tcol:1;--tspan:2;--mcol:1;--mspan:4">Selected Contributions</h1><nav class="slot link-line" style="--col:3;--span:7;--tcol:2;--tspan:6;--mcol:1;--mspan:4">{opening_links}</nav></header><section class="contribution-sequence" aria-label="Selected scientific contributions">{"".join(records)}</section>'
+def section_open(title, text, tag="Astrophysics & astrostatistics"):
+    return f'<header class="fr-opening"><p class="kicker">{esc(tag)}</p><h1>{esc(title)}</h1><p>{esc(text)}</p></header>'
+
+
+def render_contributions(data):
+    topics = {s['id']:s for g in load("programme.json")["groups"] for s in g["sections"]}
+    essays = []
+    nav = []
+    used = set()
+    for item in data["essays"]:
+        key = item["key"]
+        base = {}
+        if 'source' in item:
+            base = data['items'][item['source']]
+            used.add(item['source'])
+        fig = item.get('figure',base.get('figure'))
+        if fig:
+            caption = (fig.get('source','')+' · ' if 'source' in fig else '') + fig['caption']
+            plate = f"""<figure class="fr-plate"><a href="{esc(fig["src"])}" aria-label="Enlarge {esc(item['subject'])} figure"><img loading="lazy" src="{esc(fig['src'])}" alt="{esc(fig['alt'])}" width="{fig['width']}" height="{fig['height']}"></a><figcaption>{esc(caption)}</figcaption></figure>"""
+        else:
+            plate = programme_rates(topics['nuclear']['table'])
+        nav.append(f'<a href="#{key}">{esc(item["subject"])}</a>')
+        essays.append(f"""<article class="fr-essay" id="{key}"><div><p class="kicker">{item['year']} · {esc(item['subject'])}</p>
+        <h2>{esc(item['title'])}</h2>{paragraphs(item['copy'])}
+        <p class="fr-credit">{esc(item['role'])}</p>
+        {links(item.get('links',base.get('links')),classes='actions')}</div>{plate}</article>""")
+    more = []
+    for i,item in enumerate(data["items"]):
+        if i in used:
+            continue
+        picture = ''
+        if item.get('figure'):
+            picture=f"""<a href="{esc(item['figure']['src'])}">View figure</a>"""
+        more.append(f"""<details class="fr-more"{attrs(id=item.get('id'))}><summary><span>{esc(item['year'])}</span>{esc(item['title'])}</summary>
+        <p>{esc(item['body'])}</p>{links(item['links'],classes='actions')}{picture}</details>""")
+    return (section_open('Selected contributions','I chose six results for which a figure tells much of the story, from the colours of a galactic bar to the rate at which deuterium burned in the early Universe.','Research')+
+        '<nav class="fr-index" aria-label="Jump to a result">'+''.join(nav)+'</nav>'+''.join(essays)+
+        '<section class="fr-also"><h2>Further reading</h2>'+''.join(more)+'</section>'+
+        '<nav class="actions"><a href="methods.html">Mathematics &amp; statistics</a><a href="programme.html">All 16 themes</a><a href="research.html">Research archive</a><a href="publications.html">Publication record</a><a href="impact.html">Research in use</a></nav>')
+
+
+def render_impact(data):
+    heading=section_open("Research in use","We developed CosmoABC to study galaxy clusters. One of its later applications was to estimate how common small planets are around young stars. Here are a few of the uses other researchers and teachers have found for our work.","Applications & teaching")
+    index=''.join(f'<a href="#{d["key"]}">{label}</a>' for d,label in zip(data,("SCONCE","SPICY","CosmoABC","Bayesian models","Teddy &amp; Happy")))
+    output=[heading,'<nav class="fr-index" aria-label="Work in use">'+index+'</nav>']
+    for d in data:
+        cases=[]
+        for row in d['uses']:
+            kind='Research article' if row['kind']=='Journal' else row['kind']
+            cases.append(f"""<article><p class="kicker">{esc(kind)} · {esc(row['where'])}</p>
+            <h3><a href="{esc(row['ref'])}">{esc(row['authors'])}</a></h3><p>{esc(row['text'])}</p></article>""")
+        output.append(f"""<section class="fr-series" id="{d['key']}"><div><h2>{esc(d['title'])}</h2>
+        <p><a href="{esc(d['url'])}">{esc(d['origin'])}</a></p><a class="fr-credit" href="{esc(d['here'])}">{esc(d['act'])}</a>
+        </div><div>{''.join(cases)}</div></section>""")
+    return ''.join(output)+"""<aside class="fr-note">I selected examples documented by December 2026. For each application I checked the authors against those of the original paper and found no overlap. Some of the later studies share authors with one another. The teaching examples follow the descriptions in the syllabi and tutorial.</aside>"""+ribbon()
+
+
+def render_talks(items):
+    out=[section_open("Invited talks & seminars","In these lectures and workshops I discuss how we use statistics and machine learning to study stars and galaxies. Several talks include slides or a recording.","Lectures & meetings")]
+    for item in items:
+        out.append(f"""<article class="fr-talk"><p class="fr-year">{esc(item['year'])}</p>
+        <div><p class="kicker">{esc(item['kind'])}</p><h2>{esc(item['title'])}</h2>
+        <p>{esc(item['venue'])}</p></div>{links(item['links'],classes="actions")}</article>""")
+    return ''.join(out)+ribbon()
+
+
+def render_gallery(plates):
+    title = section_open("Research gallery", "In one of these landscapes, the height of a hill measures the brightness of a pixel. In another, it tells us how far inside a galaxy the pixel lies. I made these seven illustrations in Blender from the data and figures in our work, adding the background stars and glow for the pleasure of it.", "Data and figures")
+    menu = '<nav class="fr-index" aria-label="Image index">'+''.join(f'<a href="#{p["slug"]}">{esc(p["label"].split(" · ")[0])}</a>' for p in plates)+'</nav>'
+    body=[title,menu]
+    for i, p in enumerate(plates,1):
+        key=esc(p['slug'])
+        src="assets/images/observatory/"+key
+        linklist=[dict(label=p['action'],url=p['url']),dict(label=p['paper'],url=p['doi']),dict(label=p['fig'],url=p['source'])]
+        body.append(f"""<section id="{key}" class="fr-essay art-essay">
+        <div><p class="kicker">{i:02} &nbsp; · &nbsp; {esc(p["label"])}</p><h2>{esc(p["heading"])}</h2>
+        <p>{esc(p['story'])}</p>{links(linklist,classes="actions",aria_label=p['heading'])}</div>
+        <figure class="fr-plate"><a href="{src}.webp" aria-label="Open the full image of {esc(p['heading'])}"><img src="{src}.webp" srcset="{src}-small.webp 1120w, {src}.webp 2256w" sizes="(max-width: 880px) 96vw, 52vw" loading="lazy" alt="{esc(p['alt'])}" width="2256" height="1410"></a>
+        <figcaption>{esc(p['encoding'])}</figcaption></figure></section>""")
+    body.append('<nav class="fr-ribbon" aria-label="Related pages"><a href="index.html">Home</a><a href="programme.html">Research Programme</a><a href="index.html#explorers">Interactive figures</a><a href="#main">Back to top</a></nav>')
+    return "".join(body)
+
+
+def render_methods(data):
+    body=[section_open("Mathematics & statistics",data['lead'],"Research methods")]
+    body.append('<nav class="fr-index" aria-label="Methods">'+''.join(f'<a href="#{r["id"]}">{esc(r["topic"])}</a>' for r in data["items"])+'</nav>')
+    for row in data['items']:
+        figure = f'''<figure class="fr-plate"><a href="{row['figure']}"><img src="{row['figure']}" loading="lazy" alt="{esc(row['alt'])}"></a><figcaption>{esc(row['caption'])}</figcaption></figure>'''
+        if row['id']=='counts':
+            figure = '''<figure class="fr-plate" id="count-law" hidden>
+            <svg viewBox="0 0 486 318" role="img" aria-label="Distribution of true counts and density of measured values"></svg>
+            <div class="count-adjust"><label>Dispersion parameter <i>k</i> <output for="shape"></output><input type="range" id="shape" min="2" max="40" step="1" value="5"></label>
+            <label>Measurement error <i>σ</i> <output for="noise"></output><input type="range" id="noise" min="0.15" max="1.5" step="0.05" value="0.25"></label></div>
+            <p class="count-stats" aria-live="polite"></p><button type="button">Reset</button>
+            <figcaption>Illustrative parameters, with mean count 5. Larger k reduces the variation between galaxies. Increasing σ blurs the peaks in the lower panel. A Gaussian estimate can extend below zero even though the count cannot. Both plots show a finite range.</figcaption></figure>'''
+        maths = f'<p class="identity-math">{row["formula"]}</p>' if row.get('formula') else ""
+        body.append(f'''<section class="fr-essay" id="{row['id']}"><div>
+          <p class="kicker">{esc(row["tag"])}</p><h2>{esc(row["title"])}</h2>
+          <p>{esc(row['intro'])}</p>{maths}{paragraphs(row["body"])}
+          {links(row['links'],classes="actions")}</div>{figure}</section>''')
+    return ''.join(body)+ribbon()
+
+
+
+def render_leadership():
+    amounts = json.loads((CONTENT / "about.json").read_text(encoding="utf-8"))["award_usd_approx"]
+    usd = {key: f"US${value:,}" for key, value in amounts.items()}
+    return section_open("Research leadership","I founded the Cosmostatistics Initiative in 2014. Emille E. O. Ishida, Alberto Krone-Martins and I now co-chair COIN. At each residency we bring astronomers, statisticians and computer scientists together for a week of joint research.","COIN & astrostatistics")+f"""
+    <section class="fr-feature"><div><p class="kicker">Brazil · 2025</p><h2>A week with Webb images</h2>
+    <p>At our eighth COIN residency in Brazil, we had several images of each galaxy, one through each Webb filter. A patch of the galaxy that looked much like its neighbour in one image could look quite different in another.</p><p>We used the full set of colours to decide which pixels to group. I led the resulting paper on SAGUI.</p>
+    <nav class="actions"><a href="coin.html">COIN residences</a><a href="https://cosmostatistics-initiative.org/projects/sagui/">Project team</a><a href="sagui.html">Explore SAGUI</a></nav></div>
+    <figure class="fr-plate"><img src="assets/images/research/sagui-segmentation-mosaic.png" width="4200" height="2800" alt="Six galaxies with regions identified by their colours across filters."><figcaption>JADES galaxies. Labels identify regions separately in each galaxy. <a href="https://doi.org/10.1093/mnras/stag1062">de Souza et al. (2026)</a></figcaption></figure></section>
+    <section class="fr-series" id="funding"><div><p class="kicker">Grants and fellowships</p><h2>Research funding</h2><p>Award values are approximate US dollar equivalents.</p></div><div>
+    <article><p class="kicker">Principal investigator · 2025–2029</p><h3>Hyperspectral Image Segmentation at Scale</h3><p><strong>CNPq, Brazil · {usd['cnpq']}</strong></p><p>A hyperspectral camera records a spectrum at each point in an image. I study how to group points with similar spectra when the image is too large to compare every pair directly.</p><nav class="actions"><a href="capivara.html">Explore the MaNGA example</a></nav></article>
+    <article><p class="kicker">Principal investigator · 2021–2023</p><h3>MESCAL</h3><p><strong>National Natural Science Foundation of China · {usd['mescal']}</strong></p><p>In MESCAL (Multidimensional Exploration of Stellar Clusters via Automated Learning) we combined several measurements of each star to search for clusters in survey catalogues.</p><nav class="actions"><a href="https://www.kicc.cam.ac.uk/files/research_talk_rafael_2023_cambridge.pdf">Lecture slides</a></nav></article>
+    <article><h3>Talent awards and fellowship</h3><p><strong>CAS Talents Programme · {usd['cas']}</strong><br>Chinese Academy of Sciences, 2021–2023</p><p><strong>Shanghai Talents Programme · {usd['shanghai']}</strong><br>Shanghai Municipality, 2017–2020</p><p><strong>MTA Fellowship · {usd['mta']}</strong><br>Hungarian Academy of Sciences, 2014–2016</p></article></div></section>
+    <section class="fr-series"><div><p class="kicker">Professional service</p><h2>Astrostatistics across disciplines</h2></div><div>
+    <article><h3>International Statistical Institute</h3><p>I chair the <a href="https://isi-web.org/nl/node/149">Astrostatistics Special Interest Group</a>. From 2016 to 2023 I served as Vice-President for Development of the International Astrostatistics Association.</p></article>
+    <article><h3>Teaching and supervision</h3><p>At Hertfordshire I taught machine learning and statistical methods to master’s students. My research students have led papers on fitting galaxy profiles, masking contaminating sources and removing noise from images.</p>
+    <nav class="actions"><a href="people.html">Students and their work</a><a href="impact.html#book">Courses using our book</a><a href="cv.html">Full CV</a></nav></article>
+    </div></section>"""+ribbon()
+
 
 
 def main() -> None:
@@ -972,6 +1099,13 @@ def main() -> None:
     replace_main(ROOT / "coin.html", "coin", render_coin(coin), check=args.check)
     replace_main(ROOT / "contributions.html", "contributions", render_contributions(contributions), check=args.check)
 
+    replace_main(ROOT / "impact.html", "impact", render_impact(load("impact.json")), check=args.check)
+    replace_main(ROOT / "talks.html", "talks", render_talks(load("talks.json")), check=args.check)
+    from render_cv import render as render_academic_cv
+    replace_main(ROOT / "cv.html","cv-reader",render_academic_cv(),check=args.check,source="cv-reader")
+    replace_main(ROOT / "gallery.html","plates",render_gallery(load("home.json")["gallery"]),source="home",check=args.check)
+    replace_main(ROOT / "methods.html","methods",render_methods(load("methods.json")),check=args.check)
+    replace_main(ROOT / "leadership.html", "leadership", render_leadership(), check=args.check, source="about")
     for page_name in VISITOR_PAGES:
         replace_chrome(ROOT / page_name, site, profile, check=args.check)
 

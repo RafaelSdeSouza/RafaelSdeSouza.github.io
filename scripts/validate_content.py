@@ -176,7 +176,7 @@ def validate_all(content_dir: Path = CONTENT) -> dict[str, int]:
     if len(projects) != 24:
         raise ContentError(f"content/software.json: expected 24 projects, found {len(projects)}")
     for project in projects:
-        required(project, ("name", "purpose", "problem", "status", "getting_started_url", "tutorial_label"), "content/software.json", project.get("name", "project"))
+        required(project, ("name", "purpose", "problem", "status", "getting_started_url", "tutorial_label", "logo"), "content/software.json", project.get("name", "project"))
         if project.get("year") not in (None, ""):
             try:
                 int(project["year"])

@@ -2,17 +2,17 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CAPIVARA · Spectra by region — Rafael S. de Souza</title>
-<meta name="description" content="Select a region to see its spectrum. Compare the light from two parts of a galaxy, then zoom in on an emission line.">
+<meta name="description" content="In MaNGA 8932-3701, compare the Hα peaks in regions 5 and 7. Switch to flux density per spaxel and their relative heights reverse.">
 <meta property="og:title" content="CAPIVARA · Spectra by region">
-<meta property="og:description" content="Select a region to see its spectrum. Compare the light from two parts of a galaxy, then zoom in on an emission line.">
+<meta property="og:description" content="In MaNGA 8932-3701, compare the Hα peaks in regions 5 and 7. Switch to flux density per spaxel and their relative heights reverse.">
 <meta property="og:url" content="https://rafaelsdesouza.com.br/capivara.html">
 <link rel="canonical" href="https://rafaelsdesouza.com.br/capivara.html">
 <link rel="icon" href="assets/images/favicon.png">
-<link rel="stylesheet" href="styles.css?v=20270101-3">
-<link rel="stylesheet" href="galaxies.css?v=20270101-3">
-<script defer src="script.js?v=20270101-3"></script>
+<link rel="stylesheet" href="styles.css?v=20270101-7">
+<link rel="stylesheet" href="galaxies.css?v=20270101-7">
+<script defer src="script.js?v=20270101-7"></script>
 <script defer src="assets/vendor/d3.v5.9.2.min.js"></script>
-<script defer src="galaxies.js?v=20270101-3"></script>
+<script defer src="galaxies.js?v=20270101-7"></script>
 </head>
 <body data-page="capivara">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -26,7 +26,7 @@
 <!-- generated:site-header:end -->
 <main id="main" class="frame gl">
 <header class="gl-heading"><div><p class="kicker">SDSS-IV · MaNGA DR17</p><h1>CAPIVARA</h1></div>
- <div><p>Select a region to see its spectrum. Compare the light from two parts of a galaxy, then zoom in on an emission line.</p><nav aria-label="Related work"><a href="https://doi.org/10.1093/mnras/staf688">Read the paper</a><a href="#comparison">Compare with Voronoi binning</a><a class="lab-guide" href="https://rafaelsdesouza.com.br/capivara/articles/getting-started.html">Tutorial</a><a href="https://github.com/RafaelSdeSouza/capivara">Code</a></nav></div>
+ <div><p>In MaNGA 8932-3701, compare the Hα peaks in regions 5 and 7. Switch to flux density per spaxel and their relative heights reverse.</p><nav aria-label="Related work"><a href="https://doi.org/10.1093/mnras/staf688">Read the paper</a><a href="#comparison">Compare with Voronoi binning</a><a class="lab-guide" href="https://rafaelsdesouza.com.br/capivara/articles/getting-started.html">Tutorial</a><a href="https://github.com/RafaelSdeSouza/capivara">Code</a></nav></div>
 </header>
 <section aria-label="Spectra by region" id="workspace">
 <p id="gl-status" role="status">Loading the regional measurements…</p>
@@ -59,7 +59,7 @@
 <section class="gl-roster" hidden><h2>The MaNGA sample</h2><div id="gallery"></div></section>
 <section id="comparison" class="gl-secondary gl-compare">
  <div><p class="kicker">MNRAS 2025 · Figure 2</p><h2>Two ways to divide a galaxy</h2>
- <p>CAPIVARA groups similar spectra, even across separated locations. Adaptive Voronoi binning combines neighbouring positions to reach a target signal-to-noise ratio. <span id="panel-note">Look at the band across the centre of 10224-6104.</span></p>
+ <p>Adaptive Voronoi binning combines neighbouring spaxels to reach a target signal-to-noise ratio. With CAPIVARA we grouped spaxels by their spectra alone and then looked for spatial structure. <span id="panel-note">Look at the band across the centre of 10224-6104.</span></p>
  <label class="gl-field">Galaxy in the paper<select id="paper-field">
  <option>7443-12703</option><option>8135-12701</option><option>8443-6102</option><option selected>10224-6104</option><option>11749-12701</option></select></label>
  <p class="gl-minor">The five galaxies in this figure are a different sample from the 15 atlas objects above. Colours identify bins independently in each panel.</p>
@@ -67,9 +67,9 @@
  <figure id="paper-strip" aria-live="polite"><img src="assets/images/research/capivara-segmentation.png" alt="Five SDSS galaxies and their CAPIVARA and Voronoi partitions"></figure></section>
 <section class="gl-notes" id="methods"><div><h2>Data and methods</h2>
 <nav><a id="original" href="https://github.com/RafaelSdeSouza/capivara/tree/23c920d3066b18d01b0a0b067fec626d22d63cda/inst/atlas/objects">Atlas record</a><a href="https://github.com/RafaelSdeSouza/capivara/tree/23c920d3066b18d01b0a0b067fec626d22d63cda/inst/atlas/objects">All atlas data</a><a href="https://github.com/RafaelSdeSouza/capivara">CAPIVARA code</a></nav></div>
-<div><p>CAPIVARA groups spatial pixels (spaxels) by spectral similarity. These maps come from the iFUN release of the CAPIVARA Galaxy Atlas. Each has eight regions. The colours identify groups in the selected galaxy. A group may include disconnected patches of sky.</p>
- <p>Each value sums the same set of spaxels. A channel is blank if any member fails the quality mask. Shading shows ±1σ from the spatial covariance-adjusted variance. Covariance between wavelengths is unavailable. Per-spaxel values divide the sum and its error by region size.</p>
- <p>These are observed vacuum wavelengths at 1 Å spacing. The line guides use the catalogue redshift and <a href="https://classic.sdss.org/dr7/algorithms/linestable.php">SDSS vacuum wavelengths</a>. They indicate expected positions, without fitting a velocity or removing instrumental broadening. </p></div></section>
+<div><p>Each map in the iFUN release of the CAPIVARA Galaxy Atlas has eight groups of spatial pixels, or spaxels. A colour identifies one group within a galaxy, even across disconnected patches.</p>
+ <p>At each wavelength we sum the same spaxels, leaving a gap if any fails the quality mask. Shading spans ±1σ and includes spatial covariance. Covariances between wavelengths are unavailable. For the mean, we divide the sum and its uncertainty by the number of spaxels.</p>
+ <p>The spectra are sampled every 1 Å in observed vacuum wavelength. We place the line guides using the catalogue redshift and the <a href="https://classic.sdss.org/dr7/algorithms/linestable.php">SDSS vacuum wavelengths</a>. They mark expected positions without fitting velocities or correcting for instrumental broadening.</p></div></section>
 <nav class="gl-next" aria-label="More interactive research">
  <a href="sagui.html">SAGUI photometry</a>
  <a href="radialpaths.html">RadialPaths</a><a href="spectropath.html">spectropath in MaNGA</a>
@@ -79,7 +79,7 @@
 <!-- GENERATED FROM content/site.json. DO NOT EDIT DIRECTLY. -->
 <footer class="site-footer frame grid">
 <p class="slot" style="--col:1;--span:3;--tcol:1;--tspan:3;--mcol:1;--mspan:4">Rafael S. de Souza</p>
-<nav class="slot link-line" style="--col:7;--span:6;--tcol:4;--tspan:5;--mcol:1;--mspan:4" aria-label="Scholarly profiles"><a href="research.html">Research archive</a><a href="contributions.html">Selected work</a><a href="writing.html">Writing</a><a href="assets/cv/cv.pdf">CV</a><a href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0001-7207-4584&amp;sort=date%20desc%2C%20bibcode%20desc&amp;p_=0">ADS</a><a href="https://orcid.org/0000-0001-7207-4584">ORCID</a><a href="https://scholar.google.com/citations?view_op=search_authors&amp;mauthors=Rafael+S.+de+Souza">Google Scholar</a><a href="https://github.com/RafaelSdeSouza">GitHub</a><a href="contact.html">Contact</a></nav>
+<nav class="slot link-line" style="--col:7;--span:6;--tcol:4;--tspan:5;--mcol:1;--mspan:4" aria-label="Scholarly profiles"><a href="contributions.html">Selected contributions</a><a href="methods.html">Mathematics &amp; statistics</a><a href="research.html">Research archive</a><a href="leadership.html">Leadership</a><a href="impact.html">Research in use</a><a href="talks.html">Talks</a><a href="writing.html">Writing</a><a href="cv.html">CV</a><a href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0001-7207-4584&amp;sort=date%20desc%2C%20bibcode%20desc&amp;p_=0">ADS</a><a href="https://orcid.org/0000-0001-7207-4584">ORCID</a><a href="https://github.com/RafaelSdeSouza">GitHub</a><a href="contact.html">Contact</a></nav>
 </footer>
 <!-- generated:site-footer:end -->
 </body></html>

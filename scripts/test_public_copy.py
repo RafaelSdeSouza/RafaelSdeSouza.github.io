@@ -1,3 +1,4 @@
+from html import escape
 import unittest
 import tempfile
 import re
@@ -71,12 +72,12 @@ class PublicCopyTests(unittest.TestCase):
         import json
         home = (ROOT / 'index.html').read_text()
         gallery = json.loads((ROOT/'content/home.json').read_text())['gallery']
-        self.assertEqual(len(gallery),4)
+        self.assertEqual(len(gallery),7)
         for plate in gallery:
             asset = 'assets/images/observatory/'+plate['slug']+'.webp'
             self.assertTrue((ROOT/asset).is_file())
             self.assertIn(asset,home)
-            self.assertIn(plate['url'],home)
+            self.assertIn(escape(plate['url']),home)
         self.assertIn('Pause gallery',home)
         self.assertIn('Previous illustration',home)
         self.assertIn('Next illustration',home)
@@ -118,7 +119,7 @@ class PublicCopyTests(unittest.TestCase):
 
     def test_home_makes_room_for_scientific_programme(self):
         page=(ROOT / "index.html").read_text()
-        for link in ("people.html","contributions.html","writing.html","programme.html","assets/cv/cv.pdf","contact.html"):
+        for link in ("people.html","contributions.html","writing.html","programme.html","cv.html","contact.html"):
             self.assertIn('href="'+link+'"',page)
         self.assertIn('Open AMADA',(ROOT / 'software.html').read_text())
         self.assertIn('From a master’s project',(ROOT / 'people.html').read_text())
@@ -126,7 +127,7 @@ class PublicCopyTests(unittest.TestCase):
 
     def test_research_opening_order_and_scientific_corrections(self):
         research = (ROOT / 'research.html').read_text()
-        self.assertIn('Astronomy asks us to reconstruct causes', research)
+        self.assertIn('A spectrum, a list of counts and a map', research)
         self.assertIn('Path signatures of spectral lines', research)
         self.assertNotIn('class="question-pair grid"', research)
         self.assertNotIn('class="research-jumps"', research)
@@ -269,7 +270,9 @@ class PublicCopyTests(unittest.TestCase):
 
     def test_public_inventory_has_no_development_pages(self):
         files = public_files()
-        self.assertEqual(len([name for name in files if name.endswith('.html')]), 27)
+        self.assertEqual(len([name for name in files if name.endswith('.html')]), 32)
+        for page in ("gallery.html","methods.html","leadership.html","impact.html","talks.html"):
+            self.assertIn(page, files)
         self.assertIn("amada/index.html", files)
         self.assertIn("harmonic-polygons/index.html", files)
         for name in ("index.html", "programme.html", "research.html"):

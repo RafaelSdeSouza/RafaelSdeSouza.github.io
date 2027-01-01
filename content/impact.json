@@ -1,0 +1,129 @@
+[
+  {
+    "key": "sconce",
+    "title": "Filaments and the geometry of the cosmic web",
+    "origin": "Zhang, de Souza & Chen (2022)",
+    "url": "https://doi.org/10.1093/mnras/stac2504",
+    "here": "sconce.html",
+    "act": "Explore the 3D web",
+    "uses": [
+      {
+        "authors": "Ferreira & Cen",
+        "where": "ApJL · 2026",
+        "ref": "https://doi.org/10.3847/2041-8213/aeb802",
+        "text": "To test for a preferred handedness in the cosmic web, Ferreira and Cen used SCONCE to locate missing nodes. Their filament arms came from a separate reconstruction.",
+        "kind": "Journal"
+      },
+      {
+        "authors": "Gatti et al.",
+        "where": "Physical Review D · 2026",
+        "ref": "https://doi.org/10.1103/lg8b-9ykz",
+        "text": "Gatti and colleagues traced filaments in maps of projected mass from the combined DECADE and DES Year 3 weak-lensing analysis.",
+        "kind": "Journal"
+      },
+      {
+        "authors": "Nakamura et al.",
+        "where": "AAS 245 · 2025",
+        "ref": "https://baas.aas.org/pub/2025n2i467p02/release/1",
+        "text": "In a conference abstract, Nakamura and colleagues describe how they used SCONCE to trace filaments at several redshifts in COSMOS2020.",
+        "kind": "Conference abstract"
+      }
+    ]
+  },
+  {
+    "key": "spicy",
+    "title": "A second look at young stars",
+    "origin": "Kuhn et al. (2021)",
+    "url": "https://doi.org/10.3847/1538-4365/abe465",
+    "here": "contributions.html#sagittarius",
+    "act": "The Sagittarius arm",
+    "uses": [
+      {
+        "authors": "Jheonn et al.",
+        "where": "ApJ · 2026",
+        "ref": "https://doi.org/10.3847/1538-4357/ae25f2",
+        "text": "Of the 27,493 SPICY sources the authors reclassified, 27,235 remained candidates for young stars. They used infrared measurements and variability to distinguish young stars from evolved ones.",
+        "kind": "Journal"
+      }
+    ]
+  },
+  {
+    "key": "cosmoabc",
+    "title": "From galaxy clusters to planets",
+    "origin": "Ishida et al. (2015)",
+    "url": "https://arxiv.org/abs/1504.06129",
+    "here": "software.html#cosmoabc",
+    "act": "CosmoABC software",
+    "uses": [
+      {
+        "authors": "Vach et al.",
+        "where": "AJ · 2024",
+        "ref": "https://doi.org/10.3847/1538-3881/ad3108",
+        "text": "Using TESS observations and the CosmoABC sampler, the authors estimated how often stars younger than 200 million years host small planets on short orbits.",
+        "kind": "Journal"
+      },
+      {
+        "authors": "Kunimoto & Bryson",
+        "where": "AJ · 2021",
+        "ref": "https://doi.org/10.3847/1538-3881/abd2c1",
+        "text": "The authors combined transit and radial velocity surveys in CosmoABC to constrain the properties of planet populations.",
+        "kind": "Journal"
+      },
+      {
+        "authors": "Kunimoto & Matthews",
+        "where": "AJ · 2020",
+        "ref": "https://doi.org/10.3847/1538-3881/ab88b0",
+        "text": "The team used CosmoABC to infer how often planets orbit F, G and K stars in the Kepler sample.",
+        "kind": "Journal"
+      }
+    ]
+  },
+  {
+    "key": "book",
+    "title": "Bayesian Models for Astrophysical Data",
+    "origin": "Hilbe, de Souza & Ishida (2017)",
+    "url": "https://doi.org/10.1017/CBO9781316459515",
+    "here": "index.html#bayesian-models",
+    "act": "About the book",
+    "uses": [
+      {
+        "authors": "University of Minnesota",
+        "where": "AST 5731 / STAT 5731",
+        "ref": "https://dsmma.umn.edu/sites/dsmma.umn.edu/files/2020-01/BayesianAstrostatistics_Syllabus.pdf",
+        "text": "The Bayesian Astrostatistics syllabus lists our book as the primary textbook.",
+        "kind": "Primary textbook"
+      },
+      {
+        "authors": "Rochester Institute of Technology",
+        "where": "ASTP 711 · 2022",
+        "ref": "https://ccrgpages.rit.edu/~whelan/courses/2022_3fa_ASTP_711/syllabus.pdf",
+        "text": "The graduate course lists the book among its recommended additional texts.",
+        "kind": "Reading list"
+      },
+      {
+        "authors": "University of Texas at Austin",
+        "where": "AST 382D · 2023",
+        "ref": "https://astronomy.utexas.edu/images/ASTRO/pdfs/course_info/fall_2023/48385_AST382D_Bowler.pdf",
+        "text": "The Astronomical Data Analysis syllabus includes the book as supplementary reading.",
+        "kind": "Reading list"
+      }
+    ]
+  },
+  {
+    "key": "teddy",
+    "title": "Photometric redshifts in the classroom",
+    "origin": "Beck et al. (2017)",
+    "url": "https://arxiv.org/abs/1701.08748",
+    "here": "programme.html#surveys",
+    "act": "Survey design",
+    "uses": [
+      {
+        "authors": "A. I. Malz",
+        "where": "Galaxy evolution tutorial · 2023",
+        "ref": "https://colab.research.google.com/github/DataDrivenGalaxyEvolution/galevo23-tutorials/blob/main/week-4/Malz_KITPCCA_photo-z_tutorial.ipynb",
+        "text": "A hands-on notebook introduces the Teddy and Happy catalogues in an exercise on photometric redshifts and realistic survey selection.",
+        "kind": "Tutorial"
+      }
+    ]
+  }
+]

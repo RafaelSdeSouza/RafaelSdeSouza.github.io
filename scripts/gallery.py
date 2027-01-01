@@ -1,8 +1,11 @@
-"""Blender 4.3 gallery plates. Run make_gallery.sh to render.
-All systems are synthetic. Orthographic stellar photometry uses additive kernel
-splatting of emissive mesh vertices in Blender camera space. Thin solid contours
-and line profiles are rendered by Cycles. The two passes share a linear film.
+"""Reproducible data sculptures for the rotating gallery. Blender 4.3.
+Run scripts/make_gallery.sh to fetch inputs pinned by digest and build all views.
+Blender meshes and emissive curves use a shared orthographic camera. Tracer
+density, lens glow, colours and relief are display choices. See gallery.md.
 """
+import json, contourpy
+from pathlib import Path
+base=Path(__file__).resolve().parents[1]/'assets'
 import sys, math, os, bpy, numpy as np
 from scipy.ndimage import gaussian_filter as gf, map_coordinates, zoom
 from mathutils import Euler,Vector
@@ -10,12 +13,12 @@ from math import pi
 argv=sys.argv[sys.argv.index('--')+1:]
 name,output=argv[:2]
 W=int(argv[2]); H=round(W*.625); unit=W/10
-rng=np.random.default_rng({'sagui':827,'spectropath':371,'radialpaths':490,'sconce':607}[name])
+rng=np.random.default_rng({'capivara':102,'counts':339,'forest':773,'sagui':827,'spectropath':371,'radialpaths':490,'sconce':607}[name])
 N=rng.standard_normal
 U=rng.random
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene=bpy.context.scene
-scene.render.engine='CYCLES';scene.cycles.samples=6;scene.cycles.use_denoising=False
+scene.render.engine='CYCLES';scene.cycles.samples=4;scene.cycles.use_denoising=False
 scene.render.film_transparent=True
 scene.render.resolution_x=W;scene.render.resolution_y=H;scene.render.resolution_percentage=100
 scene.view_settings.view_transform='Standard'
@@ -32,14 +35,6 @@ def gaussian(a,s):
         a=gf(a,s/k)
         return zoom(a,(H/a.shape[0],W/a.shape[1]),order=1)
     return gf(a,s)
-def noise(x,y,scale,fall=.72,n=7):
-    result=np.zeros_like(x)
-    for i in range(n):
-        size=max(8,int(12/scale))
-        field=N((size,size)).astype('f')
-        result+=fall**i*map_coordinates(field,(x/scale,y/scale),order=1 if i>=4 else 3,mode='grid-wrap')
-        scale*=.5
-    return result
 def rot(angles):
     return np.array(Euler(tuple(math.radians(a) for a in angles),'XYZ').to_matrix(),dtype='f')
 def photometry(x,y,z,intensity=1.,angles=(0,0,0),offset=(0,0,0),label='Stellar disc'):
@@ -94,50 +89,6 @@ def linespass():
     plane=bpy.data.images.load(p);f=np.empty((H,W,4),dtype='f');plane.pixels.foreach_get(f.ravel())
     bpy.data.images.remove(plane);os.unlink(p)
     img[:]+=f[:,:,:3]
-def sagui():
-    # Disc with sheared spiral associations, clumpy extinction and a warm bulge.
-    angles=(35,-8,27);offset=(.33,.12,0)
-    xy=np.linalg.inv(rot(angles)[:2,:2]) @ np.vstack([(X-offset[0]).ravel(),(Y-offset[1]).ravel()])
-    x,y=xy.reshape((2,H,W));r=np.hypot(x,y)+.001;ang=np.arctan2(y,x)
-    warp=noise(x,y,.52,.63,6)
-    xn=x+.075*warp;yn=y-.081*noise(x,y,.72,.64,5)
-    rr=np.hypot(xn,yn)+.0001; aa=np.arctan2(yn,xn)
-    spiral=aa+3.18*np.log(.3+rr)+.17*np.sin(aa*3+rr)+.19*np.cos(aa+rr*1.6)
-    dust=noise(xn,yn,.25,.8,7)
-    tufts=noise(xn,yn,.078,.73,5)
-    swirls=noise(xn,yn,.63,.78,8)
-    floc=np.cos(2*spiral+.18*swirls)
-    arms=np.exp(3*(floc-1))
-    a2=np.exp(5*(np.cos(3*spiral+1.65+.28*swirls)-1))
-    extent=np.exp(-(r/3.35)**3.8)
-    lane=np.exp(-5*(1-np.cos(2*spiral-.72+.24*swirls)))
-    extinction=np.exp(-np.exp(.71*dust+.34*tufts)*(.33+4.9*lane)*np.minimum(1,r/.76)*extent)
-    clouds=np.exp(.74*dust+.34*tufts+.22*swirls).clip(.02,12)
-    emit(extinction*extent*np.exp(-r/1.75)*(.16+.68*arms+.19*a2),(.84,.53,.35))
-    emit(extinction*extent*(.05+arms+.56*a2)*clouds*np.clip(r*.8,0,1)*.36,(.11,.66,1.8))
-    emit(extent*clouds*(.04+arms+lane*.28)*np.clip(r,.2,1)*.11,(2.80,.58,.029))
-    emit(1.16*np.exp(-(r/.71)**1.2)*(.3+.7*extinction),(1,.54,.21))
-    emit(np.exp(-(r/.235)**1.5)*3+np.exp(-r/.049)*16,(1,.75,.42))
-    # Star formation follows multiple strands with locally correlated knots.
-    for k in range(2):
-        m=6200
-        radius=.20+3.9*rng.beta(1.84,2.28,m)
-        t=rng.integers(0,2,m)*pi-3.18*np.log(.3+radius)+.078*N(m)+.24*k
-        t-=.17*np.sin(t*3+radius)+.19*np.cos(t+radius*1.6)
-        u,v=np.cos(t)*radius,np.sin(t)*radius
-        pick=rng.integers(m,size=430000)
-        width=(rng.lognormal(-3.27,.91,m)).clip(.01,.26)[pick]
-        field=photometry(u[pick]+N(len(pick))*width,v[pick]+N(len(pick))*width,N(len(pick))*.05,
-                         rng.lognormal(-.73,1.45,len(pick)),angles,offset,'Young associations')
-        field=mist(field,[.003,.009,.035,.11],[.32,.24,.27,.17])*(unit/200)**2
-        emit(.49*field*(.025+.975*extinction),[(.095,.31,.8),(.62,.08,.021)][k])
-    # Sparse unresolved disc stars.
-    rad=rng.gamma(2.4,.96,680000);t=U(len(rad))*pi*2
-    stars=photometry(np.sin(t)*rad,np.cos(t)*rad,N(len(rad))*.18,rng.lognormal(-3.28,1.56,len(rad)),angles,offset)
-    emit(mist(stars,[.0028,.015],[.72,.3])*extinction*(unit/200)**2,(1.,.71,.4))
-
-    img[:]*=0.255
-    starpoints(3600,.075,1.3)
 def finish():
     # Diffusion and lens bloom, then a soft photographic shoulder.
     for i in range(3):
@@ -151,102 +102,281 @@ def finish():
     plate.pixels.foreach_set(pixels.ravel());plate.update()
     scene.render.image_settings.file_format='PNG';scene.render.image_settings.color_mode='RGB'
     plate.save_render(output,scene=scene)
+
+inputs=Path(argv[3])
+blue=(.058,.41,1.15)
+aqua=(.04,.86,1.13)
+amber=(1.33,.405,.052)
+white=(1.,.924,.72)
+def load(p):
+    return json.loads((base/p).read_text())
+def input_file(key,digest):
+    import hashlib
+    data=(inputs/key).read_bytes()
+    assert hashlib.sha256(data).hexdigest()==digest, key
+    return data
+def paint(p,w,c,title,s=(.003,.012,.057,.22),amps=(.57,.43,.53,.48)):
+    a=photometry(*p.T,w,label=title)
+    emit(mist(a,s,amps)*(unit/200)**2,c)
+def trace(p,n,scale,colour,energy,label,soft=1.):
+    # Monte Carlo kernel projection using measured samples as the source points.
+    # The new points are light samples, never additional observations.
+    a=np.asarray(scale)
+    ix=rng.integers(len(p),size=n)
+    pos=p[ix]+N((n,3))*rng.lognormal(-3.4,1.08,n)[:,None]*soft
+    w=rng.lognormal(-1.69,1.74,n)*energy*(a[ix] if a.ndim else a)
+    paint(pos,w,colour,label)
+def field_mask(field):
+    mask=np.zeros((len(field['rows']),field['width']),int)
+    for j,row in enumerate(field['rows']):
+        for x,length,k in np.reshape(row,(-1,3)):mask[-1-j,x:x+length]=k
+    assert np.array_equal(np.bincount(mask.ravel())[1:],[r['count'] for r in field['regions']])
+    return mask
+def project(x,y,z,angles,offset):
+    return np.column_stack(np.broadcast_arrays(x,y,z)) @ rot(angles).T + offset
+def sagui():
+    raw=input_file('sagui8.fits','a5d1fb14de437464ce30288b81458d97936f2bc71a71fd3317058d844ce8ab35')
+    field=next(r for r in load('galaxies/sagui.json')['fields'] if r['key']=='8')
+    mask=field_mask(field)
+    cube=np.frombuffer(raw,dtype='>f8',offset=5760,count=14*187*190).reshape((14,190,187))
+    assert cube[0].shape==mask.shape and np.count_nonzero(mask)==4965
+    assert all(('FILTER%-2d= '%(i+1)+"'"+b).encode() in raw[:5760] for i,b in enumerate(field['bands']))
+    cube=cube-np.nanmedian(cube[:,mask==0],axis=1)[:,None,None]
+    cube=np.nan_to_num(cube)
+    # Short-to-long wavelength contrast, projected into ice and copper.
+    A=np.maximum(cube[[0,1,2]].mean(axis=0),0)
+    B=np.maximum(cube[[6,8,11]].mean(axis=0),0)
+    T=(A+B)/2
+    fine=(A-gf(A,2.2))/(gf(A,2.2)+.045)
+    bluefrac=np.clip(.46+6.8*(A-.74*B)/(A+B+.026)+fine*.45,.02,.99)
+    bluefrac=gf(bluefrac,.53)
+    L=np.arcsinh(np.maximum(T-.019,0)*2.7)**1.55
+    L*=.12+.88*gf((mask>0)*1.,1.2)
+    def P(x,y,z):
+        return project(.059*(x-92),.059*(y-91),z,(-46,0,29),(.66,-.04,0))
+    z=.11*np.log1p(gf(T,1.25)*8)
+    for j,(light,col) in enumerate([(L*bluefrac,(.032,.49,1.61)),(L*(1-bluefrac),(1.22,.26,.029)),(L**2.2,white)]):
+        n=[1000000,950000,230000][j]
+        ids=rng.choice(L.size,n,p=(light/light.sum()).ravel())
+        y,x=np.unravel_index(ids,L.shape)
+        std=rng.lognormal(-.60,.73,n)
+        pts=P(x+N(n)*std,y+N(n)*std,z[y,x]+.022*N(n))
+        w=rng.lognormal(-5.57 if j<2 else -7.82,1.86,n)
+        paint(pts,w,col,'SAGUI-8 • '+str(j))
+    # The boundaries are the delivered 20-region analysis, in the same coordinates.
+    for i in range(1,21):
+        for path in contourpy.contour_generator(z=(mask==i)*1.).lines(.5):
+            if len(path)<28:continue
+            x,y=path.T
+            pts=P(x,y,map_coordinates(z,(y,x),order=1))
+            curve(pts,(.14,.31,.51) if i<5 else (.51,.29,.13),.0031)
+    linespass()
+    starpoints(4300,.064,.76)
+
 def radialpaths():
-    # Ridges are equally spaced in the depth coordinate from the programme demonstration.
-    import json
-    d=json.load(open(argv[3]))
-    rotm=rot((-47,3,7));off=np.array([.12,.0,-.1])
-    def frame(points):
-        return (points-np.array([0,0,.72]))@rotm.T+off
-    for t,a in d['lines']+[[0,l] for l in d['rim']]:
-        major=round(t*100)%20==0
-        c=(1.9,1.32,.71) if major else (.73,.42,.18)
-        curve(frame(np.column_stack([a,np.full(len(a),t*d['height'])])),c,.007 if major else .003)
+    d=load('paths/gzmerger29.json')
+    ix=np.array(d['position']);size=d['size']
+    h=np.zeros(size*size);h[ix]=1-np.array(d['D']['rho'])
+    assert len(ix)==50163 and np.allclose(h[ix],np.array(d['b'])/(np.array(d['d'])+np.array(d['b'])),atol=1e-6)
+    h=h.reshape((size,size));lab=np.array(d['label'])
+    f=np.maximum(np.asarray(d['image'])[ix],0)
+    def P(x,y,z):
+        u,v=x-159,y-121
+        a=np.radians(28)
+        return project(.026*(u*np.cos(a)-v*np.sin(a)),.026*(v*np.cos(a)+u*np.sin(a)),2.52*z,(-57,0,13),(.31,-.73,0))
+    for j,c in [(0,amber),(1,aqua)]:
+        ids=ix[lab==j]
+        y,x=np.unravel_index(ids,h.shape)
+        pts=P(x,y,h[y,x])
+        bright=(.25+np.arcsinh(220*f[lab==j])*.42)
+        trace(pts,530000,bright,c,.084,'JADES F277W on relative depth',.81)
+    for k,lev in enumerate(np.arange(.03,.99,.04)):
+        for path in contourpy.contour_generator(z=h).lines(lev):
+            if len(path)<4:continue
+            pts=P(*path.T,lev)
+            curve(pts,(1.48,1.09,.67) if k%3==0 else (.77,.62,.48),.0062 if k%3==0 else .003)
     linespass()
-    vs=np.array(d['verts'],dtype='f')
-    p=vs[rng.integers(0,len(vs),1160000)]
-    depth=p[:,2]/d['height']
-    bins=(p[:,0]+p[:,1]*.28>0)
-    p+=N(p.shape)*np.array([.034,.06,.061])*rng.lognormal(-.1,1.17,len(p))[:,None]
-    cloud=frame(p)
-    for j in range(2):
-        t=bins==j
-        luminosity=rng.lognormal(-2.15,1.9,t.sum())*(depth[t]**2+.06)
-        a=photometry(*cloud[t].T,luminosity,label='Starlight along a depth surface')
-        emit(mist(a,[.0022,.007,.027,.13],[.42,.4,.24,.55])*(unit/200)**2,[(.036,.48,.89),(1.,.24,.039)][j])
-        x,y=d['centres'][j]
-        px,py,_=frame(np.array([x,y,d['height']]))
-        r=np.hypot(X-px,Y-py)
-        emit(3.9*np.exp(-r/.088)+8*np.exp(-r/.024),[(.43,.85,1.),(1.,.64,.29)][j])
-    starpoints(3600,.09,.81)
+    for i,(x,y) in enumerate(d['centres']):
+        p=P(x,y,1.)
+        trace(p,9600,1,white,.71,'Measured centre',1.95)
+    starpoints(3200,.065,.8)
+
+def capivara():
+    # Exactly 89 common, valid channels in the observed vacuum frame.
+    key="11014-3704"
+    series=load('galaxies/'+key+'.json')['series']
+    wave=np.arange(6691,6780)
+    F=np.asarray([r['flux'] for r in series],float)[:,wave-4800]
+    assert F.shape==(8,89) and np.isfinite(F).all()
+    for i,fl in enumerate(F):
+        t=i/7
+        v=np.log(fl/np.median(fl))
+        z=np.arcsinh(1.1*v)*1.55
+        x=(wave-6729)*.116
+        pts=project(x,(t-.5)*4.32,z,(-52,0,-12),(.38,-1.11,0))
+        rgb=np.array(blue)*(1-t)**1.7+np.array(amber)*t**1.64+np.array([.12,.36,.39])*np.sin(t*pi)
+        curve(pts,rgb*2.6,.009)
+        p=np.linspace(0,len(pts)-1,2200)
+        dense=np.column_stack([np.interp(p,np.arange(len(pts)),u) for u in pts.T])
+        trace(dense,155000,1,rgb,.098,'Spatial region '+str(i+1),1.5)
+        paint(pts,2.8,white,'Observed spectral channels')
+    linespass()
+    starpoints(1800,.043,.72)
+
+
+
 def spectropath():
-    # A family of asymmetric double Gaussian profiles in an oblique 3D view.
-    mat=rot((-57,0,-15))
-    def profile(x,t):
-        a=np.exp(-.5*((x+.94-1.25*t)/(.48+.18*t))**2)
-        b=np.exp(-.5*((x-1.26+.52*t)/(.4+.19*t))**2)
-        y=3.42*(.82-.59*t)*a+2.86*(.33+.66*t)*b+.26*np.exp(-.5*((x+.27)/1.67)**2)
-        return (np.column_stack([x,np.broadcast_to(3.72*(t-.5),x.shape),(y-1.22)*.84]) @ mat.T)+np.array([.24,-.23,0])
-    for i,t in enumerate(np.linspace(0,1,80)):
-        x=np.linspace(-6.2,6.2,610)
-        c=np.interp(t,[0,.56,1],[.1,.45,1.])
-        rgb=(c,.23+.24*np.sin(t*pi),1.05*(1-t)**1.84+.042)
-        major=(i%13==0)
-        curve(profile(x,t),tuple(q*(2.3 if major else .67) for q in rgb),.009 if major else .0041)
+    # Figure 8, second column, UGC 3907. Use its own printed palette as a
+    # colour coordinate only. No numerical velocities are recovered here.
+    image=bpy.data.images.load(str(base/'paths/manga-figure-8.png'))
+    w,h=image.size
+    assert (w,h)==(5152,2790)
+    image.colorspace_settings.name='Non-Color'
+    buf=np.empty(w*h*4,'f');image.pixels.foreach_get(buf)
+    a=buf.reshape(h,w,4)[::-1,:,:3]
+    from scipy.spatial import cKDTree
+    scale=a[919:1972,4900]
+    ok=scale.min(axis=1)<.87
+    palette=cKDTree(scale[ok])
+    ranks=np.linspace(1,-1,len(scale))[ok]
+    for k,(low,height,offset) in enumerate([(928,980,-1.04),(1908,882,1.16)]):
+        cut=a[low:low+height:3,990:1936:3]
+        dist,idx=palette.query(cut.reshape(-1,3))
+        values=ranks[idx].reshape(cut.shape[:2])
+        good=(dist.reshape(values.shape)<.055)&(np.min(cut,axis=2)<.9)
+        assert good.sum()>9500
+        print('Printed map samples and colour range:',good.sum(),values[good].min(),values[good].max())
+        def P(x,y,t):
+            return project((x-157)*.027,(len(cut)*.5-y)*.027,.56*t,(-66,0,12),(.57,offset,0))
+        for j,(sel,c) in enumerate([(values<-.14,blue),(np.abs(values)<=.14,white),(values>.14,amber)]):
+            y,x=np.where(good&sel)
+            t=values[y,x]
+            pts=P(x,y,t)
+            trace(pts,len(pts)*12,.45+np.abs(t),c,.077,'Hα velocity colour • '+str(k),.56)
+            paint(pts,np.ones(len(pts))*.83,c,'Plate raster',(.005,.02,.055),(.13,.12,.15))
+        # Isolines of the colour-coordinate relief, trimmed to its actual support.
+        z=np.ma.masked_where(~good,gf(np.where(good,values,0.),1.95)/np.maximum(gf(good*1.,1.95),1e-6))
+        maker=contourpy.contour_generator(z=z)
+        for lev in np.linspace(-.95,.95,17):
+            for path in maker.lines(lev):
+                if len(path)<25: continue
+                curve(P(*path.T,lev),(.27,.46,.8) if lev<0 else (.87,.49,.17),.0037)
+    bpy.data.images.remove(image)
     linespass()
-    for k in range(3):
-        n=508000
-        x=N(n)*2.4
-        t=U(n)
-        q=np.clip((1.12-k*.42-t)*2+.3,0,1)*np.clip((t-.56+k*.42)*2+.4,0,1)
-        pts=profile(x,t)
-        pts+=N((n,3))*rng.lognormal(-2.5,1.36,n)[:,None]
-        a=photometry(*pts.T,rng.lognormal(-2.75,1.8,n)*q,label='Line emission')
-        emit(mist(a,[.002,.009,.044,.21],[.59,.3,.33,.85])*(unit/200)**2,[(1,.26,.049),(.57,.44,.56),(.04,.44,.92)][k])
-    starpoints(3100,.085,.65)
+    starpoints(2500,.047,.50)
+
 def sconce():
-    # Finite 3D Voronoi ridges trace an illustrative filament network.
-    from scipy.spatial import Voronoi
-    base=Voronoi(rng.uniform(-10,10,(835,3)))
-    p=base.vertices.copy()
-    shift=np.argmin(np.linalg.norm(p,axis=1))
-    p+=np.array([.48,-.15,0])-p[shift]
-    e=set()
-    for face in base.ridge_vertices:
-        for a,b in zip(face,face[1:]+face[:1]):
-            if min(a,b)<0:continue
-            if np.max(abs(p[[a,b],:2]))>8.6 or np.max(abs(p[[a,b],2]))>2.5:continue
-            e.add((min(a,b),max(a,b)))
-    edge=np.array(sorted(e))
-    A,B=p[edge[:,0]],p[edge[:,1]]
-    m=len(edge);d=np.linalg.norm(A-B,axis=1)
-    big=(edge==shift).any(axis=1)
-    spine=N((m,3))*.127*d[:,None]
-    richness=rng.lognormal(-.3,.72,m)*(1+big*4)*np.exp(-.85*np.abs(A[:,2]+B[:,2])*.5)
-    for k in range(2):
-        n=1140000
-        t=U(n)[:,None]
-        q=(richness*d);i=rng.choice(m,n,p=q/q.sum())
-        pos=(1-t)*A[i]+t*B[i]+np.sin(t*pi)*spine[i]
-        cx,cy,cz=pos.T
-        wander=.09*np.sin(t[:,0]*pi)
-        pos[:,0]+=wander*(np.sin(cy*5+cx*3+cz*2)+.37*np.sin(cy*21+cx*13+cz))
-        pos[:,1]+=wander*(np.sin(cx*8+cy*2-3*cz)+.42*np.sin(cx*19+cz*14))
-        width=rng.lognormal(-3.8+k*.83,1.02,n)
-        pos+=width[:,None]*N(pos.shape)
-        mass=rng.lognormal(-2.82,1.91,n)
-        a=photometry(*pos.T,mass,label='Filament tracers')
-        lum=mist(a,[.003,.011,.042,.18],[.45,.39,.43,.54])*(unit/200)**2
-        emit(lum,[(.082,.46,1.04),(.45,.17,.057)][k])
-    n=270000
-    idx=np.unique(edge)
-    prob=rng.lognormal(-.2,1.46,len(idx))*np.exp(-1.5*np.abs(p[idx,2]))
-    prob[idx==shift]=prob.max()*2.2
-    pts=p[rng.choice(idx,n,p=prob/prob.sum())]+N((n,3))*rng.lognormal(-2.35,1.13,n)[:,None]
-    a=photometry(*pts.T,rng.lognormal(-2.1,1.94,n),label='Galaxy groups')
-    emit(mist(a,[.0024,.014,.063,.19],[.46,.34,.29,.38])*(unit/200)**2,(1.31,.52,.097))
-    img[:]*=.53
-    starpoints(2300,.082,.81)
+    halo=np.fromfile(base/'sconce/haloes.bin',dtype='<u2').reshape(-1,3)/800.-2.
+    raw=(base/'sconce/sconce.bin').read_bytes()
+    nm,nt=np.frombuffer(raw,dtype='<u4',count=2)
+    ridge=np.frombuffer(raw,dtype='<u2',count=int(3*nm),offset=8).reshape(-1,3)/800.-2.
+    truth=np.frombuffer(raw,dtype='<u2',count=int(3*nt),offset=int(8+6*nm)).reshape(-1,3)/800.-2.
+    assert len(halo)==131727 and nm==103274 and nt==103275
+    def volume(p):
+        return (p-[38.79375,21.96625,48.165]) @ rot((-23,19,29)).T*.170+[.49,-.12,0.]
+    r=volume(truth);p=volume(halo);q=volume(ridge)
+    def weight(v):return .007+.993*np.exp(-.5*((v[:,2]-.2)/1.29)**2)
+    trace(r,2100000,weight(r),(.068,.53,1.18),.14,'SCONCE • cosmological redshift ridges',1.41)
+    trace(q,1600000,weight(q),amber,.139,'SCONCE • mock redshift ridges',1.38)
+    trace(p,960000,weight(p),(.45,.43,.58),.10,'Illustris • halo clouds',1.24)
+    paint(p,(.011+weight(p))*rng.lognormal(-.32,1.46,len(p)),(1.,.68,.42),'Illustris • halo locations')
+    paint(r,weight(r)*.82,(.42,.74,1.),'SCONCE • ridge samples')
+    paint(q,weight(q)*.79,(1.,.53,.17),'Mock • ridge samples')
+    starpoints(1200,.035,.46)
+
+def counts():
+    # Same elliptical-galaxy cut and V-band transformation as the public tutorial.
+    rows=input_file('GCs_full.csv','2207ce6a2d04b34ad64f4cdd162bafc0fbe9da90c7ffed8bf38da2870fc1d8dc').decode().splitlines()
+    ell=[r.split() for r in rows[1:] if r.strip() and r.split()[1]=='E']
+    data=np.array([[float(r[k]) for k in [2,3,8,9,10]] for r in ell if r[9]!='NA'])
+    assert len(ell)==247 and data.shape==(246,5) and np.isfinite(data).all()
+    n,err,av,mv,dm=data.T
+    mass=-.4*(mv-av-4.83)-.778+1.305*.96
+    dx=np.hypot(.4*dm,1.305*.05)
+    f=lambda a: np.arcsinh(np.maximum(a,0)/5/np.log(10))
+    x=(mass-10.04)*1.71
+    y=(f(n)-3.75)*.74
+    def P(xx,yy,zz):return project(xx,yy,zz,(-50,0,-4),(-.04,-.63,0.))
+    points=P(x,y,1.40)
+    # Density relief is an explicit display kernel, not a regression estimate.
+    xx,yy=np.meshgrid(np.linspace(-6,5,320),np.linspace(-4,4.2,240))
+    field=np.zeros_like(xx)
+    for xx0,yy0 in zip(x,y):
+        field+=np.exp(-.5*(((xx-xx0)/.31)**2+((yy-yy0)/.26)**2))
+    z=np.log1p(field*.62)*.84
+    lines=contourpy.contour_generator(x=xx,y=yy,z=z)
+    for i,level in enumerate(np.linspace(.08,z.max()-.01,24)):
+        t=level/z.max()
+        rgb=(.05+t**3,.37+.05*t,1.-.96*t)
+        for segment in lines.lines(level):
+            if len(segment)>5:
+                curve(P(*segment.T,level),np.array(rgb)*1.03,.0054 if i%4==0 else .0032)
+    for j,c in enumerate([blue,amber]):
+        ix=rng.integers(0,len(x),780000)
+        xp=x[ix]+N(len(ix))*.31
+        yp=y[ix]+N(len(ix))*.26
+        zp=map_coordinates(z,[(yp+4)*239/8.2,(xp+6)*319/11],order=1)
+        pts=P(xp,yp,zp)
+        weight=np.clip(zp/z.max(),0,1)**2
+        trace(pts,len(ix),weight if j else 1-weight,c,.078,'Catalogue density',1.34)
+    paint(points,22,white,'Elliptical galaxies')
+    for i in range(len(n)):
+        left=(mass[i]-dx[i]-10.04)*1.71;right=(mass[i]+dx[i]-10.04)*1.71
+        lo,hi=(f(n[i]+np.array([-1,1])*err[i])-3.75)*.74
+        curve(P([left,right],y[i],1.40),(.52,.83,1.14),.0032)
+        curve(P(x[i],[lo,hi],1.40),(1.,.55,.17),.0034)
+    linespass()
+    starpoints(2400,.064,.57)
+
+
+
+def forest():
+    # Sample sizes of M2nat and M2rob in Sitzia et al. (2025), section 3.2.2.
+    # A leaf stands for a row in a model. Positions are an artistic layout.
+    samples=[672,1377]
+    wood=[];lum=[]
+    def branch(p,d,r):
+        u=p+d
+        t=np.linspace(0.,1.,max(10,int(460*np.linalg.norm(d))))
+        wave=np.column_stack([np.sin(t*pi),np.sin(t*2*pi),np.sin(t*pi)])
+        stem=p+t[:,None]*d+wave*(N(3)*np.linalg.norm(d)*.056)
+        for j in range(max(1,round(210*r))):
+            wood.append(stem+N(stem.shape)*r*(1-.65*t[:,None]))
+            lum.append((.045+r*4.)*(1.30-.62*t)*rng.lognormal(-1.15,.71,len(t)))
+        return u
+    def limbs(p,d,level,r,count,leaves):
+        new=branch(p,d,r)
+        if count<=1:
+            leaves.append(new)
+            return
+        n=min(count,3 if level%3 else 4)
+        ns=np.full(n,count//n);ns[:count%n]+=1
+        a=np.arctan2(d[1],d[0])
+        length=np.linalg.norm(d)
+        for j,cnt in enumerate(ns):
+            ang=a+2*pi*j/n+.39*N()
+            b=np.array([1.36*np.cos(ang),np.sin(ang),.31+.49*N()])
+            b=(b+.83*d/length) if j else (d/length+.41*b)
+            limbs(new,b/np.linalg.norm(b)*length*(.76+.061*N()),level-1,r*.65,cnt,leaves)
+    base_p=np.array([.41,.13,-2.14])
+    trunk=branch(base_p,np.array([.10,-.12,1.12]),.05)
+    for j,(cnt,rgb) in enumerate(zip(samples,[(.055,.68,.83),(1.34,.52,.05)])):
+        tips=[]
+        limb=np.array([-.74,.05,.46]) if j==0 else np.array([.39,.03,.85])
+        limbs(trunk,limb,6,.028,cnt,tips)
+        assert len(tips)==cnt
+        p=np.array(tips) @ rot((-80,0,0)).T
+        paint(p,rng.lognormal(1.72,.56,cnt),rgb,'Municipality model • '+str(cnt))
+        trace(p,215*len(p),1,rgb,.052,'Leaf halos',2.47)
+    p=np.concatenate(wood) @ rot((-80,0,0)).T
+    paint(p,np.concatenate(lum),(1.08,.49,.17),'Branch skeleton',(.003,.016,.075),(.79,.44,.41))
+    # Branching roots, for visual balance only.
+    for i in range(26):
+        x=np.linspace(0,1,250)
+        limb=project(.41+N()*x*2.1,-2.09-.47*np.sqrt(x)+N()*.2*x+.039*np.sin(x*17.+i)*x,0.,(0,0,0),(0,0,0))
+        trace(limb,3900,1,(.098,.38,.48),.083,'Ground light',1.05)
+    starpoints(2100,.034,.60)
+
 
 globals()[name]()
 finish()

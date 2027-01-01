@@ -1,0 +1,183 @@
+{
+  "lead": "Several of the statistical problems I work on arise because the quantity we want to study and the one we can measure are subtly different. An example I particularly like comes from counting globular clusters.",
+  "items": [
+    {
+      "id": "counts",
+      "topic": "Latent variables",
+      "tag": "Bayesian inference · 2025",
+      "title": "Counting globular clusters",
+      "intro": "A galaxy can have five globular clusters. Our best estimate of their number, after allowing for the ones we missed and the foreground objects we counted by mistake, might well be five and a half.",
+      "formula": "Var(<i>Y</i>) = <i>μ</i> + <i>μ</i>²/<i>k</i> + <i>σ</i>²",
+      "body": [
+        "Ana Chies-Santos and I modelled the true count at a given stellar mass with a negative binomial distribution of mean μ and dispersion parameter k. We allowed the estimate Y to scatter about that count with an independent Gaussian error of standard deviation σ.",
+        "The first two terms give the variance among galaxies. Increase σ and the peaks near successive integers merge, although the distribution of the true counts remains unchanged."
+      ],
+      "links": [
+        {
+          "label": "Latent count model",
+          "url": "https://doi.org/10.3847/2515-5172/ae1973"
+        },
+        {
+          "label": "Earlier regression model",
+          "url": "https://doi.org/10.1093/mnras/stv1825"
+        },
+        {
+          "label": "NIMBLE and PyMC",
+          "url": "https://github.com/COINtoolbox/Generalized-Linear-Models-Tutorial/blob/master/Count/readme.md"
+        },
+        {
+          "label": "Catalogue illustration",
+          "url": "gallery.html#counts"
+        }
+      ],
+      "figure": "assets/images/observatory/counts.webp",
+      "alt": "",
+      "caption": ""
+    },
+    {
+      "id": "geometry",
+      "topic": "Geometry",
+      "tag": "Geometry of domains · 2026 · arXiv preprint",
+      "title": "A radial coordinate for irregular galaxies",
+      "intro": "Halfway along a narrow tidal arm, a pixel may already lie at the edge of a galaxy.",
+      "formula": "<i>ρ</i><sub>D</sub>(<i>x</i>) = <i>c</i>(<i>x</i>) / [<i>c</i>(<i>x</i>) + <i>b</i>(<i>x</i>)]",
+      "body": [
+        "In RadialPaths I measure the distance c to the nearest centre and the distance b to the boundary along paths that stay inside the galaxy. In a circular disc of radius R with one centre, c = r and b = R − r, so the expression reduces to r/R.",
+        "In a narrow arm the distance to the edge can be small compared with the distance to the centre. The depth coordinate then approaches one. Keeping track of the nearest centre lets me distinguish regions at the same depth."
+      ],
+      "links": [
+        {
+          "label": "RadialPaths preprint",
+          "url": "https://arxiv.org/abs/2608.26326"
+        },
+        {
+          "label": "Compare two coordinates",
+          "url": "programme.html"
+        },
+        {
+          "label": "Explore JADES",
+          "url": "radialpaths.html"
+        }
+      ],
+      "figure": "assets/images/observatory/radial-depth-2.webp",
+      "alt": "Two maxima in a connected irregular domain with nested contours.",
+      "caption": "The height is one minus the radial coordinate. The two maxima mark the centres in this synthetic example."
+    },
+    {
+      "id": "paths",
+      "topic": "Path signatures",
+      "tag": "Ordered data · 2026 · arXiv preprint",
+      "title": "The shape of a spectral line",
+      "intro": "Two emission lines with much the same width at half maximum can differ in the number of peaks, or in which wing carries a shoulder.",
+      "formula": "",
+      "body": [
+        "Severin Bunk and I follow the line from blue to red as a path in the velocity–flux plane. Its signature, a collection of iterated integrals of the path increments, records the order in which the flux varies.",
+        "We grouped Hα profiles by shape in five MaNGA galaxies without using the survey velocity maps. The velocities we measured after stacking the spectra in each group reproduced the broad patterns in those maps."
+      ],
+      "links": [
+        {
+          "label": "Path signatures preprint",
+          "url": "https://arxiv.org/abs/2606.27432"
+        },
+        {
+          "label": "MaNGA and synthetic lines",
+          "url": "spectropath.html"
+        }
+      ],
+      "figure": "assets/images/research/spectropath-toy-case.png",
+      "alt": "Synthetic single and double peaks, shown alongside their line widths, shape coefficients and path descriptors.",
+      "caption": "Synthetic profiles from our spectropath preprint. The large orange circle and blue cross lie close in FWHM and far apart in the path coordinates on the right."
+    },
+    {
+      "id": "ridges",
+      "topic": "Density ridges",
+      "tag": "Directional statistics · 2022",
+      "title": "Filaments on the celestial sphere",
+      "intro": "A filament crossing zero degrees in right ascension can appear at opposite ends of a map.",
+      "formula": "",
+      "body": [
+        "With Yikun Zhang and Yen-Chi Chen, I developed SCONCE to trace density ridges on the sphere and in the product space of sky direction and redshift. Rotating the sky rotates the ridges with it.",
+        "In Illustris we fitted ridges with and without the contribution of peculiar velocities to redshift. The median offset was 0.325 Mpc/h for SCONCE and 0.707 Mpc/h for standard subspace constrained mean shift."
+      ],
+      "links": [
+        {
+          "label": "SCONCE paper",
+          "url": "https://doi.org/10.1093/mnras/stac2504"
+        },
+        {
+          "label": "3D reconstruction",
+          "url": "sconce.html"
+        },
+        {
+          "label": "Subsequent applications",
+          "url": "impact.html#sconce"
+        }
+      ],
+      "figure": "assets/sconce/figure-5.png",
+      "alt": "Filament reconstructions and distributions of distances in the Illustris comparison.",
+      "caption": "Zhang, de Souza and Chen, Figure 5. We measured distances from each ridge sample in the fit with peculiar velocities to its nearest neighbour in the fit without them."
+    },
+    {
+      "id": "simulation",
+      "topic": "Simulation",
+      "tag": "Statistical computation · 2015–2024",
+      "title": "Inference from simulated catalogues",
+      "intro": "Given a cosmological model, we can simulate a catalogue of galaxy clusters. Working in the other direction is harder, since the likelihood of the observed catalogue may be prohibitively expensive to evaluate.",
+      "formula": "",
+      "body": [
+        "With colleagues in COIN I helped develop CosmoABC, a sampler for approximate Bayesian computation. In our application we compared summaries of the simulated and observed cluster counts, reducing the tolerance for differences in successive rounds.",
+        "Two catalogues with identical summaries are indistinguishable to the sampler. Other groups have used CosmoABC to estimate how often planets occur around stars observed by Kepler and TESS."
+      ],
+      "links": [
+        {
+          "label": "CosmoABC paper",
+          "url": "https://doi.org/10.1016/j.ascom.2015.09.001"
+        },
+        {
+          "label": "Software and tutorial",
+          "url": "software.html#cosmoabc"
+        },
+        {
+          "label": "Planet studies",
+          "url": "impact.html#cosmoabc"
+        }
+      ],
+      "figure": "assets/images/research/abc-tolerances.svg",
+      "alt": "The same simulated parameter pairs shown at two tolerances. Fewer points survive the smaller tolerance.",
+      "caption": "Each dot is a proposed mean for a bivariate Gaussian. Gold marks proposals whose simulated draw falls within the tolerance of the origin. Only the tolerance changes between panels."
+    },
+    {
+      "id": "regression",
+      "topic": "Regression",
+      "tag": "Nonlinear relationships · 2021–2025",
+      "title": "Forest expansion in Italy",
+      "intro": "A hectare of new woodland in Italy may be native forest or black locust, an invasive tree. In a study led by Tommaso Sitzia, we modelled their expansion separately.",
+      "formula": "",
+      "body": [
+        "For native trees, the association with average farm size reversed around 20 hectares. A single slope would have obscured that change.",
+        "In a separate study, Gary Berger and I fitted generalised additive models to outcomes after tubal reversal. In this cohort, tubal length was the strongest predictor of birth and of ectopic pregnancy, whereas age was the strongest predictor of miscarriage."
+      ],
+      "links": [
+        {
+          "label": "Forest expansion",
+          "url": "https://doi.org/10.1016/j.ecolind.2025.113961"
+        },
+        {
+          "label": "Clinical statistics",
+          "url": "https://doi.org/10.1177/09622802211023543"
+        },
+        {
+          "label": "Stellar birth radii",
+          "url": "https://doi.org/10.1051/0004-6361/202453034"
+        },
+        {
+          "label": "How the tree was drawn",
+          "url": "gallery.html#forest"
+        }
+      ],
+      "figure": "assets/images/observatory/forest.webp",
+      "alt": "A branching tree with a smaller turquoise crown on the left and a larger gold crown on the right.",
+      "caption": "The two crowns represent native forest and black locust. Each tip corresponds to one municipality in the respective model of positive forest expansion."
+    }
+  ]
+}

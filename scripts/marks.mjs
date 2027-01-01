@@ -46,6 +46,34 @@ const marks={
  'spectropath':profile,
  'sconce':web
 };
+// Derived shapes use the same line weight and two inks at catalogue and article sizes.
+const series=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const slope=(pts,c=teal,w=1.5)=>path('M'+pts.map(v=>v.join(' ')).join('L'),c,w)
+const points=(coords,c=rust,r=1.6)=>coords.map(p=>dot(...p,r,c)).join('')
+const binHeights=[9,17,25,32,35,32,28,22,16,11,7,4]
+const mass=series(12,i=>path('M'+(5+3.8*i)+' 44v-'+binHeights[i],teal,1.5)+dot(5+3.8*i,44-binHeights[i],1.45,teal))+path('M3 37C10 32 13 9 22 11S36 35 49 40',rust,2.15)
+const marks2={
+ models:mass,
+ 'galaxy-populations':path('M5 5V46H48M9 9Q31 9 45 17M11 28Q18 26 24 31T46 40',teal,1.5)+series(34,i=>{const x=(i*17.41)%36;return dot(10+x,9+.18*x+(i%3?0:19+.2*x)+Math.sin(i*3.1)*4,1.55,i%3?rust:teal)}),
+ nuclear:dot(32,25,6,rust)+dot(24,32,6,teal)+dot(35,36,5,ochre)+dot(8,13,4,rust)+path('M13 15L23 21M19 15L23 21 16 21')+path('M36 19L38 11L42 15 46 5',rust,2.3),
+ clinical:path('M6 7V44H47M9 37C17 37 18 13 25 13S37 24 47 6',teal,1.8)+path('M9 15C15 14 20 29 29 27S41 28 47 36',rust,2)+points([[11,33],[22,17],[31,17],[43,11]],teal)+points([[11,16],[18,24],[30,30],[41,29]]),
+ history:series(5,i=>path('M26 '+(39-i*6)+'l-'+(8+i%2*3)+' -7m'+(8+i%2*3)+' 7l'+(8+i%2*3)+' -7',teal,1.3))+path('M26 6V47M5 44H47')+series(4,i=>dot(18-i%2*3,32-i*6,2.75,rust)+dot(34+i%2*3,32-i*6,2.8,i%2?teal:rust))+star(26,6,5),
+ computing:path('M3 12L23 4 47 11 27 20ZM3 20L27 29 47 20M3 29L27 38 47 29M3 37L27 47 47 37M27 20V47')+path('M10 14V38M31 6V22M20 10L42 17',rust,1.45)+dot(10,14,3),
+ transients:path('M4 44H48M4 37L10 35C13 32 14 6 18 10S32 14 34 15C35 16 35 32 38 34L48 38',teal,1.8)+points([[6,37],[11,30],[16,12],[21,11],[29,15],[34,16],[36,31],[41,35],[46,37]],rust,2.1),
+ collaboration:path('M9 11L24 22 39 8M7 32L24 22 39 38M24 22L21 44M9 11L7 32 21 44 39 38 44 23 39 8M24 22L44 23',teal,1.4)+points([[9,11],[39,8],[44,23],[7,32],[21,44],[39,38]],rust,2.8)+dot(24,22,5,teal),
+ 'first-stars':path('M2 40Q12 30 25 39T50 36M5 46Q15 38 26 45T47 42',teal,1.4)+star(24,17,15,teal)+star(43,23,6)+star(8,26,4)+dot(14,7,1.6)+dot(38,9,1.7),
+ 'cosmology':ring(26,26,22)+ellipse(26,26,11,22,28)+ellipse(26,26,22,9,28)+path('M7 20C21 26 27 9 38 12S42 36 27 42M11 40Q9 30 23 28T43 20',rust,2.3)+dot(23,28,3)+dot(40,14,2.6)+dot(11,40,2),
+ 'software':path('M7 33L2 26 7 19 M45 19L50 26 45 33')+path('M10 26H15L19 14 25 36 32 8 36 26H42',rust,1.8)+dot(25,36),
+ 'contributions':spiral+path('M4 44H49M8 41V47M44 41V47',rust),
+ 'methods':ellipse(25,26,23,10,-38)+ellipse(25,26,17,6,-38,rust)+ellipse(25,26,8,3,-38)+dot(25,26,2.15)+path('M5 33L44 17',teal,1.05)+dot(43,18,2),
+ 'leadership':ring(26,26,7,rust)+repeat(5,i=>'<g transform="rotate('+72*i+' 26 26)">'+path("M26 18L26 11M30 9L41 17",teal,1.5)+ring(26,7,4)+dot(26,7,1.6)+'</g>')+dot(26,26,3,teal),
+ 'impact':path('M7 43C30 43 16 10 40 10M7 43C26 43 22 26 43 26M7 43H43')+dot(7,43,4,teal)+dot(42,10,4)+dot(43,26,4)+dot(43,43,4),
+ 'talks':path('M5 7H47V37H5ZM26 37V45M17 45H35')+path('M10 29L17 22 22 26 30 14 35 19 41 13',rust,2)+dot(17,22,2)+dot(30,14,2)+dot(41,13,2),
+ 'people':path('M6 45V26L25 16 45 26V45M6 26L26 35 45 26M26 35V47')+dot(26,12,5,rust)+dot(10,16,3,teal)+dot(42,16,3,teal)
+}
+Object.assign(marks,marks2)
+
+
 for(const [name,g] of Object.entries(marks)){
  writeFileSync(new URL(name+'.svg',url),'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6">'+g+'</svg>\n');
 }

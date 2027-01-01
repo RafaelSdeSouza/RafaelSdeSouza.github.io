@@ -11,12 +11,12 @@ from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = [
+PAGES = ["gallery.html", "methods.html", "leadership.html", "impact.html", "talks.html", 
     "index.html", "programme.html", "line-profiles.html", "sconce.html", "radialpaths.html", "spectropath.html", "sagui.html", "capivara.html", "research.html", "contributions.html", "publications.html",
     "software.html", "people.html", "about.html", "writing.html", "coin.html",
     "contact.html", "cv.html", "projects.html",
 ]
-PRIMARY_PAGES = [name for name in PAGES if name not in {"cv.html", "projects.html"}]
+PRIMARY_PAGES = [name for name in PAGES if name not in {"projects.html"}]
 CANONICAL_ROOT = "https://rafaelsdesouza.com.br"
 LEGACY_ANCHORS = {
     "index.html": {"home"},

@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ["index.html", "line-profiles.html", "sconce.html", "radialpaths.html", "spectropath.html", "sagui.html", "capivara.html", "programme.html", "research.html", "publications.html", "software.html",
+PAGES = ["gallery.html", "methods.html", "leadership.html", "impact.html", "talks.html", "index.html", "line-profiles.html", "sconce.html", "radialpaths.html", "spectropath.html", "sagui.html", "capivara.html", "programme.html", "research.html", "publications.html", "software.html",
          "people.html", "writing.html", "about.html", "contact.html", "coin.html",
          "contributions.html", "amada/index.html", "harmonic-polygons/index.html"]
 # Atlas spectra are loaded by field only when the visitor selects a galaxy.
@@ -47,6 +47,11 @@ def public_files():
     files = set(PAGES + DATA + ["styles.css", "script.js", "CNAME", "robots.txt", "sitemap.xml",
                               "cv.html", "projects.html", "assets/cv/cv.pdf", "assets/cv/references.bib",
                               "assets/fonts/fraunces-OFL.txt","assets/fonts/inter-OFL.txt","assets/fonts/dm-mono-OFL.txt","assets/fonts/stixtwotext-OFL.txt", "assets/fonts/ibmplexsans-OFL.txt"])
+    gallery = json.loads((ROOT/"content/home.json").read_text())["gallery"]
+    files.update("assets/images/observatory/"+p['slug']+"-small.webp" for p in gallery)
+    cv = json.loads((ROOT / "assets/cv/cv.json").read_text())
+    files.add("assets/cv/cv.json")
+    files.update(f"assets/cv/page-{n}.png" for n in range(1,cv["pages"]+1))
     files.update(path.relative_to(ROOT).as_posix() for path in (ROOT / "multiradial").rglob("*.html"))
     allowed_html = {name for name in files if name.endswith(".html")}
     catalogue = json.loads((ROOT / "content/software.json").read_text())

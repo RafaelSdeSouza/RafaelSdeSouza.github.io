@@ -1,11 +1,6 @@
 ## Homepage gallery
 
-All four slides are original, illustrative Blender scenes. They contain no survey pixels. Their captions link to the corresponding research. Run `sh scripts/make_gallery.sh` in the source directory to regenerate the 2256 by 1410 WebP files. The scripts use Blender 4.3 with NumPy and SciPy, a Python environment with NumPy, SciPy and contourpy, and ImageMagick. The camera projects the meshes onto a linear intensity buffer. Cycles renders the curve pass in the spectral and radial illustrations.
-
-- SAGUI uses a synthetic stellar disc, spiral associations and dust extinction. The segmentation mosaic in the paper section shows the research results.
-- RadialPaths uses the two-centre relative depth surface below. The luminous particles are an illustration of the shape of the coordinate surface.
-- spectropath uses an illustrative sequence of two-component Gaussian line profiles. The traces vary in relative peak intensity and separation.
-- SCONCE uses an idealised filament network constructed from a three-dimensional Voronoi diagram. The DES weak-lensing map in Research comes from a separate study.
+The seven research illustrations share a Blender camera and a consistent colour palette. See [the scientific inputs and rendering notes](../../../scripts/gallery.md) and [the public gallery](../../../gallery.html). The stars, illumination and relief are visual choices. Public observations, simulations, figures and model sample sizes supply each scene's scientific structure. Run sh scripts/make_gallery.sh to reproduce the artwork.
 
 ## NGC 628, the Phantom Galaxy
 

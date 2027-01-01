@@ -8,12 +8,12 @@
 <meta property="og:url" content="https://rafaelsdesouza.com.br/sconce.html">
 <link rel="canonical" href="https://rafaelsdesouza.com.br/sconce.html">
 <link rel="icon" href="assets/images/favicon.png">
-<link rel="stylesheet" href="styles.css?v=20270101-3">
-<link rel="stylesheet" href="galaxies.css?v=20270101-3">
-<link rel="stylesheet" href="sconce.css?v=20270101-3">
-<script defer src="script.js?v=20270101-3"></script>
+<link rel="stylesheet" href="styles.css?v=20270101-7">
+<link rel="stylesheet" href="galaxies.css?v=20270101-7">
+<link rel="stylesheet" href="sconce.css?v=20270101-7">
+<script defer src="script.js?v=20270101-7"></script>
 <script defer src="assets/vendor/d3.v5.9.2.min.js"></script>
-<script defer src="sconce.js?v=20270101-3"></script>
+<script defer src="sconce.js?v=20270101-7"></script>
 </head>
 <body data-page="sconce">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
 <!-- generated:site-header:end -->
 <main id="main" class="frame gl cosmic">
 <header class="gl-heading"><div><p class="kicker">The cosmic web · Illustris-3</p><h1>SCONCE</h1></div>
-<div><p>A galaxy’s motion changes its redshift. We traced filaments in the same simulation twice, with and without peculiar velocities, to measure how far the ridges shift.</p>
+<div><p>A halo’s motion along the line of sight changes its redshift while its position on the sky stays fixed. We traced the filaments twice, with and without this contribution.</p>
 <nav aria-label="Related work"><a href="#figures">Paper figures</a><a href="https://doi.org/10.1093/mnras/stac2504">Read the paper</a><a href="https://github.com/zhangyk8/sconce-scms">Code</a><a class="lab-guide" href="https://sconce-scms.readthedocs.io/en/latest/Example_SCMS.html">SCMS tutorial</a></nav></div></header>
 <section id="lab" aria-label="Three-dimensional cosmic web" aria-busy="true">
 <p class="status" id="status" role="status">Loading the Illustris-3 volume…</p>
@@ -83,22 +83,22 @@
 <section class="gl-notes" id="methods"><div><p class="kicker">Zhang, de Souza &amp; Chen · 2022</p><h2>Two fits to the same haloes</h2>
 <nav><a href="https://github.com/zhangyk8/sconce-scms/tree/8c721bbf3e1274b186357e5ca47380a81adfffac/examples/Theory_Method_Code/Data_Outputs/Illustris_Data">Illustris files</a><a href="https://github.com/zhangyk8/sconce-scms/tree/8c721bbf3e1274b186357e5ca47380a81adfffac/examples/Theory_Method_Code">Analysis notebooks</a></nav></div>
 <div><p>We placed an observer at one corner of the Illustris-3 simulation, a cube 75 Mpc/h on each side. For each of the 131,727 friends-of-friends haloes, we computed a cosmological redshift and a mock observed redshift that includes motion along the line of sight. The background shows the haloes at their cosmological positions.</p>
-<p>SCONCE treats direction on the sky and redshift as separate coordinates. Standard SCMS fits ridges in Cartesian coordinates. Both views use the saved fits and WMAP9 distance conversion of Figure 5. Each coloured point is a ridge sample. Close samples can appear continuous. Bright regions contain more projected samples.</p>
-<p>The solid curve gives the fraction of gold samples within the chosen distance of the blue set. The dashed curve shows the same calculation for DisPerSE. The horizontal axis uses a symmetric log scale in Mpc/h. The median separation is 0.325 Mpc/h for SCONCE and 0.707 Mpc/h for standard SCMS in this simulation. This one-way distance measures agreement between the two fits. It does not track individual objects or establish the true location of a filament.</p>
-<p>The Z slice is 12.5 Mpc/h thick. Selecting a gold point marks its nearest blue neighbour, even if that neighbour lies outside the slice. The curve, nearest neighbours and downloadable coordinates always use the full volume. Some ridge estimates extend just beyond the cube. For display and CSV export, positions are rounded to the nearest 0.00125 Mpc/h. Distances come from the original full-precision analysis.</p></div></section>
+<p>In SCONCE we fit density ridges using direction on the sky and redshift as separate coordinates. Standard SCMS uses Cartesian coordinates. Both views use the fits and WMAP9 distance conversion from Figure 5. Each coloured point samples a ridge. Where many points overlap in projection, a filament can appear bright and continuous.</p>
+<p>For each gold point we found the nearest blue point in three dimensions. The solid curve gives the fraction of distances within the chosen limit. The dashed curve does the same for DisPerSE. The horizontal axis uses a symmetric log scale in Mpc/h. In this simulation the median distance was 0.325 Mpc/h for SCONCE and 0.707 Mpc/h for standard SCMS. This one-way comparison measures agreement between fits. It neither tracks individual haloes nor locates the true filament.</p>
+<p>The Z slice is 12.5 Mpc/h thick. A selected gold point can have its nearest blue neighbour outside the slice. The search, curves and download use the full volume. Some ridge estimates extend beyond the cube. Displayed and exported coordinates are rounded to the nearest 0.00125 Mpc/h. We computed the distances at full precision.</p></div></section>
 <section id="figures" aria-label="Figures from the paper">
 <article><div><p class="kicker">Illustris-3 · Figure 5</p><h2>Redshift distortions</h2><p>In the left panel the two sets of ridges often overlap. Follow the same structures in the middle panel, where standard SCMS gives larger offsets. The last panel shows the DisPerSE comparison.</p><a href="https://arxiv.org/pdf/2207.07001#page=10">Figure and caption</a></div>
 <a href="assets/sconce/figure-5.png" aria-label="Enlarge Figure 5"><img loading="lazy" src="assets/sconce/figure-5.png" width="1736" height="1049" alt="Comparison of SCONCE, standard SCMS and DisPerSE filament positions in Illustris-3, with distributions of nearest-ridge distances."></a></article>
-<article><div><p class="kicker">SDSS-IV · Figure B2</p><h2>Stellar mass and the web</h2><p>In a thin slice of the observed sky, 0.06 ≤ z &lt; 0.065, we traced ridges with and without weighting galaxies by stellar mass. The red and blue curves show how the two estimates differ.</p><a href="https://arxiv.org/pdf/2207.07001#page=17">Figure and caption</a></div>
+<article><div><p class="kicker">SDSS-IV · Figure B2</p><h2>Stellar mass and the web</h2><p>In the SDSS slice 0.06 ≤ z &lt; 0.065, we gave each galaxy equal weight in the blue reconstruction and weighted each by its stellar mass in the red one. The lower right panel shows how far galaxies in each mass bin lie from the two sets of filaments.</p><a href="https://arxiv.org/pdf/2207.07001#page=17">Figure and caption</a></div>
 <a href="assets/sconce/figure-b2.png" aria-label="Enlarge Figure B2"><img src="assets/sconce/figure-b2.png" width="1724" height="680" loading="lazy" alt="SDSS-IV filaments from ordinary and stellar-mass-weighted directional SCMS and galaxy distances to the two ridge sets."></a></article>
 </section>
-<nav class="gl-next" aria-label="More interactive research"><a href="radialpaths.html">RadialPaths</a><a href="spectropath.html">spectropath in MaNGA</a><a href="programme.html#cosmology">Research Programme</a></nav>
+<section class="fr-lead"><div><p class="kicker">Research in use</p><h2>Beyond Illustris</h2></div><div><p>Gatti and colleagues applied SCONCE to weak-lensing maps. Ferreira and Cen used it to locate missing nodes in a separate filament catalogue. In a conference abstract, Nakamura and colleagues described an application to COSMOS2020.</p><nav class="actions"><a href="impact.html#sconce">Read the studies and conference abstract</a></nav></div></section><nav class="gl-next" aria-label="More interactive research"><a href="radialpaths.html">RadialPaths</a><a href="spectropath.html">spectropath in MaNGA</a><a href="programme.html#cosmology">Research Programme</a></nav>
 </main>
 <!-- generated:site-footer:start -->
 <!-- GENERATED FROM content/site.json. DO NOT EDIT DIRECTLY. -->
 <footer class="site-footer frame grid">
 <p class="slot" style="--col:1;--span:3;--tcol:1;--tspan:3;--mcol:1;--mspan:4">Rafael S. de Souza</p>
-<nav class="slot link-line" style="--col:7;--span:6;--tcol:4;--tspan:5;--mcol:1;--mspan:4" aria-label="Scholarly profiles"><a href="research.html">Research archive</a><a href="contributions.html">Selected work</a><a href="writing.html">Writing</a><a href="assets/cv/cv.pdf">CV</a><a href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0001-7207-4584&amp;sort=date%20desc%2C%20bibcode%20desc&amp;p_=0">ADS</a><a href="https://orcid.org/0000-0001-7207-4584">ORCID</a><a href="https://scholar.google.com/citations?view_op=search_authors&amp;mauthors=Rafael+S.+de+Souza">Google Scholar</a><a href="https://github.com/RafaelSdeSouza">GitHub</a><a href="contact.html">Contact</a></nav>
+<nav class="slot link-line" style="--col:7;--span:6;--tcol:4;--tspan:5;--mcol:1;--mspan:4" aria-label="Scholarly profiles"><a href="contributions.html">Selected contributions</a><a href="methods.html">Mathematics &amp; statistics</a><a href="research.html">Research archive</a><a href="leadership.html">Leadership</a><a href="impact.html">Research in use</a><a href="talks.html">Talks</a><a href="writing.html">Writing</a><a href="cv.html">CV</a><a href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0001-7207-4584&amp;sort=date%20desc%2C%20bibcode%20desc&amp;p_=0">ADS</a><a href="https://orcid.org/0000-0001-7207-4584">ORCID</a><a href="https://github.com/RafaelSdeSouza">GitHub</a><a href="contact.html">Contact</a></nav>
 </footer>
 <!-- generated:site-footer:end -->
 </body></html>

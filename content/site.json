@@ -45,12 +45,28 @@
   ],
   "footer_links": [
     {
+      "label": "Selected contributions",
+      "url": "contributions.html"
+    },
+    {
+      "label": "Mathematics & statistics",
+      "url": "methods.html"
+    },
+    {
       "label": "Research archive",
       "url": "research.html"
     },
     {
-      "label": "Selected work",
-      "url": "contributions.html"
+      "label": "Leadership",
+      "url": "leadership.html"
+    },
+    {
+      "label": "Research in use",
+      "url": "impact.html"
+    },
+    {
+      "label": "Talks",
+      "url": "talks.html"
     },
     {
       "label": "Writing",
@@ -58,7 +74,7 @@
     },
     {
       "label": "CV",
-      "url": "assets/cv/cv.pdf"
+      "url": "cv.html"
     },
     {
       "label": "ADS",
@@ -67,10 +83,6 @@
     {
       "label": "ORCID",
       "profile_key": "orcid"
-    },
-    {
-      "label": "Google Scholar",
-      "profile_key": "scholar"
     },
     {
       "label": "GitHub",

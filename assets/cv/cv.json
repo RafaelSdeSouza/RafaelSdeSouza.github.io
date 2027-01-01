@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "sha256": "0c9503ef8c617ff26fcbeae783cb6f7f3d58645c233b2df78584308613f0ad2d",
+  "pages": 11,
+  "edition": "January 2027",
+  "sections": [
+    {
+      "label": "Profile and appointments",
+      "page": 1
+    },
+    {
+      "label": "Funding and honours",
+      "page": 2
+    },
+    {
+      "label": "Teaching and supervision",
+      "page": 2
+    },
+    {
+      "label": "Talks and editorial work",
+      "page": 3
+    },
+    {
+      "label": "Research software",
+      "page": 4
+    },
+    {
+      "label": "Publications",
+      "page": 5
+    },
+    {
+      "label": "Chapters and catalogues",
+      "page": 10
+    },
+    {
+      "label": "Science fiction",
+      "page": 11
+    }
+  ]
+}

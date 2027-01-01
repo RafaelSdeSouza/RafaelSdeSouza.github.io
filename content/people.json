@@ -1,5 +1,5 @@
 {
-  "summary": "I work with students in astronomy, statistics and computing, from undergraduate research to doctoral projects. Their work spans galaxy structure, stellar populations and scientific software.",
+  "summary": "I supervise and co-supervise students in astrophysics, statistics and computing. Our projects range from fitting the light of thousands of galaxies to measuring the rate of a single nuclear reaction.",
   "groups": [
     {
       "id": "currentPhd",
@@ -88,7 +88,8 @@
           "end": 2020,
           "years": "2016–2020",
           "project": "UV-bright red-sequence galaxies: a comparative study of UV-upturn and UV-weak systems",
-          "url": null
+          "url": "https://doi.org/10.1093/mnras/stz3609",
+          "outcome": "First author of the study of UV upturn systems and their evolution with redshift."
         }
       ]
     },
@@ -108,7 +109,7 @@
           "years": "2022–2024",
           "project": "GPU-accelerated galaxy-profile fitting",
           "url": "https://doi.org/10.1016/j.ascom.2024.100825",
-          "outcome": "First author of the GalMOSS paper."
+          "outcome": "Led the GalMOSS paper and continued to doctoral research at the University of Groningen."
         },
         {
           "name": "Quanfeng Xu",
@@ -119,7 +120,8 @@
           "end": 2023,
           "years": "2021–2023",
           "project": "Low-rank factorisation with GPU acceleration",
-          "url": null
+          "url": "https://xuquanfeng.github.io/",
+          "outcome": "Led a galaxy morphology study and continued to doctoral research at Shanghai Astronomical Observatory."
         },
         {
           "name": "Zihao Mu",
@@ -130,7 +132,8 @@
           "end": 2023,
           "years": "2021–2023",
           "project": "Effects of galaxy morphology on quenching",
-          "url": null
+          "url": "https://doi.org/10.1093/mnras/stae1410",
+          "outcome": "Co-author of the S-PLUS jellyfish galaxy study."
         }
       ]
     },
@@ -149,7 +152,7 @@
           "end": 2024,
           "years": "2021–2024",
           "project": "Image segmentation and masking",
-          "outcome": "First author of the galmask paper.",
+          "outcome": "Led the galmask paper and a subsequent S-PLUS study of jellyfish galaxy candidates.",
           "url": "https://doi.org/10.3847/2515-5172/ac780b"
         },
         {
@@ -242,7 +245,7 @@
   ],
   "feature": {
     "title": "From a master’s project to GalMOSS",
-    "body": "During her master’s research at Shanghai Astronomical Observatory, Mi Chen worked on fitting galaxy profiles with GPUs. She led our GalMOSS paper. On a single NVIDIA A100, the software fitted Sérsic profiles to 8,289 SDSS galaxies in about ten minutes.",
+    "body": "As a master’s student at Shanghai Astronomical Observatory, Mi Chen developed a way to fit galaxy profiles on a GPU. In the GalMOSS paper she led, a single NVIDIA A100 fitted Sérsic profiles to 8,289 SDSS galaxies in about ten minutes. Mi went on to doctoral research at the Kapteyn Astronomical Institute in Groningen.",
     "links": [
       {
         "label": "Chen et al. (2024)",
@@ -251,12 +254,16 @@
       {
         "label": "GalMOSS software",
         "url": "software.html#galmoss"
+      },
+      {
+        "label": "Mi Chen’s research",
+        "url": "https://chenmi0619.github.io/"
       }
     ]
   },
   "exercise": {
-    "title": "Explore a galaxy one region at a time",
-    "body": "Open MaNGA 8932-3701 in the Galaxy Atlas and switch from region 1 to region 2. The first contains 261 spaxels and the second 118. Look for gaps in the spectra. The fraction of complete wavelength channels falls from 79% to 69%. Which spectral features can you compare reliably?",
+    "title": "Gaps in a galaxy spectrum",
+    "body": "Compare regions 1 and 2 of MaNGA 8932-3701 in the Galaxy Atlas. The first contains 261 spatial elements and the second 118. The fraction of complete wavelength channels falls from 79% to 69%. Find a spectral line you can measure in both regions and check for gaps on either side of it.",
     "links": [
       {
         "label": "Compare regions 1 and 2",

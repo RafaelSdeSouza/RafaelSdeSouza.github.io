@@ -2,7 +2,7 @@
   "identity": {
     "name": "Rafael S. de Souza",
     "role": "Astrophysicist",
-    "biography": "I develop statistical methods for astrophysics. I use the shapes of spectral lines to study gas in motion, the colours of galaxies to map their structure and their positions to trace the cosmic web.",
+    "biography": "I came to statistics by way of astronomy. I develop methods to study the geometry of galaxies and the cosmic web, though my interest in statistics has taken me as far afield as the forests of Italy.",
     "links": [
       {
         "label": "Research Programme",
@@ -13,8 +13,8 @@
         "url": "contributions.html"
       },
       {
-        "label": "CV (PDF)",
-        "url": "assets/cv/cv.pdf"
+        "label": "Full CV",
+        "url": "cv.html"
       },
       {
         "label": "Contact",
@@ -22,7 +22,7 @@
       }
     ],
     "leadership": "Founder of COIN · Chair of the ISI Astrostatistics SIG",
-    "field": "Astrophysics & Astrostatistics",
+    "field": "Mathematics · Statistics · Astrophysics",
     "art": {
       "src": "assets/images/backgrounds/home-nebula-contours.jpg",
       "alt": "Astronomical artwork with nebular contours in teal and ochre"
@@ -104,13 +104,13 @@
   },
   "coin": {
     "label": "COIN · 2014—",
-    "body": "I founded COIN in 2014. At our research residences, astronomers, statisticians and computer scientists live and work together on a handful of problems, from the first sketch to a paper or a piece of software.",
+    "body": "I founded COIN in 2014. For a week at a time, astronomers, statisticians and computer scientists share a house and work together. Our first residency was in Lisbon. Eleven years later, we brought COIN to Brazil.",
     "url": "coin.html"
   },
   "study": {
     "label": "SAGUI  /  MNRAS 2026",
-    "title": "Mapping galaxies by their colours",
-    "body": "SAGUI groups pixels by the way their light varies across filters. We applied it to eleven galaxies in JADES. In the four we compared with Voronoi binning, pixels within each SAGUI region had more similar spectral energy distributions.",
+    "title": "The colours of a galactic bar",
+    "body": "In the Webb image of SAGUI-10, we kept the outline of the galaxy fixed and divided it into six regions in two different ways. The bar and disc were easier to distinguish when we grouped pixels by colour. In all four JADES galaxies we compared, SAGUI grouped pixels with more similar spectral energy distributions than Voronoi binning did.",
     "links": [
       {
         "url": "sagui.html",
@@ -144,21 +144,21 @@
   "features": [
     {
       "label": "RadialPaths  /  2026 arXiv preprint",
-      "title": "Radial profiles with several centres",
-      "body": "I developed RadialPaths for irregular galaxies. It measures distance inside the observed outline and records which centre each point is closest to.",
+      "title": "A galaxy with two centres",
+      "body": "A straight line from a pixel to the nucleus can leave the outline of an irregular galaxy. In RadialPaths I measure distances along paths that stay inside it.",
       "url": "research.html#radialpaths"
     },
     {
       "label": "spectropath  /  2026 arXiv preprint",
       "title": "The shape of an emission line",
-      "body": "Severin Bunk and I trace a line from blue to red. Its path distinguishes shoulders and double peaks even when two profiles have similar widths.",
+      "body": "An absorption trough can fall on either side of an emission peak. Severin Bunk and I developed a way to preserve that distinction as we trace a line from blue to red.",
       "url": "research.html#spectropath"
     },
     {
       "label": "J-PLUS  /  2026 arXiv preprints",
       "title": "Globular clusters in nearby galaxies",
-      "body": "I contributed to the J-PLUS census led by Pedro dos Santos-Lopes and the study led by Pedro Floriano of how filter choice affects the metallicities we infer.",
-      "url": "contributions.html#jplus"
+      "body": "In our study of NGC 2403, led by Pedro Floriano, the clusters we selected with broad filters tended to be metal-poor. Narrow filters favoured the metal-rich end of the distribution.",
+      "url": "programme.html#clusters"
     }
   ],
   "observation": {
@@ -171,33 +171,110 @@
   "gallery": [
     {
       "slug": "sagui",
-      "label": "SAGUI",
-      "title": "Multiband galaxy structure",
-      "url": "#sagui",
-      "alt": "Blue stellar associations and amber dust lanes in a synthetic spiral galaxy."
+      "label": "SAGUI · JWST",
+      "title": "Twenty regions of one galaxy",
+      "url": "sagui.html?field=8&region=8&compare=2&unit=mean",
+      "alt": "A warm central glow and blue spiral arms with fine contours along the SAGUI-8 segmentation.",
+      "heading": "SAGUI-8 in GOODS–South",
+      "story": "The eye readily follows the spiral arms of SAGUI-8. Following the contours is another matter. Two patches far apart on the sky can belong to the same region if their colours across the Webb filters are alike.",
+      "encoding": "The contours outline the 20 regions we found with SAGUI. Six of the 14 NIRCam bands in the JADES image supply the colour and brightness. I tilted the image and raised the brightest pixels above the plane.",
+      "action": "Explore the 20 regions",
+      "paper": "MNRAS · 2026",
+      "doi": "https://doi.org/10.1093/mnras/stag1062",
+      "fig": "JADES data cube",
+      "source": "https://github.com/COINtoolbox/crp8_segmentation/blob/9c4b884a2bc9759b68fa90cc813286b401184960/data/raw/datacube_sagui-8.fits"
+    },
+    {
+      "slug": "counts",
+      "label": "Statistical inference",
+      "title": "Counting globular clusters",
+      "url": "methods.html#counts",
+      "alt": "Crosses with uncertainty bars rise across a blue and amber surface tracing the density of elliptical galaxies in mass and cluster count.",
+      "heading": "A population of elliptical galaxies",
+      "story": "Galaxies of much the same stellar mass can harbour very different numbers of globular clusters. To see the extent of this variation, pick a position along the horizontal axis and follow the scatter of the crosses vertically.",
+      "encoding": "Each cross marks one of the 246 elliptical galaxies with V-band magnitudes in the Harris catalogue that we used. The contours trace the smoothed density of galaxies in the plot. Figure 1 of the paper shows the fitted relation and its uncertainty.",
+      "action": "Explore the count model",
+      "paper": "RNAAS · 2025",
+      "doi": "https://doi.org/10.3847/2515-5172/ae1973",
+      "fig": "Figure 1",
+      "source": "https://arxiv.org/pdf/2510.19409#page=3"
+    },
+    {
+      "slug": "capivara",
+      "label": "CAPIVARA · MaNGA",
+      "title": "Eight spectra around Hα",
+      "url": "capivara.html?field=11014-3704&region=1&compare=8&window=ha&unit=mean",
+      "alt": "Eight offset spectra in blue, ivory and gold with Hα between two neighbouring nitrogen lines.",
+      "heading": "The spectrum of MaNGA 11014-3704",
+      "story": "The hydrogen line Hα lies between two lines of singly ionised nitrogen. As we move from one region of the galaxy to another, the nitrogen lines grow stronger or weaker relative to Hα.",
+      "encoding": "Each colour identifies one of eight regions in the public iFUN atlas. I divided each spectrum by its own median and compressed the vertical scale. The wavelengths run from 6691 to 6779 Å in the observed frame.",
+      "action": "Compare regions 1 and 8",
+      "paper": "MNRAS · 2025",
+      "doi": "https://doi.org/10.1093/mnras/staf688",
+      "fig": "iFUN atlas",
+      "source": "https://rafaelsdesouza.com.br/capivara/atlas/gallery.html"
+    },
+    {
+      "slug": "sconce",
+      "label": "SCONCE · Illustris-3",
+      "title": "The cosmic web in redshift space",
+      "url": "sconce.html",
+      "alt": "Twin blue and gold filament estimates weave through a field of simulated dark matter haloes.",
+      "heading": "Two views of the cosmic web",
+      "story": "The light we receive from a galaxy carries the imprint of both the expansion of the Universe and the galaxy’s own motion. In a simulation we can remove the second contribution to the redshift and trace the cosmic web again.",
+      "encoding": "Yikun Zhang, Yen-Chi Chen and I traced both sets of filaments through the same 131,727 Illustris-3 haloes. Blue shows the ridges at cosmological redshifts. Gold includes peculiar velocities. I lit a thin slice more brightly to separate overlapping filaments.",
+      "action": "Rotate the web",
+      "paper": "MNRAS · 2022",
+      "doi": "https://doi.org/10.1093/mnras/stac2504",
+      "fig": "Figure 5",
+      "source": "assets/sconce/figure-5.png"
     },
     {
       "slug": "radialpaths",
       "label": "RadialPaths · arXiv preprint",
-      "title": "Two centres, one boundary",
-      "url": "radialpaths.html",
-      "alt": "Two luminous peaks and their radial contours within one irregular footprint."
+      "title": "One galaxy mask, two centres",
+      "url": "radialpaths.html?field=gzmerger29&layer=rho&rho=D",
+      "alt": "Two bright summits above nested turquoise and copper contours inside the JADES footprint of GDS 4608.",
+      "heading": "A radial coordinate for GDS 4608",
+      "story": "Draw a straight line from a pixel to the centre of an irregular galaxy and part of it may fall outside the galaxy. For GDS 4608 I followed the shortest path that stays inside the outline to the nearer of two centres.",
+      "encoding": "Each of the 50,163 pixels rises by one minus its relative radial coordinate. Colour identifies the nearer centre and the F277W image sets the brightness. The two peaks mark the origins of the coordinates. Their heights have no physical significance.",
+      "action": "Explore GDS 4608",
+      "paper": "arXiv preprint · 2026",
+      "doi": "https://arxiv.org/abs/2608.26326",
+      "fig": "Figures 4 and 5",
+      "source": "https://arxiv.org/pdf/2608.26326"
     },
     {
       "slug": "spectropath",
       "label": "spectropath · arXiv preprint",
-      "title": "The geometry of spectral lines",
-      "url": "spectropath.html",
-      "alt": "A family of synthetic line profiles with changing shoulders and double peaks."
+      "title": "Gas motion across UGC 3907",
+      "url": "spectropath.html?plate=8135-12701",
+      "alt": "Two floating blue and amber velocity maps, with a smaller, discontinuous footprint above the MaNGA map.",
+      "heading": "Velocity across UGC 3907",
+      "story": "Severin Bunk and I grouped spectra by the shapes of their emission lines. When we measured velocities from the stacked spectra, we could still follow the gradient across the disc of UGC 3907, even with the gaps in the upper map.",
+      "encoding": "The lower surface follows the MaNGA Hα velocity map and the upper one the velocities from the stacks. I derived the relief from the colours in Figure 8. For numerical values, use the original figure.",
+      "action": "Compare the maps",
+      "paper": "arXiv preprint · 2026",
+      "doi": "https://arxiv.org/abs/2606.27432",
+      "fig": "Figure 8",
+      "source": "assets/paths/manga-figure-8.png"
     },
     {
-      "slug": "sconce",
-      "label": "SCONCE",
-      "title": "Filaments of the cosmic web",
-      "url": "sconce.html",
-      "alt": "A simulated web of filaments converging on bright, dense nodes."
+      "slug": "forest",
+      "label": "Statistical ecology",
+      "title": "Two patterns of forest expansion",
+      "url": "methods.html#regression",
+      "alt": "A branching tree with a smaller turquoise crown on the left and a larger gold crown on the right.",
+      "heading": "Forest expansion in Italy",
+      "story": "For our study of Italian forests, led by Tommaso Sitzia, we first modelled where woodland was likely to expand. In the municipalities where it did expand we could then study how much ground it gained.",
+      "encoding": "Each tip represents a municipality in the model for native trees (672, in turquoise) or for black locust (1,377, in gold). A municipality can appear in both crowns. The arrangement of the branches is artistic and has no geographical meaning.",
+      "action": "Read about the models",
+      "paper": "Ecological Indicators · 2025",
+      "doi": "https://doi.org/10.1016/j.ecolind.2025.113961",
+      "fig": "Section 3.2.2",
+      "source": "https://iris.unitn.it/handle/11572/462950"
     }
   ],
-  "statement": "I have always been drawn to the places where one way of seeing the world becomes another.",
+  "statement": "Two emission lines can have the same width even when one has a single peak and the other has two. If we keep only the width, we lose a clue to how the gas is moving.",
   "featured_writing_id": "beyond-the-rainbow"
 }

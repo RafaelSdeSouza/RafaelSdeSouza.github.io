@@ -1,0 +1,114 @@
+[
+  {
+    "year": "2026",
+    "kind": "Invited speaker",
+    "title": "Statistical methods and machine learning for star clusters",
+    "venue": "IAU Symposium 411 · San Carlos de Bariloche, Argentina",
+    "links": [
+      {
+        "label": "Invited speakers",
+        "url": "https://iaus411.fcaglp.unlp.edu.ar/?page_id=24"
+      },
+      {
+        "label": "Related work",
+        "url": "programme.html#clusters"
+      }
+    ]
+  },
+  {
+    "year": "2026",
+    "kind": "Workshop",
+    "title": "SED-based galaxy segmentation",
+    "venue": "BlueMUSE Workshop · Stockholm, Sweden",
+    "links": [
+      {
+        "label": "Related paper",
+        "url": "https://doi.org/10.1093/mnras/stag1062"
+      },
+      {
+        "label": "Interactive figure",
+        "url": "sagui.html"
+      }
+    ]
+  },
+  {
+    "year": "2025",
+    "kind": "Conference",
+    "title": "A graph-based spectral classification of Type II supernovae",
+    "venue": "Rubin Transients · CBPF, Brazil",
+    "links": [
+      {
+        "label": "Programme",
+        "url": "https://cbpf.br/rubin_transients2025/schedule.pdf#page=2"
+      },
+      {
+        "label": "Research",
+        "url": "contributions.html#supernovae"
+      }
+    ]
+  },
+  {
+    "year": "2025",
+    "kind": "Meeting",
+    "title": "Spectral-based galaxy segmentation",
+    "venue": "LSST LATAM · Mexico City, Mexico",
+    "links": [
+      {
+        "label": "Related paper",
+        "url": "https://doi.org/10.1093/mnras/staf688"
+      },
+      {
+        "label": "MaNGA explorer",
+        "url": "capivara.html"
+      }
+    ]
+  },
+  {
+    "year": "2024",
+    "kind": "Seminar",
+    "title": "Galaxy classification at scale",
+    "venue": "Instituto Nacional de Pesquisas Espaciais · Brazil",
+    "links": [
+      {
+        "label": "Related research",
+        "url": "programme.html#galaxies"
+      },
+      {
+        "label": "Software",
+        "url": "software.html"
+      }
+    ]
+  },
+  {
+    "year": "2023",
+    "kind": "Focus meeting",
+    "title": "Harnessing Tailored Statistical Techniques to Discover Galactic and Extragalactic Star Clusters",
+    "venue": "Kavli Institute for Cosmology · Cambridge, UK",
+    "links": [
+      {
+        "label": "Slides (PDF)",
+        "url": "https://www.kicc.cam.ac.uk/files/research_talk_rafael_2023_cambridge.pdf"
+      },
+      {
+        "label": "Programme",
+        "url": "https://www.kicc.cam.ac.uk/events/kavli-science-themed-meetings/astrostatistics-and-astro-machine-learning"
+      }
+    ]
+  },
+  {
+    "year": "2019",
+    "kind": "Invited talk",
+    "title": "Cosmostatistics Initiative",
+    "venue": "Artificial Intelligence in Astronomy · ESO, Garching, Germany",
+    "links": [
+      {
+        "label": "Slides (PDF)",
+        "url": "https://www.eso.org/sci/meetings/2019/AIA2019/PDF/Invited/DeSouza.pdf"
+      },
+      {
+        "label": "Abstract (PDF)",
+        "url": "https://www.eso.org/sci/meetings/2019/AIA2019/Booklet_final.pdf#page=36"
+      }
+    ]
+  }
+]

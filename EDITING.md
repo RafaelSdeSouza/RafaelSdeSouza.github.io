@@ -138,3 +138,9 @@ git push origin main
 
 Open `http://127.0.0.1:8000/` before committing. Add only the files shown by
 `git status`; do not copy temporary screenshots into the repository.
+
+## Research and teaching
+
+The linked CV is typeset in the separate academic CV project. Edit the linked Overleaf project and push to GitHub. See README.md for deployment and the offline snapshot. Changes to this site do not rewrite the CV. The award values in content/about.json are approximate USD equivalents. Methods, talks and external evidence use content/methods.json, content/talks.json and content/impact.json. Keep evidence of journal applications separate from educational material and conference abstracts.
+
+All 24 released projects have their own marks and tutorial links. Existing project artwork takes precedence. The additional catalogue illustrations can be rebuilt with `node scripts/project_marks.mjs`. The research glyphs use `node scripts/marks.mjs`. Run `python scripts/abc_diagram.py` to reproduce the simulated rejection diagram. The gallery uses seven Blender plates as documented in assets/images/observatory/README.md. Place new preprints only after public release and label them at point of use.

@@ -4,7 +4,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const survey = document.body.dataset.page, sag = survey === 'sagui';
-const version = '?v=20270101-3';
+const version = '?v=20270101-4';
 const url = file => 'assets/galaxies/' + file + version;
 const source = new URLSearchParams(location.search);
 const teal = '#15546a', rust = '#a1431b', ink = '#132333';

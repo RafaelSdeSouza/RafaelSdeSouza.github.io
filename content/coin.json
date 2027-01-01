@@ -4,7 +4,7 @@
   "mark": "assets/images/coin-2024.png",
   "mark_alt": "COIN project mark",
   "opening": [
-    "I founded COIN in 2014 for joint research on astronomical and statistical problems. At its residences, small groups live together and work on a few research projects.",
+    "When I founded COIN in 2014, I wanted astronomers, statisticians and computer scientists to have time to get to know one another as well as the problems they were working on. At a COIN residency we share a house for a week. Many of the collaborations that begin there continue long after we go home.",
     "COIN is co-led by Emille E. O. Ishida, Alberto Krone-Martins and me."
   ],
   "links": [
@@ -49,7 +49,7 @@
   "first_residence": {
     "label": "Lisbon · 2014",
     "title": "From Lisbon to COSMOABC",
-    "body": "At our first residency in Lisbon, one team tackled cosmological inference from galaxy cluster counts. That project led to COSMOABC, a public tool for comparing observations with simulated catalogues. Two other teams used binomial regression for primordial star formation and gamma regression for photometric redshifts.",
+    "body": "At our first residency in Lisbon we wanted to infer cosmological parameters from counts of galaxy clusters. We could readily simulate catalogues for a given cosmology. Working backwards from the observed catalogue led one team to develop CosmoABC. Two other teams used binomial regression to study star formation in primordial haloes and gamma regression to estimate photometric redshifts.",
     "links": [
       {
         "label": "Binomial regression",
@@ -96,8 +96,8 @@
   "branches": [
     {
       "field": "Cosmology",
-      "title": "What can cluster counts tell us?",
-      "result": "Ishida et al. (2015) compared simulated and observed catalogues to infer cosmological parameters.",
+      "title": "Cosmology from cluster counts",
+      "result": "Ishida et al. (2015) inferred cosmological parameters by comparing the observed catalogue of galaxy clusters with simulated catalogues.",
       "links": [
         {
           "label": "COSMOABC",
@@ -111,8 +111,8 @@
     },
     {
       "field": "Milky Way",
-      "title": "Where are young stars forming?",
-      "result": "Kuhn et al. (2021) assembled about 120,000 candidate young stellar objects. The catalogue helped trace an unusual structure in Sagittarius.",
+      "title": "Young stars in the Sagittarius arm",
+      "result": "Kuhn et al. (2021) identified about 120,000 candidate young stars in Spitzer observations. The catalogue helped us trace a kiloparsec-long feature in the Sagittarius arm.",
       "links": [
         {
           "label": "SPICY catalogue",
@@ -126,8 +126,8 @@
     },
     {
       "field": "Transient sky",
-      "title": "Which transients have no visible host?",
-      "result": "Pessi et al. (2024) developed ELEPHANT to identify alerts with no apparent host galaxy.",
+      "title": "Transients with no visible host",
+      "result": "Pessi et al. (2024) developed ELEPHANT to flag transients for which no host galaxy is visible in the reference image.",
       "links": [
         {
           "label": "ELEPHANT",
@@ -141,8 +141,8 @@
     },
     {
       "field": "Resolved galaxies",
-      "title": "How do we group the light in a JWST image?",
-      "result": "In de Souza et al. (2026), Andressa Wille and I worked with collaborators to extend spectral grouping to multiband images.",
+      "title": "The colours of resolved galaxies",
+      "result": "With Andressa Wille and our collaborators, I adapted the idea of grouping spectra to images taken through several filters (de Souza et al. 2026).",
       "links": [
         {
           "label": "SAGUI",

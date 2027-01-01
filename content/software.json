@@ -3,8 +3,8 @@
     {
       "name": "RadialPaths",
       "year": 2026,
-      "purpose": "Construct centre-conditioned radial profiles for connected structures with multiple centres.",
-      "problem": "Radial structure when a feature's assigned position depends on the adopted centre and source footprint.",
+      "purpose": "Measure radial profiles in galaxies with more than one centre.",
+      "problem": "Distances follow paths inside the galaxy, so a curve in a tidal tail can change which centre is nearer.",
       "status": "arXiv preprint · Released package",
       "logo": "assets/images/software/radialpaths-mark.svg",
       "paper_url": "https://arxiv.org/abs/2608.26326",
@@ -16,8 +16,8 @@
     {
       "name": "spectropath",
       "year": 2026,
-      "purpose": "Compute ordered path signatures of spectral-line profiles.",
-      "problem": "Line morphologies that share widths or moments but differ in ordered velocity–flux structure.",
+      "purpose": "Describe a spectral line by the signature of its path in velocity and flux.",
+      "problem": "The order of peaks and shoulders helps distinguish profiles with similar widths and moments.",
       "status": "arXiv preprint · Released package",
       "logo": "assets/images/software/spectropath-logo.png",
       "paper_url": "https://arxiv.org/abs/2606.27432",
@@ -30,8 +30,8 @@
     {
       "name": "SAGUI",
       "year": 2026,
-      "purpose": "SED-based segmentation of multiband galaxy images.",
-      "problem": "Resolved galaxy structure in imaging surveys, including faint diffuse components.",
+      "purpose": "Group pixels by their spectral energy distributions across several filters.",
+      "problem": "A region can include distant patches of a galaxy that share the same colours, even in faint, diffuse light.",
       "status": "Published and released",
       "logo": "assets/images/software/sagui-logo.png",
       "homepage": true,
@@ -44,8 +44,8 @@
     {
       "name": "Lightstack",
       "year": 2026,
-      "purpose": "Crop, PSF-match, and stack multiband images into photometric data cubes.",
-      "problem": "Consistent preparation of registered multiband observations.",
+      "purpose": "Crop registered images, match their point spread functions and stack them in a multiband data cube.",
+      "problem": "Each pixel then samples the same patch of sky at a common resolution in every band.",
       "status": "Published and archived release",
       "logo": "assets/images/software/lightstack-official.png",
       "homepage": true,
@@ -59,19 +59,20 @@
     {
       "name": "ELMA",
       "year": 2026,
-      "purpose": "Estimate projected galaxy-bar major axes from fitted ellipses.",
-      "problem": "Reproducible orientation measurements for resolved galactic bars.",
+      "purpose": "Measure the projected orientation of a galactic bar.",
+      "problem": "Ellipses fitted to the image give an estimate of the position angle of its major axis.",
       "status": "Published and released",
       "paper_url": "https://doi.org/10.3847/2515-5172/ae7d2d",
       "github_url": "https://github.com/BrunaLimaa/elma",
       "tutorial_label": "Usage examples",
-      "getting_started_url": "https://github.com/BrunaLimaa/elma#usage"
+      "getting_started_url": "https://github.com/BrunaLimaa/elma#usage",
+      "logo": "assets/images/software/elma-emblem.svg"
     },
     {
       "name": "PowerSpectR",
       "year": 2026,
-      "purpose": "Compute median radial Fourier power spectra of astronomical images.",
-      "problem": "Compact summaries of morphological structure across spatial scales.",
+      "purpose": "Measure how power in an astronomical image varies with spatial scale.",
+      "problem": "The median power in each annulus of the Fourier plane limits the influence of a few strong modes.",
       "status": "Published and archived release",
       "logo": "assets/images/software/powerspectr-official.png",
       "homepage": true,
@@ -84,20 +85,21 @@
     {
       "name": "SpectralUnmix",
       "year": 2026,
-      "purpose": "Regularised non-negative matrix factorisation of spectra with optional GPU acceleration.",
-      "problem": "Interpretable low-rank spectral components under non-negativity and smoothness constraints.",
+      "purpose": "Decompose spectra into a small number of non-negative components.",
+      "problem": "Regularisation controls smoothness. The matrix factorisation can run on a GPU.",
       "status": "Published and released",
       "paper_url": "https://doi.org/10.3847/2515-5172/ae5107",
       "github_url": "https://github.com/RafaelSdeSouza/SpectralUnmix",
       "docs_url": "https://rafaelsdesouza.github.io/SpectralUnmix/",
       "tutorial_label": "Getting started",
-      "getting_started_url": "https://github.com/RafaelSdeSouza/SpectralUnmix/blob/99ce0187113d43c9e72535257e0885eadf62494c/vignettes/getting-started.Rmd"
+      "getting_started_url": "https://github.com/RafaelSdeSouza/SpectralUnmix/blob/99ce0187113d43c9e72535257e0885eadf62494c/vignettes/getting-started.Rmd",
+      "logo": "assets/images/software/spectralunmix-emblem.svg"
     },
     {
       "name": "CAPIVARA",
       "year": 2025,
-      "purpose": "Segment IFU cubes by spectral similarity.",
-      "problem": "Resolved galaxy analysis without a prescribed morphological decomposition.",
+      "purpose": "Group spectra in an integral field data cube by their similarity.",
+      "problem": "Mapping the groups back onto the sky lets us see which structures emerge without assuming a bulge or disc.",
       "status": "Published and released",
       "logo": "assets/images/software/capivara-logo.png",
       "homepage": true,
@@ -112,8 +114,8 @@
     {
       "name": "GalMOSS",
       "year": 2024,
-      "purpose": "Fit galaxy surface-brightness profiles with GPU acceleration.",
-      "problem": "Scalable structural modelling of galaxy images.",
+      "purpose": "Fit surface brightness profiles to large samples of galaxies on a GPU.",
+      "problem": "In one application, a single NVIDIA A100 fitted Sérsic profiles to 8,289 SDSS galaxies in about ten minutes.",
       "status": "Published and released",
       "logo": "assets/images/software/galmoss-official.jpg",
       "paper_url": "https://doi.org/10.1016/j.ascom.2024.100825",
@@ -126,8 +128,8 @@
     {
       "name": "SCONCE-SCMS",
       "year": 2023,
-      "purpose": "Find cosmic-web ridges on spherical and conic geometries.",
-      "problem": "Curvilinear structure in fields whose geometry is not planar.",
+      "purpose": "Trace filaments as ridges in the density of galaxies.",
+      "problem": "SCONCE works on the celestial sphere and can treat sky direction and redshift as separate coordinates.",
       "status": "Published; ASCL release",
       "logo": "assets/images/software/sconce-official.png",
       "homepage": true,
@@ -143,19 +145,20 @@
     {
       "name": "qrpca",
       "year": 2022,
-      "purpose": "Accelerate principal-component calculations through QR decomposition.",
-      "problem": "Low-rank analysis of large matrices with optional GPU computation.",
+      "purpose": "Compute principal components of large matrices by QR decomposition.",
+      "problem": "The low-rank approximation can run on a CPU or a GPU.",
       "status": "Published and released",
       "paper_url": "https://doi.org/10.1016/j.ascom.2022.100633",
       "github_url": "https://github.com/RafaelSdeSouza/qrpca",
       "tutorial_label": "Usage examples",
-      "getting_started_url": "https://github.com/RafaelSdeSouza/qrpca#usage"
+      "getting_started_url": "https://github.com/RafaelSdeSouza/qrpca#usage",
+      "logo": "assets/images/software/qrpca-emblem.svg"
     },
     {
       "name": "galmask",
       "year": 2022,
-      "purpose": "Construct unsupervised masks for galaxy images.",
-      "problem": "Separate galaxy structure from background without labelled masks.",
+      "purpose": "Mask unwanted sources and background in galaxy images.",
+      "problem": "The algorithm separates the galaxy from its surroundings without a training set of labelled masks.",
       "status": "Published and released",
       "paper_url": "https://doi.org/10.3847/2515-5172/ac780b",
       "github_url": "https://github.com/Yash-10/galmask",
@@ -163,34 +166,37 @@
       "registry_url": "https://ui.adsabs.harvard.edu/abs/2022RNAAS...6..128G",
       "registry_label": "ADS",
       "tutorial_label": "Example script",
-      "getting_started_url": "https://github.com/Yash-10/galmask/blob/143cc11e6d8d55b02d0327262fb878bb59dfac50/example/show1.py"
+      "getting_started_url": "https://github.com/Yash-10/galmask/blob/143cc11e6d8d55b02d0327262fb878bb59dfac50/example/show1.py",
+      "logo": "assets/images/software/galmask-emblem.svg"
     },
     {
       "name": "Yonder",
       "year": 2022,
-      "purpose": "Denoise and reconstruct data with singular-value decomposition and error propagation.",
-      "problem": "Recover low-rank signal while retaining uncertainty information.",
+      "purpose": "Reduce noise by reconstructing the data from a few singular components.",
+      "problem": "Yonder propagates measurement errors through the reconstruction.",
       "status": "Published and released",
       "paper_url": "https://doi.org/10.3847/2515-5172/ac5c57",
       "github_url": "https://github.com/pengchzn/yonder",
       "tutorial_label": "Example notebook",
-      "getting_started_url": "https://github.com/pengchzn/yonder/blob/054bac256b9131324e5d3fdb30a1a15b2037d091/tests/test_yonder.ipynb"
+      "getting_started_url": "https://github.com/pengchzn/yonder/blob/054bac256b9131324e5d3fdb30a1a15b2037d091/tests/test_yonder.ipynb",
+      "logo": "assets/images/software/yonder-emblem.svg"
     },
     {
       "name": "LOGIT",
       "year": 2016,
-      "purpose": "Provide R functions, data, and examples for binary and binomial models.",
-      "problem": "Reproducible generalized-linear-model analyses of discrete responses.",
+      "purpose": "Fit generalised linear models for binary and binomial responses in R.",
+      "problem": "The package includes data and worked examples for both kinds of response.",
       "status": "Archived CRAN release",
       "release_url": "https://cran.r-project.org/src/contrib/Archive/LOGIT/",
       "tutorial_label": "Worked example",
-      "getting_started_url": "https://github.com/cran/LOGIT/blob/9deb1d08174d6e37f228674bf8121ddb19406215/man/HLTest.Rd"
+      "getting_started_url": "https://github.com/cran/LOGIT/blob/9deb1d08174d6e37f228674bf8121ddb19406215/man/HLTest.Rd",
+      "logo": "assets/images/software/logit-emblem.svg"
     },
     {
       "name": "DRACULA",
       "year": 2015,
-      "purpose": "Reduce and cluster supernova spectra.",
-      "problem": "Unsupervised comparison of heterogeneous transient spectra.",
+      "purpose": "Compare supernova spectra in a space of reduced dimension.",
+      "problem": "Clustering groups similar spectra without requiring a classification in advance.",
       "status": "ASCL release; paper published 2016",
       "logo": "assets/images/software/dracula-official.png",
       "homepage": true,
@@ -205,22 +211,23 @@
     {
       "name": "cosmoabc",
       "year": 2015,
-      "purpose": "Run population Monte Carlo approximate Bayesian computation for cosmology.",
-      "problem": "Cosmological inference from simulations when the likelihood cannot be evaluated.",
+      "purpose": "Infer cosmological parameters by comparing observed and simulated catalogues.",
+      "problem": "Population Monte Carlo approximate Bayesian computation avoids having to evaluate the likelihood.",
       "status": "Published and released",
       "paper_url": "https://doi.org/10.1016/j.ascom.2015.09.001",
       "github_url": "https://github.com/COINtoolbox/CosmoABC",
       "registry_url": "https://ui.adsabs.harvard.edu/abs/2015ascl.soft05013I",
       "registry_label": "ASCL",
       "tutorial_label": "Examples",
-      "getting_started_url": "https://github.com/COINtoolbox/CosmoABC/tree/c897b029cadb373c53e6edb882e09f08e364ca8c/cosmoabc/examples"
+      "getting_started_url": "https://github.com/COINtoolbox/CosmoABC/tree/c897b029cadb373c53e6edb882e09f08e364ca8c/cosmoabc/examples",
+      "logo": "assets/images/software/cosmoabc-emblem.svg"
     },
     {
       "name": "AMADA",
       "app_url": "amada/",
       "year": 2015,
-      "purpose": "Explore multidimensional astronomical catalogues interactively.",
-      "problem": "Inspect relationships and structure in high-dimensional catalogue data.",
+      "purpose": "Explore several measurements of the same objects in an interactive catalogue.",
+      "problem": "A correlation visible in one projection of a catalogue may disappear in another.",
       "status": "Published and released",
       "paper_url": "https://doi.org/10.1016/j.ascom.2015.06.006",
       "github_url": "https://github.com/RafaelSdeSouza/AMADA",
@@ -228,28 +235,30 @@
       "registry_label": "ASCL",
       "docs_url": "https://rafaelsdesouza.com.br/AMADA/",
       "tutorial_label": "Run the app locally",
-      "getting_started_url": "https://github.com/RafaelSdeSouza/AMADA#run-shiny-app"
+      "getting_started_url": "https://github.com/RafaelSdeSouza/AMADA#run-shiny-app",
+      "logo": "assets/images/software/amada-emblem.svg"
     },
     {
       "name": "CosmoPhotoz",
       "year": 2014,
-      "purpose": "Estimate photometric redshifts with generalized linear models.",
-      "problem": "Positive-response regression for galaxy redshift estimation.",
+      "purpose": "Estimate galaxy redshifts from photometry.",
+      "problem": "The generalised linear model accounts for the positive range of the redshifts in the sample.",
       "status": "ASCL release; method paper published 2015",
       "paper_url": "https://doi.org/10.1016/j.ascom.2015.01.002",
       "github_url": "https://github.com/COINtoolbox/CosmoPhotoz",
       "registry_url": "https://ui.adsabs.harvard.edu/abs/2014ascl.soft08018D",
       "registry_label": "ASCL",
       "tutorial_label": "R tutorial",
-      "getting_started_url": "https://github.com/COINtoolbox/CosmoPhotoz/blob/1b7c9b02481c24e163453575f6ba44a981ffef83/R/CosmoPhotoz/inst/tutorial/CosmoPhotoz_tutorial.Rmd"
+      "getting_started_url": "https://github.com/COINtoolbox/CosmoPhotoz/blob/1b7c9b02481c24e163453575f6ba44a981ffef83/R/CosmoPhotoz/inst/tutorial/CosmoPhotoz_tutorial.Rmd",
+      "logo": "assets/images/software/cosmophotoz-emblem.svg"
     }
   ],
   "systems": [
     {
       "name": "RESSPECT",
       "year": 2020,
-      "purpose": "Recommend spectroscopic follow-up for transient classification.",
-      "problem": "Sequential label acquisition under object-dependent observing costs and finite telescope time.",
+      "purpose": "Choose which transients to observe spectroscopically.",
+      "problem": "The choice depends on how much the classifier can learn and how much telescope time each spectrum will cost.",
       "status": "Published research system",
       "logo": "assets/images/software/resspect-official.png",
       "paper_url": "https://doi.org/10.1109/SSCI47803.2020.9308300",
@@ -262,59 +271,64 @@
     {
       "name": "ActSNClass",
       "year": 2019,
-      "purpose": "Apply active learning to supernova photometric classification.",
-      "problem": "Select informative spectra from an evolving transient candidate pool.",
+      "purpose": "Use active learning to classify supernovae from their light curves.",
+      "problem": "As new candidates arrive, the classifier selects objects for spectroscopic follow-up.",
       "status": "Published research system",
       "paper_url": "https://ui.adsabs.harvard.edu/abs/2019MNRAS.483....2I",
       "github_url": "https://github.com/COINtoolbox/ActSNClass",
       "docs_url": "https://actsnclass.readthedocs.io/",
       "tutorial_label": "Getting started",
-      "getting_started_url": "https://github.com/COINtoolbox/ActSNClass/blob/452c1f7542e0826b1a7d1fc6e3ca95cbe569502c/docs/index.rst"
+      "getting_started_url": "https://github.com/COINtoolbox/ActSNClass/blob/452c1f7542e0826b1a7d1fc6e3ca95cbe569502c/docs/index.rst",
+      "logo": "assets/images/software/actsnclass-emblem.svg"
     },
     {
       "name": "graph_clustering",
       "display_name": "Type II supernova spectral ordering",
       "year": 2023,
-      "purpose": "Construct inspectable graph orderings of Type II supernova spectra.",
-      "problem": "Continuous spectral diversity and outliers without a fixed class boundary.",
+      "purpose": "Connect Type II supernovae with similar spectra in a graph.",
+      "problem": "The ordering shows gradual changes in line shape and helps identify outliers without fixing class boundaries.",
       "status": "Published companion code",
       "paper_url": "https://doi.org/10.1016/j.ascom.2023.100715",
       "github_url": "https://github.com/COINtoolbox/graph_clustering",
       "tutorial_label": "Python notebook",
-      "getting_started_url": "https://github.com/COINtoolbox/graph_clustering/blob/3a047d5ccff444346818316f46e1580ab9d19d63/graph_clustering_python.ipynb"
+      "getting_started_url": "https://github.com/COINtoolbox/graph_clustering/blob/3a047d5ccff444346818316f46e1580ab9d19d63/graph_clustering_python.ipynb",
+      "logo": "assets/images/software/graph-clustering-emblem.svg"
     },
     {
       "name": "ridges",
       "year": 2021,
-      "purpose": "Reproduce and extend ridge finding in DES weak-lensing mass maps.",
-      "problem": "Curvilinear structure in noisy projected mass fields.",
+      "purpose": "Trace density ridges in Dark Energy Survey weak-lensing maps.",
+      "problem": "The maps show the projected distribution of matter, with noise from the lensing measurements.",
       "status": "Published companion code",
       "paper_url": "https://doi.org/10.1093/mnras/staa3204",
       "github_url": "https://github.com/COINtoolbox/ridges",
       "tutorial_label": "Reproduction guide",
-      "getting_started_url": "https://github.com/COINtoolbox/ridges#contents"
+      "getting_started_url": "https://github.com/COINtoolbox/ridges#contents",
+      "logo": "assets/images/software/ridges-emblem.svg"
     },
     {
       "name": "ELEPHANT",
       "year": 2024,
-      "purpose": "Filter alert streams for hostless extragalactic transients.",
-      "problem": "Rapid identification of candidates whose missing hosts carry physical information.",
+      "purpose": "Flag transient alerts with no visible host galaxy.",
+      "problem": "A galaxy too faint to appear in the reference image can still host a transient.",
       "status": "Published research system",
       "paper_url": "https://doi.org/10.1051/0004-6361/202450535",
       "github_url": "https://github.com/astrolabsoftware/fink-science",
       "tutorial_label": "Example in code",
-      "getting_started_url": "https://github.com/astrolabsoftware/fink-science/blob/607b7b05761e8c6ea56cf8d4d8e0113fdaad0162/fink_science/ztf/hostless_detection/processor.py"
+      "getting_started_url": "https://github.com/astrolabsoftware/fink-science/blob/607b7b05761e8c6ea56cf8d4d8e0113fdaad0162/fink_science/ztf/hostless_detection/processor.py",
+      "logo": "assets/images/software/elephant-emblem.svg"
     },
     {
       "name": "Fink kilonova module",
       "year": 2023,
-      "purpose": "Filter broker alerts for fast kilonova candidates.",
-      "problem": "Early selection of rapidly evolving multimessenger counterparts.",
+      "purpose": "Select possible kilonovae from the Fink alert stream.",
+      "problem": "These sources evolve rapidly, leaving little time to arrange follow-up observations.",
       "status": "Published broker module",
       "paper_url": "https://doi.org/10.1051/0004-6361/202245340",
       "github_url": "https://github.com/astrolabsoftware/fink-science",
       "tutorial_label": "Example in code",
-      "getting_started_url": "https://github.com/astrolabsoftware/fink-science/blob/607b7b05761e8c6ea56cf8d4d8e0113fdaad0162/fink_science/ztf/kilonova/processor.py"
+      "getting_started_url": "https://github.com/astrolabsoftware/fink-science/blob/607b7b05761e8c6ea56cf8d4d8e0113fdaad0162/fink_science/ztf/kilonova/processor.py",
+      "logo": "assets/images/software/fink-kilonova-module-emblem.svg"
     }
   ],
   "development": []

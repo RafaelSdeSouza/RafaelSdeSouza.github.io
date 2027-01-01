@@ -8,12 +8,12 @@
 <meta property="og:url" content="https://rafaelsdesouza.com.br/spectropath.html">
 <link rel="canonical" href="https://rafaelsdesouza.com.br/spectropath.html">
 <link rel="icon" href="assets/images/favicon.png">
-<link rel="stylesheet" href="styles.css?v=20270101-3">
-<link rel="stylesheet" href="galaxies.css?v=20270101-3">
-<link rel="stylesheet" href="paths.css?v=20270101-3">
-<script defer src="script.js?v=20270101-3"></script>
+<link rel="stylesheet" href="styles.css?v=20270101-7">
+<link rel="stylesheet" href="galaxies.css?v=20270101-7">
+<link rel="stylesheet" href="paths.css?v=20270101-7">
+<script defer src="script.js?v=20270101-7"></script>
 <script defer src="assets/vendor/d3.v5.9.2.min.js"></script>
-<script defer src="manga.js?v=20270101-3"></script>
+<script defer src="manga.js?v=20270101-7"></script>
 </head>
 <body data-page="spectropath">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
 <!-- generated:site-header:end -->
 <main id="main" class="frame gl paths">
 <header class="gl-heading"><div><p class="kicker">MaNGA · SDSS-IV</p><h1>spectropath</h1></div>
-<div><p>Severin Bunk and I grouped spectra by the shape of the Hα line. We then measured the gas velocity in each group. Compare the pattern with the velocity map from MaNGA.</p><nav aria-label="Related work"><a class="counterpart" href="line-profiles.html">Try synthetic profiles</a><a href="https://arxiv.org/abs/2606.27432">arXiv preprint</a><a href="https://github.com/RafaelSdeSouza/spectropath">Code</a><a class="lab-guide" href="https://rafaelsdesouza.com.br/spectropath/python.html">Python tutorial</a></nav></div></header>
+<div><p>Severin Bunk and I grouped MaNGA spectra by the shape of Hα. We then stacked the spectra in each group and compared the gas velocities we measured with MaNGA’s.</p><nav aria-label="Related work"><a class="counterpart" href="line-profiles.html">Try synthetic profiles</a><a href="https://arxiv.org/abs/2606.27432">arXiv preprint</a><a href="https://github.com/RafaelSdeSouza/spectropath">Code</a><a class="lab-guide" href="https://rafaelsdesouza.com.br/spectropath/python.html">Python tutorial</a></nav></div></header>
 <section id="manga-plate" aria-labelledby="object-name" hidden>
 <div class="object-switch" role="group" aria-label="Select a MaNGA galaxy"><button type="button" data-plate="7443-12703" aria-pressed="true">VV 705</button><button type="button" data-plate="8135-12701" aria-pressed="false">UGC 3907</button><button type="button" data-plate="8443-6102" aria-pressed="false">UGC 8730</button><button type="button" data-plate="10224-6104" aria-pressed="false">MCG +00-07-007</button><button type="button" data-plate="11749-12701" aria-pressed="false">MCG +05-22-014</button></div>
 <header class="plate-hd"><h2 id="object-name" aria-live="polite"></h2><a id="marvin" href="https://dr17.sdss.org/marvin/">View in SDSS Marvin</a></header>
@@ -41,16 +41,16 @@
 </section>
 <noscript><img alt="MaNGA optical images, individual velocity maps and maps from stacked spectra for five galaxies" src="assets/paths/manga-figure-8.png"></noscript>
 <section class="gl-notes" id="methods"><div><h2>Reading the maps</h2><nav><a href="assets/paths/manga-figure-8.png">Full Figure 8</a><a href="https://arxiv.org/html/2606.27432v1#S3.SS3">Method and Table 2</a><a href="https://github.com/RafaelSdeSouza/spectropath/blob/e1695030c50c09adf5eebdde56336c2342493c25/site-assets/manga_kinematics_comparison_paper.png">Original figure file</a></nav></div>
-<div><p>Blue marks gas moving towards us relative to the galaxy, red marks gas moving away. The magenta hexagon shows the field covered by the spectrograph. White space in a velocity map means there is no value shown there.</p>
-<p>The last map assigns a single velocity to all positions in each group. We used three descriptors of the path traced by flux across the line to define the groups. The MaNGA velocity map played no part in that step.</p>
-<p>These are the original panels from Figure 8 of our <a href="https://arxiv.org/abs/2606.27432v1">arXiv preprint</a>. The two maps cover different sets of positions. Use the shared colour scale to compare broad patterns where both show a measurement.</p></div></section>
+<div><p>The magenta hexagon outlines the MaNGA field. Relative to the galaxy, gas moving towards us appears in blue and gas moving away in red. White areas on the velocity maps have no displayed measurement.</p>
+<p>We grouped the spectra using three descriptors of the path traced by Hα in the velocity–flux plane. The MaNGA velocity map played no part in this step. In the last map, all positions in a group share the velocity we measured from the Hα centroid in the stack.</p>
+<p>These are the original panels from Figure 8 of our <a href="https://arxiv.org/abs/2606.27432v1">arXiv preprint</a>. The colour scale is the same, but the maps cover different parts of each galaxy. Where they overlap, compare the large-scale patterns of approaching and receding gas.</p></div></section>
 <nav class="gl-next" aria-label="More interactive research"><a href="line-profiles.html">Synthetic line profiles</a><a href="capivara.html">CAPIVARA spectra</a><a href="radialpaths.html">RadialPaths in JADES</a><a href="programme.html">Research Programme</a></nav>
 </main>
 <!-- generated:site-footer:start -->
 <!-- GENERATED FROM content/site.json. DO NOT EDIT DIRECTLY. -->
 <footer class="site-footer frame grid">
 <p class="slot" style="--col:1;--span:3;--tcol:1;--tspan:3;--mcol:1;--mspan:4">Rafael S. de Souza</p>
-<nav class="slot link-line" style="--col:7;--span:6;--tcol:4;--tspan:5;--mcol:1;--mspan:4" aria-label="Scholarly profiles"><a href="research.html">Research archive</a><a href="contributions.html">Selected work</a><a href="writing.html">Writing</a><a href="assets/cv/cv.pdf">CV</a><a href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0001-7207-4584&amp;sort=date%20desc%2C%20bibcode%20desc&amp;p_=0">ADS</a><a href="https://orcid.org/0000-0001-7207-4584">ORCID</a><a href="https://scholar.google.com/citations?view_op=search_authors&amp;mauthors=Rafael+S.+de+Souza">Google Scholar</a><a href="https://github.com/RafaelSdeSouza">GitHub</a><a href="contact.html">Contact</a></nav>
+<nav class="slot link-line" style="--col:7;--span:6;--tcol:4;--tspan:5;--mcol:1;--mspan:4" aria-label="Scholarly profiles"><a href="contributions.html">Selected contributions</a><a href="methods.html">Mathematics &amp; statistics</a><a href="research.html">Research archive</a><a href="leadership.html">Leadership</a><a href="impact.html">Research in use</a><a href="talks.html">Talks</a><a href="writing.html">Writing</a><a href="cv.html">CV</a><a href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0001-7207-4584&amp;sort=date%20desc%2C%20bibcode%20desc&amp;p_=0">ADS</a><a href="https://orcid.org/0000-0001-7207-4584">ORCID</a><a href="https://github.com/RafaelSdeSouza">GitHub</a><a href="contact.html">Contact</a></nav>
 </footer>
 <!-- generated:site-footer:end -->
 </body></html>

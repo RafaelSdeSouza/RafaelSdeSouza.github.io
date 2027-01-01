@@ -2,16 +2,20 @@
   "opening": {
     "name": "Rafael S. de Souza",
     "biography": [
-      "I am an astrophysicist whose work moves between astronomy, statistics, mathematics and computation. I study what observations can actually distinguish when information is incomplete or represented in ways that hide part of its structure. Galaxies are a recurring laboratory for this problem. Their stellar populations, ionised gas and ordered spectra connect physical questions to the statistical choices made before inference begins.",
-      "I’m from Rio de Janeiro. I studied astronomy at the Federal University of Rio de Janeiro and completed a direct-entry PhD in astrophysics at the University of São Paulo, where I worked on primordial magnetic fields and the first stars. Postdoctoral appointments then took me to Kavli IPMU in Japan, the Korea Astronomy and Space Science Institute, Eötvös Loránd University in Hungary and the University of North Carolina at Chapel Hill. I later joined Shanghai Astronomical Observatory as an associate professor and served as a senior lecturer at the University of Hertfordshire from 2023 to September 2024.",
-      "My research has included the structure of the Milky Way, galaxy populations, resolved spectroscopy, astrostatistics and Bayesian models for astronomical data. The same statistical questions have also led to collaborations in ecology and medical statistics. I co-authored Bayesian Models for Astrophysical Data, published by Cambridge University Press and awarded the 2018 PROSE Award in Cosmology & Astronomy.",
-      "I founded the Cosmostatistics Initiative in 2014 to bring astronomers, statisticians and computer scientists together around concrete research problems. I chair the Astrostatistics Special Interest Group of the International Statistical Institute. From 2016 to 2023 I served as vice-president for development of the International Astrostatistics Association.",
+      "One of the attractions of astronomy for me is that a seemingly elementary measurement can lead to a rather interesting mathematical problem. In describing a galaxy, for instance, we often plot how its brightness falls off with distance from the centre. This is straightforward enough for a circular disc. In a pair of merging galaxies, even the meaning of radius deserves some thought.",
+      "I’m from Rio de Janeiro, where I studied astronomy at the Federal University of Rio de Janeiro. I went on to a direct-entry PhD in astrophysics at the University of São Paulo, working on primordial magnetic fields and the first stars. My postdoctoral years took me to Kavli IPMU in Japan, the Korea Astronomy and Space Science Institute, Eötvös Loránd University in Hungary and the University of North Carolina at Chapel Hill. I later joined Shanghai Astronomical Observatory as an associate professor and taught at the University of Hertfordshire as a senior lecturer from 2023 to September 2024.",
+      "Over the years I have studied the spiral structure of the Milky Way, the evolution of galaxy populations and the spectra of individual regions within galaxies. My interest in statistical inference has also led to collaborations in forest ecology and medicine. With Joseph Hilbe and Emille Ishida, I wrote Bayesian Models for Astrophysical Data, published by Cambridge University Press and awarded the 2018 PROSE Award in Cosmology & Astronomy.",
+      "In 2014 I founded the Cosmostatistics Initiative, or COIN. Part of the pleasure of these collaborations is seeing a familiar astronomical problem through the eyes of a statistician or a computer scientist. I chair the Astrostatistics Special Interest Group of the International Statistical Institute and served as vice-president for development of the International Astrostatistics Association from 2016 to 2023.",
       "I have always been drawn to the places where one way of seeing the world becomes another."
     ],
     "links": [
       {
         "label": "Research",
-        "url": "research.html"
+        "url": "programme.html"
+      },
+      {
+        "label": "Mathematics & statistics",
+        "url": "methods.html"
       },
       {
         "label": "Publications",
@@ -19,7 +23,7 @@
       },
       {
         "label": "CV",
-        "url": "assets/cv/cv.pdf"
+        "url": "cv.html"
       }
     ],
     "portrait": "assets/images/rafael-de-souza.jpg",
@@ -234,7 +238,7 @@
     "year": "2014—",
     "name": "Cosmostatistics Initiative",
     "role": "Founder and Co-Chair",
-    "body": "COIN brings astronomers, statisticians and computer scientists together around concrete research problems.",
+    "body": "At COIN residencies, astronomers, statisticians and computer scientists live and work together for a week.",
     "url": "coin.html",
     "link_label": "COIN",
     "mark": "assets/images/coin-2024.png",
@@ -256,7 +260,7 @@
       "url": "https://isi-web.org/nl/node/149"
     }
   ],
-  "short_bio": "Rafael S. de Souza is an astrophysicist, Adjunct Associate Professor at the University of North Carolina at Chapel Hill, and Visiting Scholar at the Federal University of Rio Grande do Sul and the University of Hertfordshire. His work connects astrophysical theory, statistical inference and scientific computing, from the first stars and nuclear reaction rates to galaxies and astronomical surveys. He founded the Cosmostatistics Initiative in 2014, chairs the ISI Astrostatistics Special Interest Group, and served as vice-president for development of the International Astrostatistics Association from 2016 to 2023. He co-authored Bayesian Models for Astrophysical Data, winner of the 2018 PROSE Award in Cosmology & Astronomy.",
+  "short_bio": "Rafael S. de Souza is an astrophysicist, Adjunct Associate Professor at the University of North Carolina at Chapel Hill, and Visiting Scholar at the Federal University of Rio Grande do Sul and the University of Hertfordshire. He develops geometric methods and statistical models for problems in astrophysics, with collaborations in forest ecology and clinical statistics. His work includes density ridges on spheres, Bayesian models for counts and the geometry of spectral lines. He founded the Cosmostatistics Initiative in 2014, chairs the ISI Astrostatistics Special Interest Group, and served as vice-president for development of the International Astrostatistics Association from 2016 to 2023. He co-authored Bayesian Models for Astrophysical Data, winner of the 2018 PROSE Award in Cosmology & Astronomy.",
   "selected_links": [
     {
       "label": "Research",
@@ -268,7 +272,7 @@
     },
     {
       "label": "CV",
-      "url": "assets/cv/cv.pdf"
+      "url": "cv.html"
     },
     {
       "label": "ADS",
@@ -277,10 +281,13 @@
     {
       "label": "ORCID",
       "url": "https://orcid.org/0000-0001-7207-4584"
-    },
-    {
-      "label": "Google Scholar",
-      "url": "https://scholar.google.com/citations?view_op=search_authors&mauthors=Rafael+S.+de+Souza"
     }
-  ]
+  ],
+  "award_usd_approx": {
+    "cnpq": 200000,
+    "cas": 800000,
+    "mescal": 32000,
+    "shanghai": 120000,
+    "mta": 50000
+  }
 }

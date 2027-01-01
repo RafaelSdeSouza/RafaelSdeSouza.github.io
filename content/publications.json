@@ -601,7 +601,7 @@
     ],
     "bibtexType": "article",
     "title": "From Galaxy Zoo DECaLS to BASS/MzLS: detailed galaxy morphology classification with unsupervised domain adaption",
-    "authors": "Ye, Renhao and Shen, Shiyin and de Souza, R. S. Xu, Quanfeng and Chen, Mi and Chen, Zhu and Ishida, Emille E. O. and Krone-Martins, Alberto and Durgesh, Rupesh",
+    "authors": "Ye, Renhao and Shen, Shiyin and de Souza, R. S. and Xu, Quanfeng and Chen, Mi and Chen, Zhu and Ishida, Emille E. O. and Krone-Martins, Alberto and Durgesh, Rupesh",
     "venue": "Monthly Notices of the Royal Astronomical Society",
     "publisher": "",
     "volume": "537",
@@ -616,7 +616,7 @@
         "url": "https://doi.org/10.1093/mnras/staf025"
       }
     ],
-    "bibtex": "@ARTICLE{2024arXiv241215533Y,\n       author = {{Ye}, Renhao and {Shen}, Shiyin and {\\textbf{{de Souza}, R.~S.}} {Xu}, Quanfeng and {Chen}, Mi and {Chen}, Zhu and {Ishida}, Emille E.~O. and {Krone-Martins}, Alberto and {Durgesh}, Rupesh},\n        title = \"{From Galaxy Zoo DECaLS to BASS/MzLS: detailed galaxy morphology classification with unsupervised domain adaption}\",\n    journal = {Monthly Notices of the Royal Astronomical Society},\n    volume = {537},\n    number = {2},\n    pages = {640-649},\n    year = {2025},\n    month = {01},\n    issn = {0035-8711},\n    doi = {10.1093/mnras/staf025},\n    url = {https://doi.org/10.1093/mnras/staf025}\n}"
+    "bibtex": "@ARTICLE{2024arXiv241215533Y,\n       author = {{Ye}, Renhao and {Shen}, Shiyin and {\\textbf{{de Souza}, R.~S.}} and {Xu}, Quanfeng and {Chen}, Mi and {Chen}, Zhu and {Ishida}, Emille E.~O. and {Krone-Martins}, Alberto and {Durgesh}, Rupesh},\n        title = \"{From Galaxy Zoo DECaLS to BASS/MzLS: detailed galaxy morphology classification with unsupervised domain adaption}\",\n    journal = {Monthly Notices of the Royal Astronomical Society},\n    volume = {537},\n    number = {2},\n    pages = {640-649},\n    year = {2025},\n    month = {01},\n    issn = {0035-8711},\n    doi = {10.1093/mnras/staf025},\n    url = {https://doi.org/10.1093/mnras/staf025}\n}"
   },
   {
     "id": "Sitzia2025",

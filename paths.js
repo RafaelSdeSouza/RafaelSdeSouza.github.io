@@ -29,7 +29,7 @@ const ocean=['#25245b','#244e8d','#048f97','#79c894','#f7dd76'];
 const toColor=c=>{const {r,g,b}=d3.rgb(c);return [r,g,b,255]};
 const stored=new Map();
 function read(id){
-  if(!stored.has(id))stored.set(id,d3.json('assets/paths/'+id+'.json?v=20270101-3')
+  if(!stored.has(id))stored.set(id,d3.json('assets/paths/'+id+'.json?v=20270101-4')
     .catch(err=>{stored.delete(id);throw err}));
   return stored.get(id);
 }

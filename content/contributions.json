@@ -15,7 +15,7 @@
       "year": "2026",
       "layout": "scientific-plate",
       "title": "SAGUI · From colours to regions",
-      "body": "SAGUI groups pixels by the way their light varies across filters. We applied it to eleven galaxies in JADES. In the four we compared with Voronoi binning, pixels within each SAGUI region had more similar spectral energy distributions.",
+      "body": "SAGUI groups pixels by the variation in their fluxes across filters. We studied ten JADES galaxies and a separate low-surface-brightness case. In the four galaxies we also analysed with Voronoi binning, the pixels within each SAGUI region had more similar spectral energy distributions.",
       "figure": {
         "src": "assets/images/research/sagui-segmentation-mosaic.png",
         "width": 4200,
@@ -51,7 +51,7 @@
       "year": "2026 · arXiv preprint",
       "layout": "object-left",
       "title": "RadialPaths · Measuring distance from several centres",
-      "body": "A single radius can combine features that belong to different components of an interacting system. I developed a way to measure outward distance within the observed shape of a source while retaining the identity of each centre. In two JADES systems, small shifts in the centres had little effect on the resulting profiles.",
+      "body": "For two interacting galaxies, a single radial profile can combine light from regions that belong to different galaxies. I developed RadialPaths to measure distances along paths inside the observed outline of the system, assigning each pixel to the nearest centre. In two JADES systems, shifting the centres by one pixel had little effect on the profiles.",
       "figure": {
         "src": "assets/images/research/radialpaths-multicentre-construction.png",
         "href": "assets/images/research/radialpaths-multicentre-construction.png",
@@ -93,7 +93,7 @@
       "year": "2026 · arXiv preprint",
       "layout": "quiet",
       "title": "spectropath · The order of features in a spectral line",
-      "body": "Severin Bunk and I represent a line as a path through velocity and flux. In tests on synthetic spectra, this distinguished profiles with similar widths and moments. In MaNGA observations, grouping Hα profiles by shape recovered spatially coherent regions.",
+      "body": "Severin Bunk and I represented a spectral line as a path in the velocity–flux plane. In synthetic spectra we could distinguish profiles with similar widths and low-order moments. Grouping Hα lines by shape in MaNGA galaxies recovered spatially coherent regions.",
       "links": [
         {
           "url": "spectropath.html",
@@ -126,7 +126,7 @@
       "year": "2026 · arXiv preprints",
       "layout": "quiet",
       "title": "J-PLUS · Globular clusters as records of galaxy assembly",
-      "body": "I contributed to two J-PLUS studies of globular clusters around nearby late-type galaxies. Pedro dos Santos-Lopes led the search for globular cluster candidates in twelve bands. Pedro Floriano led the analysis of their ages and metallicities. Combining J-PLUS and Euclid data for NGC 2403 revealed a dependence on filter choice. Broad bands preferentially traced the metal-poor tail of the cluster distribution and narrow bands the metal-rich end.",
+      "body": "I contributed to two J-PLUS studies of globular clusters around nearby late-type galaxies. Pedro dos Santos-Lopes led the twelve-band search for globular cluster candidates and Pedro Floriano led the analysis of their ages and metallicities. Around NGC 2403 the choice of filters affected which clusters we detected. In the combined J-PLUS and Euclid data, broad bands favoured the metal-poor tail of the distribution and narrow bands the metal-rich end.",
       "links": [
         {
           "label": "Census · Paper I",
@@ -143,7 +143,7 @@
       "year": "2026 · Software",
       "layout": "compact",
       "title": "Decomposing spectra and measuring spatial scales",
-      "body": "I wrote PowerSpectR to measure the power in an image as a function of spatial frequency. With collaborators, I developed SpectralUnmix to separate a collection of stellar spectra into non-negative components and their weights.",
+      "body": "I wrote PowerSpectR to measure how the power in an image varies with spatial frequency. With colleagues I developed SpectralUnmix to estimate the non-negative components of a collection of stellar spectra and their weights.",
       "links": [
         {
           "label": "SpectralUnmix",
@@ -159,7 +159,7 @@
       "year": "2025",
       "layout": "scientific-plate",
       "title": "Coherent regions in resolved galaxies",
-      "body": "Integral-field spectra vary across a galaxy, but fixed apertures and signal-to-noise bins need not follow changes in the stellar continuum or emission lines. CAPIVARA groups spaxels by spectral similarity and returns the groups to their positions in the galaxy. In five MaNGA systems, the resulting regions were coherent in continuum and emission-line properties without requiring a predetermined morphological decomposition.",
+      "body": "A fixed aperture can include light from parts of a galaxy with quite different spectra. CAPIVARA groups spatial elements by spectral similarity. When we mapped the groups back onto five MaNGA galaxies, we found coherent regions with similar continua and emission lines without specifying a bulge or a disc in advance.",
       "figure": {
         "src": "assets/images/research/capivara-segmentation.png",
         "alt": "Five SDSS galaxies above their MaNGA maps. CAPIVARA groups similar spectra in the middle row. Voronoi binning groups nearby pixels in the bottom row.",
@@ -195,11 +195,15 @@
       "year": "2023",
       "layout": "quiet",
       "title": "Graph-based ordering of Type II supernova spectra",
-      "body": "A graph connected 1,595 spectra from 145 Type II supernovae according to spectral similarity. The resulting organisation exposed outliers and continuous evolution without imposing a fixed class boundary. Spectra changed rapidly near maximum light and became more homogeneous toward the end of the plateau, identifying phases at which a single subtype label conceals different amounts of spectral variation.",
+      "body": "We compared 1,595 spectra of 145 Type II supernovae by connecting similar spectra in a graph. We could identify outliers and trace a continuous sequence of spectral shapes without assigning the supernovae to discrete classes. The spectra changed rapidly near maximum light and became more alike towards the end of the plateau.",
       "links": [
         {
           "label": "Astronomy and Computing",
           "url": "https://doi.org/10.1016/j.ascom.2023.100715"
+        },
+        {
+          "label": "Spectra and methods",
+          "url": "programme.html#transients"
         }
       ]
     },
@@ -207,13 +211,13 @@
       "year": "2021",
       "layout": "object-left",
       "title": "SPICY and a high-pitch-angle structure in the Sagittarius arm",
-      "body": "SPICY assembled roughly 120,000 candidate young stellar objects from infrared photometry. A subsequent analysis used the catalogue to identify 25 star-forming regions in a narrow structure about 1 kpc long. Its pitch angle of about 56 degrees differs from the smaller pitch angle usually assigned to the Sagittarius arm, so the feature cannot be treated as a simple continuation of a low-pitch-angle logarithmic arm.",
+      "body": "The SPICY catalogue lists about 120,000 candidate young stellar objects selected from infrared photometry. Michael Kuhn and colleagues used the catalogue to trace 25 star-forming regions along a narrow structure about a kiloparsec long. Its pitch angle of about 56° is too large for a simple continuation of the logarithmic spiral usually fitted to the Sagittarius arm.",
       "figure": {
         "src": "assets/images/research/milky-way.png",
         "alt": "Heliocentric map of young stellar object groups and Galactic spiral-arm references",
         "width": 1600,
         "height": 1100,
-        "caption": "Kuhn et al. (2021), A&A 651, L10, Fig. 3: YSO groups, spiral-arm references, and the fitted high-pitch-angle structure in heliocentric coordinates."
+        "caption": "Young stellar groups plotted relative to the Sun. The fitted structure cuts across the direction of the spiral arm. Kuhn et al. (2021), Fig. 3."
       },
       "links": [
         {
@@ -223,6 +227,10 @@
         {
           "label": "Astronomy & Astrophysics",
           "url": "https://doi.org/10.1051/0004-6361/202141198"
+        },
+        {
+          "label": "Further use of SPICY",
+          "url": "impact.html#spicy"
         }
       ]
     },
@@ -230,7 +238,7 @@
       "year": "2020",
       "layout": "compact",
       "title": "Hierarchical Bayesian thermonuclear reaction rates",
-      "body": "Measurements of the same nuclear reaction share the physical rate but carry experiment-specific normalisations and statistical errors. A hierarchical model estimated these terms jointly for the ⁷Be(n,p)⁷Li reaction. Below 1 GK, the analysis obtained rate uncertainties of 1.5–2.0 per cent and found that commonly used rates were overconfident because they did not propagate all sources of uncertainty.",
+      "body": "Measurements of ⁷Be(n,p)⁷Li from different experiments constrain the same reaction rate. Each experiment has its own normalisation and statistical errors. We accounted for these differences in a hierarchical Bayesian model and found rate uncertainties of 1.5–2.0% below 1 GK. Some widely used estimates understated the uncertainty by omitting sources of error.",
       "links": [
         {
           "label": "Journal of Physics G / arXiv",
@@ -242,7 +250,7 @@
       "year": "2019–2020",
       "layout": "offset",
       "title": "Active learning and RESSPECT",
-      "body": "Spectroscopic follow-up was formulated as sequential label acquisition under a finite telescope budget. The candidate pool and classifier changed after each observation, while the acquisition rule accounted for uncertainty and object-dependent observing cost. In the realistic experiments, uncertainty sampling improved on random selection; the tested batch strategies produced no significant further gain.",
+      "body": "The choice of which supernova to observe next depends on what we have already learnt and how much telescope time each spectrum costs. We updated the classifier and the list of targets after each observation. Under realistic observing constraints, uncertainty sampling improved on random selection. The batch strategies we tested gave no significant further gain.",
       "links": [
         {
           "label": "RESSPECT · IEEE paper",
@@ -258,7 +266,7 @@
       "year": "2017",
       "layout": "quiet",
       "title": "Realistic validation of photometric redshifts",
-      "body": "A spectroscopic calibration set can fail in two distinct ways: it may not cover the target colour–magnitude space, or its measurement errors may differ within regions that are covered. Teddy and Happy separated these mechanisms in controlled catalogues. The resulting tests showed where machine-learning photometric-redshift estimates failed through extrapolation and where they failed because the conditional photometric distribution had changed.",
+      "body": "A spectroscopic sample can lack galaxies of certain colours and magnitudes. Even where it covers the full range, its photometric errors may differ from those of the target survey. With Teddy and Happy we varied these effects separately to identify when errors in machine-learning estimates of photometric redshifts arose from extrapolation and when they arose from changes in the conditional distribution of the photometry.",
       "links": [
         {
           "label": "Monthly Notices of the Royal Astronomical Society",
@@ -270,7 +278,7 @@
       "year": "2017",
       "layout": "documentary",
       "title": "Bayesian Models for Astrophysical Data",
-      "body": "The 408-page volume develops generalized, hierarchical, and likelihood-free models through complete astronomical analyses in R/JAGS and Python/Stan. The book received the 2018 PROSE Award in Cosmology & Astronomy.",
+      "body": "In this 408-page book we develop generalised, hierarchical and likelihood-free models through complete astronomical analyses in R/JAGS and Python/Stan. The book received the 2018 PROSE Award in Cosmology & Astronomy.",
       "figure": {
         "src": "assets/images/book-cover-bayesian-models.jpg",
         "alt": "Cover of Bayesian Models for Astrophysical Data",
@@ -293,7 +301,7 @@
       "year": "2015",
       "layout": "offset",
       "title": "Likelihood-free cosmological inference",
-      "body": "Cosmological simulations can generate cluster-count catalogues even when the corresponding likelihood is impractical to evaluate. COSMOABC used population Monte Carlo approximate Bayesian computation to compare simulated and observed summaries and recover constraints on the cosmological parameters. The public code implements the inference pipeline used in the analysis.",
+      "body": "We could simulate catalogues of galaxy cluster counts even when the likelihood was impractical to evaluate. We used population Monte Carlo approximate Bayesian computation to constrain cosmological parameters by comparing summaries of the simulated and observed catalogues. The public COSMOABC code implements this analysis.",
       "links": [
         {
           "label": "Astronomy and Computing",
@@ -309,7 +317,7 @@
       "year": "2015",
       "layout": "quiet",
       "title": "Generalized linear models matched to astronomical observables",
-      "body": "Binary events, positive measurements, and overdispersed counts encode different relations between an observable and its expected value. The three-paper series used binomial, gamma, and Bayesian negative-binomial models for primordial star formation, photometric redshifts, and globular-cluster populations. Each analysis made the sampling assumption explicit and estimated effects on the scale appropriate to the data.",
+      "body": "Whether a primordial halo forms stars is a binary outcome. A positive photometric redshift is a continuous measurement, while the number of globular clusters in a galaxy is a count whose variance can exceed its mean. In a series of three papers we modelled these observations with binomial, gamma and Bayesian negative binomial regression, respectively.",
       "links": [
         {
           "label": "GLM I",
@@ -322,6 +330,126 @@
         {
           "label": "GLM III",
           "url": "https://doi.org/10.1093/mnras/stv1825"
+        }
+      ]
+    }
+  ],
+  "essays": [
+    {
+      "key": "sagui",
+      "subject": "Webb imaging",
+      "title": "A bar hidden in the colours of a galaxy",
+      "year": "2026",
+      "source": 0,
+      "role": "First author · de Souza et al. · MNRAS",
+      "copy": [
+        "Light from the bar and disc of a galaxy can fall on the same pixel. We divided the Webb image of SAGUI-10 into six regions twice, keeping the outline fixed. Grouping pixels by their colours across filters traced the bar and disc more clearly than Voronoi binning did.",
+        "We studied ten JADES galaxies. In the four that we compared directly, the colours within each region were more uniform with SAGUI than with Voronoi binning. We also examined a particularly faint structure in SAGUI-11, a bridge of light between two interacting galaxies."
+      ]
+    },
+    {
+      "key": "capivara",
+      "subject": "Integral-field spectroscopy",
+      "title": "Galaxy structure from spectra alone",
+      "year": "2025",
+      "source": 5,
+      "role": "First author · de Souza et al. · MNRAS",
+      "copy": [
+        "I wanted to know how much of a galaxy we could recognise from its spectra alone. We grouped the MaNGA spectra with CAPIVARA, withholding the sky coordinates. When we put the spectra back in their original positions, the groups traced coherent structures across the galaxy.",
+        "Combining the spectra in a group lets us follow faint structures across many spatial elements. In our test with twenty regions, the signal-to-noise ratio rose fivefold over that of individual spectra."
+      ]
+    },
+    {
+      "key": "supernovae",
+      "subject": "Time-domain astronomy",
+      "title": "The changing diversity of stellar explosions",
+      "year": "2023",
+      "source": 6,
+      "figure": {
+        "src": "assets/images/research/spectral-classification.png",
+        "alt": "Graph linking Type II supernovae with similar spectra near maximum light.",
+        "width": 768,
+        "height": 768,
+        "source": "de Souza et al. · 2023",
+        "caption": "Each link connects similar spectra at maximum light. A second analysis with UMAP also favoured a continuous range of spectral shapes.",
+        "reference": 3,
+        "explore": null
+      },
+      "role": "First author · de Souza et al. · Astronomy and Computing",
+      "copy": [
+        "How readily we can distinguish two Type II supernovae depends on when we observe them. In a study I led, we compared 1,595 spectra of 145 supernovae at different stages of their evolution.",
+        "We connected objects with similar spectra in a graph. Near maximum light the spectra spanned a broad, continuous range of shapes. In the smaller sample observed towards the end of the plateau, the spectra were more alike."
+      ]
+    },
+    {
+      "key": "sconce",
+      "subject": "Large-scale structure",
+      "title": "Filaments in a moving Universe",
+      "year": "2022",
+      "figure": {
+        "src": "assets/sconce/figure-5.png",
+        "alt": "Three reconstructions of the cosmic web in Illustris with distributions of distances between ridge samples below.",
+        "width": 1736,
+        "height": 1049,
+        "source": "Zhang, de Souza & Chen · 2022 · Fig. 5",
+        "caption": "The upper panels compare ridges with and without peculiar velocities in the same simulated volume. The distributions below show how far apart the two sets of ridges lie.",
+        "reference": 0,
+        "explore": "sconce.html"
+      },
+      "role": "Co-author · Zhang, de Souza & Chen · MNRAS",
+      "copy": [
+        "Two galaxies at the same distance can have different redshifts owing to their motion relative to the cosmic expansion. Converting redshift directly to distance can stretch a filament along the line of sight.",
+        "With Yikun Zhang and Yen-Chi Chen I traced filaments as density ridges, treating sky position and redshift separately. In Illustris, adding peculiar velocities displaced the ridges less with SCONCE than with Cartesian ridge finding."
+      ],
+      "links": [
+        {
+          "url": "sconce.html",
+          "label": "Explore the 3D cosmic web"
+        },
+        {
+          "url": "https://sconce-scms.readthedocs.io/en/latest/Example_SCMS.html",
+          "label": "SCONCE tutorial"
+        },
+        {
+          "label": "MNRAS paper",
+          "url": "https://doi.org/10.1093/mnras/stac2504"
+        },
+        {
+          "label": "Other studies using SCONCE",
+          "url": "impact.html#sconce"
+        }
+      ]
+    },
+    {
+      "key": "sagittarius",
+      "subject": "Milky Way",
+      "title": "A steeply inclined structure in Sagittarius",
+      "year": "2021",
+      "source": 7,
+      "role": "Co-author · Kuhn et al. · Astronomy & Astrophysics",
+      "copy": [
+        "Stars close together on the sky may lie at quite different distances from the Sun. In a study led by Michael Kuhn, we combined Gaia distances with the SPICY catalogue of young stars to map recent star formation.",
+        "Within the Sagittarius arm we traced 25 star-forming regions along a narrow structure roughly a kiloparsec long. Its pitch angle of about 56° is much larger than the pitch angle of the arm itself."
+      ]
+    },
+    {
+      "key": "deuterium",
+      "subject": "Nuclear astrophysics",
+      "title": "Eleven experiments, one reaction rate",
+      "year": "2021",
+      "role": "Co-author · Moscoso et al. · The Astrophysical Journal",
+      "copy": [
+        "The amount of deuterium left over from the early Universe depends in part on how rapidly deuterons captured protons to form helium-3. Eleven experiments measured this reaction, each with its own calibration and energy range.",
+        "With Joseph Moscoso, Alain Coc and Christian Iliadis I combined the measurements in a Bayesian analysis. At 800 million kelvin we obtained a 68% uncertainty factor of 1.022 for the rate, or about 2.2%."
+      ],
+      "links": [
+        {
+          "label": "ApJ paper",
+          "url": "https://doi.org/10.3847/1538-4357/ac1db0"
+        },
+        {
+          "label": "Explore the temperature grid",
+          "url": "programme.html#nuclear"
         }
       ]
     }
