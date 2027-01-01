@@ -319,13 +319,113 @@ def publication_status(record):
         return "Accepted · arXiv preprint"
     return "arXiv preprint" if "preprint" in record["facets"] else ""
 
+def programme_feature(programme, lookup):
+    feature = programme["feature"]
+    reference = lookup[feature["reference"]]
+    controls, views, contours = [], [], []
+    for i,mode in enumerate(feature["modes"]):
+        k = mode["key"]
+        hidden = " hidden" if i else ""
+        controls.append(f'<button type="button" aria-pressed="{str(not i).lower()}" data-radius="{k}">{esc(mode["label"])}</button>')
+        contours.append(f'<img src="assets/programme/gds4608-{k}.svg" alt="" width="267" height="267" data-coordinate="{k}"{hidden}>')
+        views.append(f'''<div data-coordinate="{k}"{hidden}>
+            <p>{esc(mode['caption'])}</p>
+            <figure class="profile-pair">
+              <figcaption><span>Median F277W intensity / peak</span><span class="keys"><b>● A</b><b>◆ B</b></span></figcaption>
+              <img width="380" height="136" src="assets/programme/gds4608-plot-{k}.svg" alt="Profiles of the two centres in 30 radial bins. Vertical axis on a log scale from 0.0001 to 1.">
+              <span class="radial-axis">{esc(mode['axis'])} ρ<sub>{k}</sub></span>
+            </figure>
+        </div>''')
+    return f'''<section class="rp-sky" id="gds4608" aria-labelledby="rp-title">
+      <header class="rp-intro">
+        <h1 id="rp-title">Research <em>Programme</em></h1>
+        <p>{esc(programme['intro'])}</p>
+        <nav class="sky-nav"><a href="#directory">Browse all 16 themes <span aria-hidden="true">↓</span></a><a href="research.html">Research archive</a></nav>
+      </header>
+      <div class="rp-feature">
+        <p class="rp-label">RadialPaths <span>·</span> {reference['year']} <span>·</span> {publication_status(reference)}</p>
+        <h2>{esc(programme['headline'])}</h2>
+        <p>{esc(feature["lead"])}</p>
+        <div class="radius-switch" role="group" aria-label="Radial coordinate" hidden>{''.join(controls)}</div>
+      </div>
+      <figure class="sky-field">
+        <div class="sky-grid">
+          <img src="assets/programme/gds4608-f277w.png" width="267" height="267" fetchpriority="high" alt="JADES GDS 4608 in F277W. Centre A lies at lower right, centre B near the middle. The contours trace equal values of the selected radial coordinate.">
+          {''.join(contours)}
+          <svg viewBox="0 0 267 267" aria-hidden="true" class="locators">
+            <g fill="none" stroke-width=".72">
+              <path stroke="#73e5e9" d="M221.5 183V161L234 148H245"/><circle stroke="#73e5e9" cx="221.5" cy="194.5" r="10"/>
+              <path stroke="#ffb071" d="M125 128L92 95H78"/><path stroke="#ffb071" d="M133.5 126.5l11 11-11 11-11-11Z"/>
+              <path stroke="#fffaf1" d="M14 243v4m0-2h33.33m0-2v4"/>
+            </g>
+            <g font-size="8" font-family="Arial, sans-serif" font-weight="600" stroke="#090f15" stroke-width="1.9" paint-order="stroke">
+              <text x="239" y="144" fill="#8af5fc">A</text><text x="78" y="91" fill="#ffbd86">B</text>
+              <text x="27" y="240" fill="#fffaf1" font-size="7">1″</text>
+            </g>
+          </svg>
+          <div class="field-id"><strong>GDS 4608</strong>JWST / NIRCam · F277W</div>
+          <button type="button" class="contour-toggle" aria-pressed="true" hidden>Contours</button>
+        </div>
+        <figcaption>JADES DR2 · GZMERGER29 · F277W in false colour. <span data-note>Contours mark steps of 0.1 in radius, with 0.5 in bold.</span></figcaption>
+      </figure>
+      <div class="rp-result">
+        <div aria-live="polite" aria-atomic="true">{''.join(views)}</div>
+        <nav class="sky-nav"><a data-pixel-link href="radialpaths.html?field=gzmerger29&amp;rho=D">Explore the pixels <span aria-hidden="true">↗</span></a>
+        <a href="https://arxiv.org/html/2608.26326v1#S5.F5">Preprint · Fig. 5</a></nav>
+      </div>
+    </section>'''
+
+
+def programme_rates(data):
+    """Plot only the published temperature grid in the BBN interval."""
+    marks, rows = [], []
+    for temp, rate, factor in data["rows"]:
+        x = 39 + (temp - .10) * 432
+        y = 225 - rate * .5
+        marks.append(f'<circle cx="{x:.2f}" cy="{y:.3f}" r="3.4" data-temp="{temp:.2f}" data-rate="{rate}" data-factor="{factor}" class="{"chosen" if temp == .8 else ""}"/>')
+        rows.append(f'<tr><td>{temp:.2f}</td><td>{rate}</td><td>{factor:.3f}</td></tr>')
+    horizontal = ''.join(f'<path d="M39 {225-v*.5}H428"/><text x="31" y="{230-v*.5}" text-anchor="end">{v}</text>' for v in range(0,401,100))
+    vertical = ''.join(f'<path d="M{39+i*43.2:.2f} 25v200"/><text x="{39+i*43.2:.2f}" y="246" text-anchor="middle">{(i+1)/10:.1f}</text>' for i in range(10))
+    return f'''<figure class="evidence rates">
+      <svg viewBox="0 0 450 285" role="img" aria-label="Median deuterium capture rate increases from 5.755 to 364 cubic centimetres per mole per second between 0.1 and 1 GK. Exact values in the table below.">
+      <text x="39" y="14">D(p,γ)³He  ·  Median rate (cm³ mol⁻¹ s⁻¹)</text>
+      <g class="rates-grid">{horizontal}{vertical}</g>
+      <text text-anchor="middle" x="233" y="272">Temperature (GK)</text>
+      <path class="rates-guide" d="M0 25V225" transform="translate(341.4 0)"/>
+      <g class="rates-dots">{''.join(marks)}</g></svg>
+      <div class="rates-controls" hidden>
+        <label for="temperature">Temperature</label>
+        <input type="range" id="temperature" min="0" max="{len(rows)-1}" value="17" step="1" aria-valuetext="0.80 GK">
+        <output for="temperature">0.80 GK</output>
+      </div>
+      <p class="rates-reading">Median rate <strong>264.2</strong> cm³ mol⁻¹ s⁻¹ · 68% factor <strong>1.022</strong></p>
+      <figcaption><div><a class="source-tag" href="{esc(data['from'])}">{esc(data['source'])}</a><a href="{esc(data['doi'])}">Paper ↗</a></div>
+      Replotted from our two-parameter fit over the temperature range relevant to primordial nucleosynthesis. Each point is a tabulated median. The uncertainty factor comes from the 16th and 84th percentiles.</figcaption>
+      <details><summary>View the 20 tabulated rates</summary><table><thead><tr>{''.join(f"<th>{esc(h)}</th>" for h in data["columns"])}</tr></thead>
+      <tbody>{''.join(rows)}</tbody></table></details>
+    </figure>'''
+
+
+
+def programme_image(plate, topic, lookup):
+    paper = lookup[topic["examples"][plate["reference"]]]
+    status = publication_status(paper)
+    reference = esc(plate["source"]) + (" · " + status if status else "")
+    extra = f'<a href="{esc(plate["explore"])}">Interactive figure ↗</a>' if plate.get("explore") else ''
+    return f'''<figure class="evidence">
+       <a class="plate-link" href="{esc(plate["src"])}" aria-label="Enlarge {reference}">
+       <img src="{esc(plate["src"])}" loading="lazy" decoding="async" width="{plate['width']}" height="{plate['height']}" alt="{esc(plate['alt'])}"><span aria-hidden="true">Enlarge ↗</span></a>
+       <figcaption><div><a class="source-tag" href="{esc(paper['links'][0]['url'])}">{reference}</a>{extra}</div>{esc(plate["caption"])}</figcaption>
+    </figure>'''
+
+
 def render_programme(programme, papers):
     lookup = {item['id']:item for item in papers}
     menu, sections = [], []
-    for g, group in enumerate(programme['groups']):
+    for g, group in enumerate(programme['groups'],1):
         choices = ''.join(f'<li><a href="#{v["id"]}"><img src="assets/images/marks/{v["id"]}.svg" alt="" width="30" height="30">{esc(v["theme"])}</a></li>' for v in group['sections'])
-        menu.append(f'<div><img class="glyph" src="assets/images/observatory/{group["diagram"]}.svg" alt="" width="280" height="136"><h2>{esc(group["title"])}</h2><ul>{choices}</ul></div>')
-        sections.append(f'<div class="group-head" id="{group["slug"]}"><h2>{esc(group["title"])}</h2><a href="#directory">All themes</a></div>')
+        menu.append(f'<div><h2><a href="#{group["slug"]}"><small>0{g}</small>{esc(group["title"])}</a></h2><ul>{choices}</ul></div>')
+        sections.append(f'<div class="group-head" id="{group["slug"]}"><h2><small>0{g}</small>{esc(group["title"])}</h2><a href="#directory">All themes ↑</a></div>')
         for topic in group['sections']:
             selected = []
             for key in topic['examples']:
@@ -335,13 +435,42 @@ def render_programme(programme, papers):
                 status = publication_status(p)
                 if status: title += f' <span class="preprint-label">{status}</span>'
                 selected.append(f'<li><time>{p["year"]}</time><a href="{esc(href)}">{title}</a></li>')
-            related = [dict(label='View related publications ('+str(len(topic['records']))+')', url='publications.html?topic='+topic['id'])]+topic['links']
-            sections.append(f'''<article class="topic" id="{topic['id']}">
-              <div><p class="kicker"><img width="44" height="44" src="assets/images/marks/{topic['id']}.svg" alt="">{esc(topic['theme'])}</p><h3>{esc(topic['title'])}</h3>{paragraphs(topic['paragraphs'])}</div>
-              <aside><h4>Selected work</h4><ul>{''.join(selected)}</ul>{links(related, classes='actions')}</aside>
-            </article>''')
-    return f'''<div class="programme-opening">
-    <header class="new-head"><h1>Research Programme</h1><p class="lead-question">{esc(programme['headline'])}</p><p>{esc(programme['intro'])}</p><nav class="actions"><a href="#directory">Browse themes</a><a href="research.html">Research archive</a><a href="contributions.html">Selected work</a></nav></header>
+            figures = ''.join(programme_image(f,topic,lookup) for f in topic.get('figures',[]))
+            if "table" in topic:
+                figures = programme_rates(topic["table"])
+            tid = topic["id"]
+            shortcuts = links(topic["links"], classes="actions rp-links")
+            if tid == "galaxies":
+                shortcuts = "".join(links(topic["links"][a:b],classes="actions rp-links",aria_label=name)
+                    for a,b,name in [(0,3,"SAGUI"),(3,6,"CAPIVARA"),(6,10,"RadialPaths")])
+            related = f'<a class="all-records" href="publications.html?topic={tid}">All related publications ({len(topic["records"])}) →</a>'
+            works = f'<ul>{"".join(selected)}</ul>{related}'
+            aside = f'<aside class="rp-sources"><h4>Selected papers</h4>{works}</aside>'
+            if figures:
+                aside = f'<aside class="rp-plates">{figures}</aside>'
+                works = f'<details class="rp-sources"><summary>{"Paper and related work" if len(selected)==1 else f"Selected papers ({len(selected)})"}</summary>{works}</details>'
+            else:
+                works = ''
+            text = f'''<div class="rp-prose">
+              <p class="kicker"><img width="44" height="44" src="assets/images/marks/{tid}.svg" alt="">{esc(topic['theme'])}</p>
+              <h3>{esc(topic['title'])}</h3>{paragraphs(topic['paragraphs'])}
+{shortcuts}{works}
+            </div>'''
+            sections.append(f'<article class="topic{" illustrated" if figures else ""}" id="{tid}">{text}{aside}</article>')
+            if tid == 'galaxies':
+                sections.append(programme_synthetic())
+    return f'''{programme_feature(programme,lookup)}
+    <div class="rp-contents" id="directory"><header><h2>Research themes</h2>
+    <nav><a href="contributions.html">Selected work</a><a href="publications.html">All {len(papers)} publications →</a></nav></header>
+    <nav class="theme-list" aria-label="Research themes">{''.join(menu)}</nav></div>
+    <div class="programme">{''.join(sections)}</div>
+    <nav class="actions"><a href="research.html">Research archive</a><a href="people.html">People &amp; Teaching</a><a href="contact.html">Contact</a><a href="#directory">All themes</a></nav>
+    <dialog id="paper-viewer" aria-label="Enlarged research figure"><form method="dialog"><a target="_blank" rel="noopener">Original image ↗</a><button>Close ×</button></form><div></div></dialog>'''
+
+
+def programme_synthetic():
+    return f'''<div class="rp-synthetic">
+    <div><p class="kicker">RadialPaths · Teaching example</p><h3>Adding a second centre</h3><p>Keep the outline fixed and give the second peak a centre of its own. Watch the contours between the peaks. Points on opposite sides of that divide now contribute to different profiles.</p><a href="#gds4608">Return to the Webb observation ↑</a></div>
     <figure class="depth" id="depth">
       <div class="relief">
         <img src="assets/images/observatory/radial-depth-2.webp" alt="Two peaks on a single irregular footprint. Blue and copper regions indicate which centre is closer." width="1680" height="1120" data-shape="2">
@@ -352,11 +481,7 @@ def render_programme(programme, papers):
         <button type="button" data-centres="2" aria-pressed="true">Two centres</button>
       </div>
       <figcaption><a href="research.html#radialpaths">RadialPaths</a> · arXiv preprint · Synthetic example. <span aria-live="polite">Colour marks the nearer centre. Height shows how far inward a point lies between the boundary and that centre.</span></figcaption>
-    </figure>
-    </div>
-    <nav id="directory" aria-label="Research themes">{''.join(menu)}</nav>
-    <div class="programme">{''.join(sections)}</div>
-    <nav class="actions"><a href="research.html">Research archive</a><a href="people.html">People &amp; Teaching</a><a href="contact.html">Contact</a><a href="#directory">All themes</a></nav>'''
+    </figure></div>'''
 
 
 def render_teaching_example(pair):

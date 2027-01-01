@@ -1,5 +1,5 @@
 {
-  "intro": "A spectral line can acquire a second peak with little change in its width. In a merging galaxy, a bright knot can sit close to one nucleus and far from another. I develop ways to measure these features and test how they affect the physical conclusions we draw.",
+  "intro": "I study how much of the physics survives when we turn a spectrum into a line width, a galaxy into a radial profile, or a map of the Universe into a network of filaments.",
   "groups": [
     {
       "title": "Statistics & computation",
@@ -7,10 +7,11 @@
         {
           "id": "line-profiles",
           "theme": "Spectral line profiles",
-          "title": "Path signatures of spectral lines",
+          "title": "Gas motions in the shape of a spectral line",
           "paragraphs": [
-            "A line with two peaks can have the same width as one with a broad shoulder. In spectropath, Severin Bunk and I trace a path in the velocity–flux plane from the blue side of a line to the red. The path records the order in which the features appear.",
-            "On synthetic lines, path descriptors separated profiles with similar widths and moments. In MaNGA, grouping Hα profiles by shape revealed coherent regions within galaxies, even though the clustering received no velocity map."
+            "Severin Bunk and I asked how much of a galaxy’s velocity field we could recover by grouping Hα lines according to their shape. We gave the algorithm no map of the gas motions.",
+            "With spectropath we trace each line from blue to red. Reversing the order of emission and absorption in a synthetic line can leave its width unchanged while altering the path signature.",
+            "We stacked the MaNGA spectra in each group and measured the line centroids. The large-scale velocity patterns reappeared in the five galaxies. This is a qualitative test of the information in the profiles."
           ],
           "examples": [
             "deSouzaBunk2026spectropath"
@@ -39,18 +40,31 @@
               "url": "research.html#spectropath"
             },
             {
-              "label": "spectropath",
+              "label": "Code",
               "url": "software.html#spectropath"
+            }
+          ],
+          "figures": [
+            {
+              "src": "assets/paths/manga-figure-8.png",
+              "alt": "Five MaNGA galaxies with the optical image above the reference Hα velocity field and the velocity field from stacked spectra.",
+              "width": 5152,
+              "height": 2790,
+              "source": "de Souza & Bunk · 2026 · Fig. 8",
+              "caption": "Read down a column. The middle row shows MaNGA’s reference Hα velocities. The bottom row shows velocities measured after grouping the spectra by line shape.",
+              "reference": 0,
+              "explore": "spectropath.html"
             }
           ]
         },
         {
           "id": "models",
           "theme": "Regression & latent models",
-          "title": "Regression for counts, proportions and redshifts",
+          "title": "The scatter in globular cluster counts",
           "paragraphs": [
-            "Galaxies of similar stellar mass can have very different numbers of globular clusters. We used negative binomial regression to describe this scatter. In our 2025 model, Ana Chies-Santos and I treated the count as a latent variable and added a Gaussian model for measurement error.",
-            "The other papers in our regression series use binomial models for star formation and metal enrichment in early haloes, and gamma regression for photometric redshifts."
+            "Two galaxies with the same stellar mass can host very different numbers of globular clusters. Even the number we report for a single galaxy is uncertain.",
+            "Ana Chies-Santos and I separated these sources of variation. In our 2025 model, a negative binomial distribution describes the true counts at a given stellar mass. A Gaussian observation model describes the error in each reported count.",
+            "Other papers in this series use binomial regression for star formation and metal enrichment in early haloes, and gamma regression for photometric redshifts."
           ],
           "examples": [
             "deSouza_2025",
@@ -79,16 +93,20 @@
             {
               "label": "Models and book",
               "url": "research.html#probability-models"
+            },
+            {
+              "label": "NIMBLE and PyMC examples",
+              "url": "https://github.com/COINtoolbox/Generalized-Linear-Models-Tutorial/blob/master/Count/readme.md"
             }
           ]
         },
         {
           "id": "surveys",
           "theme": "Survey design",
-          "title": "Photometric redshifts and spectroscopic follow-up",
+          "title": "The galaxies missing from a redshift test",
           "paragraphs": [
-            "A redshift estimator can perform well on held-out spectra and fail for galaxies outside the training sample. The Teddy and Happy catalogues let us test the effects of gaps in colour and magnitude coverage separately from changes in photometric error.",
-            "In active learning studies of redshifts and supernova classification, we used the information already available to choose the next targets for spectroscopy."
+            "A random split of a spectroscopic catalogue leaves the same galaxies missing from both halves. With Teddy and Happy we could vary two things separately, the coverage of colours and magnitudes, and the errors in the photometry.",
+            "Global models coped better with gaps in coverage. Once we also changed the photometric errors, performance deteriorated across methods. In related work on active learning we used the current sample to choose which galaxies and supernovae to observe next."
           ],
           "examples": [
             "2018arXiv180403765I",
@@ -119,10 +137,10 @@
         {
           "id": "computing",
           "theme": "Image & spectral analysis",
-          "title": "Spatial scales and spectral components",
+          "title": "Stellar spectra in additive components",
           "paragraphs": [
-            "PowerSpectR measures how the power in an image varies with spatial frequency. It summarises the Fourier power at each radius with a median, limiting the influence of extreme values.",
-            "With SpectralUnmix, we factor a collection of spectra into a set of non-negative components and the weights of those components in each spectrum."
+            "In the SpectralUnmix paper we used 80 stellar spectra to compare two decompositions of the same library. The non-negative components recovered recognisable stellar spectra. Each spectrum is built by adding the components in different proportions.",
+            "For images, I wrote PowerSpectR to measure how structure is distributed across spatial scales. The median power in each annulus of the Fourier plane limits the influence of a few unusually strong modes."
           ],
           "examples": [
             "deSouza_2026",
@@ -190,10 +208,12 @@
         {
           "id": "galaxies",
           "theme": "Resolved galaxy structure",
-          "title": "Galaxy segmentation and radial profiles",
+          "title": "The bar, the disc and the spectrum of a pixel",
           "paragraphs": [
-            "CAPIVARA groups positions in an integral-field data cube by their spectra. SAGUI extends this idea to multiband images. In four JADES galaxies, SAGUI grouped pixels with more similar spectral energy distributions than Voronoi binning did.",
-            "I developed RadialPaths to measure profiles when a single centre is ambiguous. Distances follow the source footprint. In two JADES systems, the F277W profiles changed little under small adjustments to the footprint or one-pixel shifts of the centres."
+            "For the barred galaxy SAGUI-10, we held the outline fixed and divided it into six regions twice. Grouping pixels by their colours across the Webb filters traced the bar and disc more closely than Voronoi binning did.",
+            "We applied SAGUI to eleven JADES galaxies. In all four comparisons with Voronoi binning, the pixels in a SAGUI region had more similar spectral energy distributions. Even separated patches can share a colour, so a group can span more than one physical structure.",
+            "We first tried this idea with full spectra. In our MaNGA test, grouping spectra into 20 regions with CAPIVARA gave a fivefold gain in signal-to-noise over individual spectra. Coherent structures emerged even though the clustering used no sky coordinates.",
+            "RadialPaths tackles the next measurement. Once a galaxy has two centres, each pixel needs a reference point. Shifting either centre by one pixel changed at most 1.53% of the assignments in GDS 2859 and 0.23% in GDS 4608."
           ],
           "examples": [
             "deSouza2026radialpaths",
@@ -229,6 +249,10 @@
               "label": "SAGUI tutorial"
             },
             {
+              "label": "SAGUI maps",
+              "url": "index.html#sagui"
+            },
+            {
               "url": "capivara.html",
               "label": "Explore CAPIVARA spectra"
             },
@@ -237,34 +261,56 @@
               "label": "CAPIVARA tutorial"
             },
             {
+              "label": "CAPIVARA atlas",
+              "url": "https://rafaelsdesouza.com.br/capivara/atlas/gallery.html"
+            },
+            {
               "url": "radialpaths.html",
-              "label": "Explore JADES radial profiles"
+              "label": "Explore RadialPaths"
             },
             {
               "url": "https://rafaelsdesouza.com.br/radialpaths/tutorial/",
               "label": "RadialPaths tutorial"
             },
             {
-              "label": "Compare radial coordinates",
+              "url": "#gds4608",
+              "label": "GDS 4608"
+            },
+            {
+              "label": "Synthetic example",
               "url": "#depth"
+            }
+          ],
+          "figures": [
+            {
+              "src": "assets/images/research/sagui-segmentation-mosaic.png",
+              "alt": "Six multiband segmentation maps from the SAGUI project, including compact, asymmetric and extended sources.",
+              "width": 4200,
+              "height": 2800,
+              "source": "SAGUI · Project atlas · 2026",
+              "caption": "Six segmentation maps from the project. Each colour labels a group within its own map. Figures 8 and 9 of the paper show the controlled comparison.",
+              "reference": 1,
+              "explore": "sagui.html"
             },
             {
-              "label": "SAGUI maps",
-              "url": "index.html#sagui"
-            },
-            {
-              "label": "CAPIVARA atlas",
-              "url": "https://rafaelsdesouza.com.br/capivara/atlas/gallery.html"
+              "src": "assets/images/research/capivara-segmentation.png",
+              "alt": "Five SDSS images above spectral and Voronoi partitions of the corresponding MaNGA data cubes.",
+              "width": 1040,
+              "height": 561,
+              "source": "de Souza et al. · 2025 · Fig. 2",
+              "caption": "Read down each column from the SDSS image through the CAPIVARA groups to the Voronoi bins. The band across the middle galaxy stands out in the spectral partition.",
+              "reference": 2,
+              "explore": "capivara.html"
             }
           ]
         },
         {
           "id": "galaxy-populations",
           "theme": "Stellar populations",
-          "title": "Stellar populations in active and stripped galaxies",
+          "title": "Young stars around active nuclei",
           "paragraphs": [
-            "We compared three stellar population models for the central kiloparsec of three galaxies with active nuclei. All three models indicated recent star formation. The relative contribution of young stars increased with distance from the nucleus.",
-            "In a separate study of jellyfish galaxies, we used spatially resolved spectra to examine how stellar populations and star formation vary with galaxy mass and the degree of gas stripping."
+            "The central kiloparsec of each of three active galaxies contains light from stars of many ages. With Rogério Riffel and colleagues we reconstructed their histories from near-infrared spectra using three stellar population models.",
+            "All three models found recent star formation. Young stars made a larger contribution farther from the nucleus. In jellyfish galaxies we studied a different influence on star formation by comparing regions in galaxies of different masses and degrees of gas stripping."
           ],
           "examples": [
             "Riffel_2026",
@@ -289,10 +335,10 @@
         {
           "id": "clusters",
           "theme": "Globular clusters",
-          "title": "Globular cluster selection and stellar populations",
+          "title": "Filter choice changes the cluster census",
           "paragraphs": [
-            "In two J-PLUS studies, we used twelve filters to identify globular cluster candidates around nearby late-type galaxies and estimate their stellar populations. Pedro dos Santos-Lopes led the census and Pedro Floriano led the population analysis.",
-            "Combining J-PLUS and Euclid data for NGC 2403 revealed a dependence on filter choice. Broad bands preferentially traced the metal-poor tail of the cluster distribution and narrow bands the metal-rich end. A separate study evaluated colour selection in LSST-like photometry."
+            "Around NGC 2403, the globular cluster population we recovered depended on the filters we used. Combining J-PLUS with Euclid, we found that broad bands favoured the metal-poor tail and narrow bands the metal-rich end.",
+            "I contributed to two J-PLUS studies of nearby late-type galaxies. Pedro dos Santos-Lopes led the twelve-band census and Pedro Floriano led the analysis of ages and metallicities. We also tested cluster selection using colours comparable to those from Rubin’s LSST."
           ],
           "examples": [
             "2026arXiv261204422D",
@@ -323,10 +369,10 @@
         {
           "id": "milky-way",
           "theme": "Stellar migration",
-          "title": "Stellar migration and Galactic structure",
+          "title": "Birthplaces and orbits in the Galactic disc",
           "paragraphs": [
-            "We combined estimates of stellar birth radii with stellar orbits to study migration in the thin disc. About three quarters of the stars in the sample showed evidence of a change in angular momentum. In a separate analysis, lithium depletion depended more on temperature, metallicity and age than on migration direction.",
-            "Young stars trace more recent structure. Using the SPICY catalogue, we mapped a chain of 25 star-forming regions in Sagittarius with a pitch angle of about 56°, much steeper than that of the arm as a whole."
+            "We compared the inferred birthplaces of thin-disc stars with their orbits. About three quarters of our sample showed evidence of a change in angular momentum. Temperature, metallicity and age were more closely associated with lithium depletion than the direction of migration.",
+            "Very young stars give us a different view of the disc. Using the SPICY catalogue, Michael Kuhn and collaborators traced 25 star-forming regions along a kiloparsec-long feature within the Sagittarius arm."
           ],
           "examples": [
             "2025arXiv251215670D",
@@ -353,15 +399,28 @@
               "label": "Galactic map and SPICY",
               "url": "research.html#milky-way"
             }
+          ],
+          "figures": [
+            {
+              "src": "assets/images/research/milky-way.png",
+              "alt": "Positions of star-forming regions projected onto the Galactic plane, with a steeply inclined chain in Sagittarius.",
+              "width": 768,
+              "height": 768,
+              "source": "Kuhn et al. · 2021 · Fig. 3",
+              "caption": "The chain has a pitch angle of about 56°. That angle belongs to the local structure within Sagittarius. The arm as a whole winds much more tightly.",
+              "reference": 3,
+              "explore": null
+            }
           ]
         },
         {
           "id": "transients",
           "theme": "Supernovae & transients",
-          "title": "Transient discovery and supernova spectra",
+          "title": "The changing diversity of Type II supernovae",
           "paragraphs": [
-            "The Fink kilonova module selects rapidly evolving events for follow-up. ELEPHANT looks for alerts with no visible host in the reference image. AT2022zod illustrates a separate challenge in interpretation. Its flare admits more than one tidal disruption scenario.",
-            "In our study of 145 Type II supernovae, we connected similar spectra in a graph. The spectra varied most around maximum light and became more alike towards the end of the plateau."
+            "We linked similar spectra in a graph, using 1,595 observations of 145 Type II supernovae. Near maximum light the spectra varied along a continuum. By the end of the plateau they had become much more alike.",
+            "Finding an unusual event early enough to follow it is a different problem. In the Fink broker, the kilonova module selects fast transients and ELEPHANT flags alerts with no visible host in the reference image.",
+            "Even with a host, the interpretation can remain open. As we discuss in our arXiv preprint, the month-long flare of AT2022zod could arise from a stellar disruption by an intermediate-mass black hole or from an unusual stellar orbit around the central supermassive black hole."
           ],
           "examples": [
             "2025arXiv251202136D",
@@ -416,6 +475,18 @@
               "label": "ELEPHANT",
               "url": "software.html#elephant"
             }
+          ],
+          "figures": [
+            {
+              "src": "assets/images/research/spectral-classification.png",
+              "alt": "Graph linking Type II supernovae with similar spectra near maximum light.",
+              "width": 768,
+              "height": 768,
+              "source": "de Souza et al. · 2023",
+              "caption": "Each link connects similar spectra at maximum light. A second analysis with UMAP also favoured a continuous range of spectral shapes.",
+              "reference": 3,
+              "explore": null
+            }
           ]
         }
       ],
@@ -429,10 +500,11 @@
         {
           "id": "cosmology",
           "theme": "Cosmology & cosmic structure",
-          "title": "Density ridges and the cosmic web",
+          "title": "Peculiar velocities and the shape of the cosmic web",
           "paragraphs": [
-            "A filament follows a ridge of high density in the galaxy distribution. SCONCE traces these ridges on the celestial sphere or in a space that combines sky position with redshift. We applied the spherical method to Sloan Digital Sky Survey galaxies and tested the three-dimensional method on Illustris simulations.",
-            "In earlier work with Dark Energy Survey weak-lensing maps, we used ridges in the projected mass distribution to locate underdense regions."
+            "A galaxy’s redshift carries the imprint of its own motion as well as the expansion of the Universe. Converting it directly to distance can displace a filament along the line of sight.",
+            "With SCONCE, we treated direction on the sky and redshift separately. In Illustris, adding the peculiar velocities of the haloes displaced the recovered ridges less with this method than with standard Cartesian ridge finding.",
+            "We also traced filaments on the sky with Sloan galaxies. In the Dark Energy Survey we used ridges in weak-lensing maps to locate regions of low projected mass density."
           ],
           "examples": [
             "desouza2022sconce",
@@ -466,15 +538,27 @@
               "label": "SCONCE software",
               "url": "software.html#sconce-scms"
             }
+          ],
+          "figures": [
+            {
+              "src": "assets/sconce/figure-5.png",
+              "alt": "Three reconstructions of the cosmic web in Illustris with distributions of distances between ridge samples below.",
+              "width": 1736,
+              "height": 1049,
+              "source": "Zhang, de Souza & Chen · 2022 · Fig. 5",
+              "caption": "Each reconstruction uses the same simulated volume with and without peculiar velocities. Look for overlap in the left panel, then compare the distributions of distances below.",
+              "reference": 0,
+              "explore": "sconce.html"
+            }
           ]
         },
         {
           "id": "nuclear",
           "theme": "Nuclear astrophysics",
-          "title": "Bayesian thermonuclear reaction rates",
+          "title": "Eleven experiments and the burning of deuterium",
           "paragraphs": [
-            "Different experiments measure the same reaction at different energies, with separate calibration uncertainties. We fitted reaction parameters and experimental effects jointly, then propagated the uncertainty into rates for primordial nucleosynthesis and stellar hydrogen burning.",
-            "For deuterium capture, D(p,γ)³He, the uncertainty in the rate was 2.2% at 0.8 billion kelvin. For ¹⁶O(p,γ)¹⁷F, our analysis reduced the estimated uncertainty to about half the previous value."
+            "At 800 million kelvin, a temperature central to primordial nucleosynthesis, we estimated the rate of D(p,γ)³He with an uncertainty of 2.2%. The eleven experiments behind that number span 1955 to 2021.",
+            "We fitted the energy dependence of the reaction together with the calibration uncertainties of the experiments. For a stellar hydrogen-burning reaction, ¹⁶O(p,γ)¹⁷F, our analysis roughly halved the previous rate uncertainty."
           ],
           "examples": [
             "2022arXiv221014354I",
@@ -493,15 +577,127 @@
               "label": "Reaction studies",
               "url": "research.html#nuclear-astrophysics"
             }
-          ]
+          ],
+          "table": {
+            "source": "Moscoso et al. · 2021 · Table 4",
+            "doi": "https://doi.org/10.3847/1538-4357/ac1db0",
+            "from": "https://arxiv.org/pdf/2109.00049#page=14",
+            "columns": [
+              "T (GK)",
+              "Median rate (cm³ mol⁻¹ s⁻¹)",
+              "Factor uncertainty (68%)"
+            ],
+            "rows": [
+              [
+                0.1,
+                5.755,
+                1.025
+              ],
+              [
+                0.11,
+                7.196,
+                1.024
+              ],
+              [
+                0.12,
+                8.776,
+                1.024
+              ],
+              [
+                0.13,
+                10.49,
+                1.024
+              ],
+              [
+                0.14,
+                12.33,
+                1.023
+              ],
+              [
+                0.15,
+                14.29,
+                1.023
+              ],
+              [
+                0.16,
+                16.36,
+                1.023
+              ],
+              [
+                0.18,
+                20.81,
+                1.022
+              ],
+              [
+                0.2,
+                25.66,
+                1.022
+              ],
+              [
+                0.25,
+                39.27,
+                1.022
+              ],
+              [
+                0.3,
+                54.67,
+                1.021
+              ],
+              [
+                0.35,
+                71.55,
+                1.021
+              ],
+              [
+                0.4,
+                89.68,
+                1.021
+              ],
+              [
+                0.45,
+                108.9,
+                1.021
+              ],
+              [
+                0.5,
+                129.0,
+                1.021
+              ],
+              [
+                0.6,
+                171.6,
+                1.022
+              ],
+              [
+                0.7,
+                216.8,
+                1.022
+              ],
+              [
+                0.8,
+                264.2,
+                1.022
+              ],
+              [
+                0.9,
+                313.3,
+                1.022
+              ],
+              [
+                1.0,
+                364.0,
+                1.022
+              ]
+            ]
+          }
         },
         {
           "id": "first-stars",
           "theme": "Cosmic dawn",
-          "title": "Population III stars and high-redshift supernovae",
+          "title": "Counting explosions from the first stars",
           "paragraphs": [
-            "In simulations of primordial haloes, we related the distribution of halo spins to stellar masses under different assumptions about feedback. We then studied how the stellar mass distribution affects the number and types of explosions a survey might detect.",
-            "In one synthetic survey, distinguishing a flat distribution from a Salpeter distribution required roughly 100–200 supernova detections. The number depended on the accuracy of the supernova classifications."
+            "In a simulated survey, roughly 100–200 supernova detections were needed to distinguish a flat distribution of primordial stellar masses from a Salpeter distribution. The answer depended on how reliably the survey could tell different kinds of explosion apart.",
+            "The calculation connects two problems I worked on in early cosmology. We modelled how halo spin and feedback affect the masses of the first stars, then asked which of their explosions would be visible at high redshift."
           ],
           "examples": [
             "2014MNRAS.442.1640D",
@@ -532,10 +728,10 @@
         {
           "id": "fields",
           "theme": "Primordial magnetism",
-          "title": "Primordial magnetic fields and gas in low-mass haloes",
+          "title": "Magnetic pressure and the gas in small haloes",
           "paragraphs": [
-            "We studied the growth of seed magnetic fields in the early plasma and the effect of magnetic pressure on gas falling into dark matter haloes.",
-            "In our models, both uniform and randomly oriented primordial fields could raise the mass scale below which haloes retain less gas. The strength and coherence length of a random field affect the size of that suppression."
+            "In our models a primordial magnetic field raised the halo mass below which the gas supply falls short of the cosmic baryon fraction. Even a field whose direction changes from place to place can impede the infall of gas. The size of the effect depends on how strong the field is and how far its direction remains coherent.",
+            "This grew out of my earlier work on how seed magnetic fields could develop in the primordial plasma."
           ],
           "examples": [
             "2011MNRAS.410.2149D",
@@ -571,10 +767,10 @@
         {
           "id": "history",
           "theme": "Forest ecology",
-          "title": "Forest expansion in Italy since the 1930s",
+          "title": "Two kinds of forest expansion in Italy",
           "paragraphs": [
-            "We compared a 1936 forest map with later surveys of Italian municipalities. The analysis distinguished expansion by native trees from expansion by black locust, an invasive species.",
-            "Landscape diversity and the spatial arrangement of land cover helped explain where both types of forest expanded."
+            "A forest map from 1936 gave us a baseline for studying how woodland spread across Italian municipalities. We distinguished the expansion of native forest from the spread of black locust, an invasive tree.",
+            "Landscape diversity and the arrangement of land cover helped explain both processes. For native trees, the relation with average farm size changed direction around 20 hectares."
           ],
           "examples": [
             "Sitzia2025"
@@ -593,9 +789,9 @@
         {
           "id": "clinical",
           "theme": "Clinical statistics",
-          "title": "Pregnancy outcomes after tubal reversal",
+          "title": "Different predictors for different pregnancy outcomes",
           "paragraphs": [
-            "Gary Berger and I used generalised additive models to relate age and surgical measurements to the chance of pregnancy after tubal reversal. Tubal length was the strongest predictor of birth and ectopic pregnancy in the study. Age was the strongest predictor of miscarriage."
+            "Gary Berger and I used generalised additive models to study outcomes after tubal reversal. In this cohort, tubal length was the strongest predictor of birth and of ectopic pregnancy. For miscarriage, age was the strongest predictor."
           ],
           "examples": [
             "deSouza616508"
@@ -608,10 +804,10 @@
         {
           "id": "collaboration",
           "theme": "History of inference",
-          "title": "Statistical inference and citation networks in astronomy",
+          "title": "How astronomy borrows its methods",
           "paragraphs": [
-            "With Emille Ishida and Alberto Krone-Martins, I traced the history of astronomical inference from classical optimisation to Bayesian methods and adaptive observing.",
-            "In a separate study, we examined references from astronomy to thirteen other disciplines between 2010 and 2020. Citations to computer science grew especially rapidly over that period."
+            "With Emille Ishida and Alberto Krone-Martins, I traced the history of astronomical inference from classical optimisation to Bayesian methods and the use of observations to decide what to measure next.",
+            "In a COIN study led by Michele Delli Veneri, we followed references from 12,600 astronomy papers to thirteen other disciplines on arXiv. Over the decade ending in 2020, general relativity overtook high-energy physics. The share of references to computer science grew roughly fifteenfold."
           ],
           "examples": [
             "deSouza2025",
@@ -645,5 +841,23 @@
       "short": "Forest expansion, clinical prediction and the history of statistical inference in astronomy."
     }
   ],
-  "headline": "Statistical methods for astronomical observations"
+  "headline": "Two centres, one galaxy",
+  "feature": {
+    "reference": "deSouza2026radialpaths",
+    "lead": "I measured the light around each centre in this Webb image. Change the definition of radius and watch the two profiles separate.",
+    "modes": [
+      {
+        "key": "D",
+        "label": "Local depth",
+        "caption": "Compare points at the same relative depth between a centre and the edge. The two light profiles almost coincide.",
+        "axis": "Relative centre–boundary depth"
+      },
+      {
+        "key": "X",
+        "label": "Path length",
+        "caption": "Now scale each path by the farthest reach of its region. Across the middle of the plot, B is fainter than A.",
+        "axis": "Normalised radial progression"
+      }
+    ]
+  }
 }

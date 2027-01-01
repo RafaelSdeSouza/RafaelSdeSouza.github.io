@@ -5,7 +5,7 @@ from urllib.parse import urlsplit
 from public_site import ROOT, References, public_files
 
 RELEASE_TOKEN = "20270101-3"
-ASSETS = {path.relative_to(ROOT).as_posix() for path in (ROOT / "assets/fonts").glob("*.woff2")} | {"styles.css", "script.js", "line-profiles.js", "galaxies.css", "galaxies.js", "paths.js", "manga.js", "sconce.js", "sconce.css", "paths.css", "assets/css/records.css", "assets/css/home.css",
+ASSETS = {path.relative_to(ROOT).as_posix() for path in (ROOT / "assets/fonts").glob("*.woff2")} | {"styles.css", "script.js", "programme.css", "programme.js", "line-profiles.js", "galaxies.css", "galaxies.js", "paths.js", "manga.js", "sconce.js", "sconce.css", "paths.css", "assets/css/records.css", "assets/css/home.css",
           "assets/css/research-folio.css", "assets/css/about-folio.css",
           "assets/fonts/stixtwotext.ttf", "assets/fonts/stixtwotext-italic.ttf",
           "assets/fonts/ibmplexsans.ttf"}
