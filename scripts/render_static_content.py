@@ -252,6 +252,8 @@ def render_home(data, programme, publication_count):
     fig = study['figure']
     work = next(w for w in load('writing.json')['works'] if w.get('id')==data['featured_writing_id'])
     art = person['art']
+    tagline, separator, remainder = person['biography'].partition('. ')
+    biography = f'<strong>{esc(tagline + ".")}</strong> {esc(remainder)}' if separator else esc(person['biography'])
     highlights = ''.join(f'<a href="{esc(story["url"])}"><span class="kicker">{esc(story["label"])}</span><h2>{esc(story["title"])}</h2><p>{esc(story["body"])}</p></a>' for story in data["features"])
     programme_links = ''.join(f"""<a href="programme.html#{group['slug']}" class="discipline"><img src="assets/images/observatory/{group['diagram']}.svg" width="280" height="136" alt=""><h3>{esc(group['title'])}</h3><p>{esc(group['short'])}</p></a>""" for group in programme['groups'])
     plates, notes = [], []
@@ -267,7 +269,7 @@ def render_home(data, programme, publication_count):
         <div class="identity">
           <p class="overline">{esc(person['field'])}</p>
           <h1>{esc(person["name"])}</h1>
-          <p class="vita">{esc(person['biography'])}</p>
+          <p class="vita">{biography}</p>
           <p class="leadership"><a href="coin.html">Founder of COIN</a><span aria-hidden="true"> · </span><a href="leadership.html">Chair of the ISI Astrostatistics SIG</a></p>
           <nav class="start" aria-label="Explore">
             <a class="programme-cta" href="programme.html">Research Programme</a>
