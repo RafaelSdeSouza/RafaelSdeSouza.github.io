@@ -1,0 +1,41 @@
+.gl .splits{padding:clamp(2rem,4vw,4rem) 0;border-block:1px solid var(--rule);margin-top:1.1rem}
+.gl .splits h2{font-size:clamp(2rem,3vw,3.5rem);letter-spacing:-.038em;margin:.5rem 0 .9rem}
+.gl .splits h2+p{max-width:82ch;margin-bottom:1.2rem}
+.gl .splits .gl-minor{margin:.75rem 0 0;max-width:105ch;font-size:.96rem}
+.gl #vv-choices{gap:1.65rem;border-bottom:1px solid var(--rule)}
+.gl #vv-choices button{font-size:1.04rem}
+.gl .splits figcaption{padding-top:1rem}
+.gl .vv-plate{display:block;cursor:zoom-in}
+.gl .vv-plate span{display:block;overflow:hidden}
+.gl .vv-plate span+span{display:none}
+.gl #sed-body .gl-tools{grid-template-columns:1fr 1fr 1.4fr auto}
+.gl .sed-grid{display:grid;grid-template-columns:20fr 28fr 52fr;gap:2%;align-items:center;margin:1.65rem 0}
+.gl .sed-grid>div{min-width:0}
+.gl .sed-grid svg{height:auto;display:block;width:100%;font-family:var(--sans)}
+.gl #sed-tree svg,.gl #sed-map svg{height:clamp(345px,29vw,418px)}
+.gl #sed-tree [role=button]{cursor:pointer}
+.gl #sed-tree [role=button]:focus{outline:none}
+.gl #sed-tree [role=button]:is(:hover,:focus-visible) .joint{stroke:#142738;stroke-width:3}
+.gl #sed-summary{display:flex;gap:.5rem 2rem;flex-wrap:wrap;font-size:.985rem}
+.gl .splits details{margin-top:1rem;border-block:1px solid var(--rule);padding:.7rem 0}
+.gl .splits summary{cursor:pointer;color:var(--teal);font-weight:500;font-size:1rem}
+.gl #sed-table table{font:400 .94rem/1.5 var(--sans);font-variant-numeric:tabular-nums;width:min(100%,46rem);border-collapse:collapse}
+.gl #sed-table th,.gl #sed-table td{text-align:right;border-bottom:1px solid var(--rule);padding:.35rem}
+.gl #sed-table th:first-child{text-align:left}
+.gl #sed-table caption{text-align:left;padding:.7rem 0}
+@media(max-width:950px){
+ .gl .sed-grid{grid-template-columns:40fr 60fr;gap:1.25rem .55rem}
+ .gl #sed-plot{grid-column:1/-1}
+ .gl .vv-plate span:first-child{width:76%;margin:0 auto}
+ .gl .vv-plate span+span{display:block}
+ .gl .vv-plate span:first-child img{width:243%;max-width:none}
+ .gl .vv-plate span+span img{width:169%;max-width:none;margin-left:-69%}
+}
+@media(max-width:650px){
+ .gl #sed-body .gl-tools{grid-template-columns:1fr 1fr}
+ .gl #vv-choices{gap:0;justify-content:space-between}
+ .gl #vv-choices button{font-size:.95rem}
+ .gl #sed-table table{font-size:.82rem}
+ .gl #sed-tree svg,.gl #sed-map svg{height:325px}
+ .gl .vv-plate span:first-child{width:90%}
+}

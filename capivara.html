@@ -12,6 +12,8 @@
 <link rel="stylesheet" href="galaxies.css?v=20270101-7">
 <script defer src="script.js?v=20270101-7"></script>
 <script defer src="assets/vendor/d3.v5.9.2.min.js"></script>
+<link rel="stylesheet" href="splits.css?v=20270101-7">
+<script defer src="splits.js?v=20270101-7"></script>
 <script defer src="galaxies.js?v=20270101-7"></script>
 </head>
 <body data-page="capivara">
@@ -26,7 +28,7 @@
 <!-- generated:site-header:end -->
 <main id="main" class="frame gl">
 <header class="gl-heading"><div><p class="kicker">SDSS-IV · MaNGA DR17</p><h1>CAPIVARA</h1></div>
- <div><p>In MaNGA 8932-3701, compare the Hα peaks in regions 5 and 7. Switch to flux density per spaxel and their relative heights reverse.</p><nav aria-label="Related work"><a href="https://doi.org/10.1093/mnras/staf688">Read the paper</a><a href="#comparison">Compare with Voronoi binning</a><a class="lab-guide" href="https://rafaelsdesouza.com.br/capivara/articles/getting-started.html">Tutorial</a><a href="https://github.com/RafaelSdeSouza/capivara">Code</a></nav></div>
+ <div><p>In MaNGA 8932-3701, compare the Hα peaks in regions 5 and 7. Switch to flux density per spaxel and their relative heights reverse.</p><nav aria-label="Related work"><a href="https://doi.org/10.1093/mnras/staf688">Read the paper</a><a href="#comparison">Compare with Voronoi binning</a><a href="#splits">Explore VV 705</a><a class="lab-guide" href="https://rafaelsdesouza.com.br/capivara/articles/getting-started.html">Tutorial</a><a href="https://github.com/RafaelSdeSouza/capivara">Code</a></nav></div>
 </header>
 <section aria-label="Spectra by region" id="workspace">
 <p id="gl-status" role="status">Loading the regional measurements…</p>
@@ -56,6 +58,45 @@
 <nav class="gl-links" aria-label="Explore and save"><a id="download" download>Download CSV</a><button id="share">Copy view link</button>
 <a href="#methods">Data and methods</a></nav>
 </div></section>
+<section class="splits" id="splits" aria-labelledby="vv-heading">
+ <p class="kicker">VV 705 · MaNGA 7443-12703</p>
+ <h2 id="vv-heading">What changes at each split?</h2>
+ <p>At the first split, 44 of the 2,784 spaxels separate from the rest of the galaxy. Follow the dark node in the tree to compare the two branches on the sky and in the spectra. Grey spaxels belong to other branches.</p>
+ <div class="gl-choice" id="vv-choices" role="group" aria-label="VV 705 spectral split" hidden><button type="button" aria-pressed="true" aria-controls="vv-view-1">Split 1</button><button type="button" aria-pressed="false" aria-controls="vv-view-2">Split 2</button><button type="button" aria-pressed="false" aria-controls="vv-view-3">Split 3</button><button type="button" aria-pressed="false" aria-controls="vv-view-4">Split 4</button><button type="button" aria-pressed="false" aria-controls="vv-view-5">Split 5</button></div>
+ <div aria-live="polite"><figure id="vv-view-1">
+ <figcaption><b>2,784 spaxels</b> → <b style="color:#af441f">44 in orange</b> + <b style="color:#176b83">2,740 in blue</b></figcaption>
+ <a class="vv-plate" href="assets/galaxies/vv705-split-1.png" aria-label="Enlarge split 1">
+ <span><img loading="lazy" src="assets/galaxies/vv705-split-1.png" width="1848" height="677" alt="Split 1 of VV 705. The orange branch has 44 spaxels and the blue branch has 2,740. Dendrogram, map, median spectra and Hα detail."></span>
+ <span aria-hidden="true"><img loading="lazy" src="assets/galaxies/vv705-split-1.png" width="1848" height="677" alt=""></span></a>
+</figure>
+<figure id="vv-view-2" hidden>
+ <figcaption><b>2,740 spaxels</b> → <b style="color:#af441f">181 in orange</b> + <b style="color:#176b83">2,559 in blue</b></figcaption>
+ <a class="vv-plate" href="assets/galaxies/vv705-split-2.png" aria-label="Enlarge split 2">
+ <span><img loading="lazy" src="assets/galaxies/vv705-split-2.png" width="1848" height="677" alt="Split 2 of VV 705. The orange branch has 181 spaxels and the blue branch has 2,559. Dendrogram, map, median spectra and Hα detail."></span>
+ <span aria-hidden="true"><img loading="lazy" src="assets/galaxies/vv705-split-2.png" width="1848" height="677" alt=""></span></a>
+</figure>
+<figure id="vv-view-3" hidden>
+ <figcaption><b>2,559 spaxels</b> → <b style="color:#af441f">666 in orange</b> + <b style="color:#176b83">1,893 in blue</b></figcaption>
+ <a class="vv-plate" href="assets/galaxies/vv705-split-3.png" aria-label="Enlarge split 3">
+ <span><img loading="lazy" src="assets/galaxies/vv705-split-3.png" width="1848" height="677" alt="Split 3 of VV 705. The orange branch has 666 spaxels and the blue branch has 1,893. Dendrogram, map, median spectra and Hα detail."></span>
+ <span aria-hidden="true"><img loading="lazy" src="assets/galaxies/vv705-split-3.png" width="1848" height="677" alt=""></span></a>
+</figure>
+<figure id="vv-view-4" hidden>
+ <figcaption><b>181 spaxels</b> → <b style="color:#af441f">20 in orange</b> + <b style="color:#176b83">161 in blue</b></figcaption>
+ <a class="vv-plate" href="assets/galaxies/vv705-split-4.png" aria-label="Enlarge split 4">
+ <span><img loading="lazy" src="assets/galaxies/vv705-split-4.png" width="1848" height="677" alt="Split 4 of VV 705. The orange branch has 20 spaxels and the blue branch has 161. Dendrogram, map, median spectra and Hα detail."></span>
+ <span aria-hidden="true"><img loading="lazy" src="assets/galaxies/vv705-split-4.png" width="1848" height="677" alt=""></span></a>
+</figure>
+<figure id="vv-view-5" hidden>
+ <figcaption><b>666 spaxels</b> → <b style="color:#af441f">114 in orange</b> + <b style="color:#176b83">552 in blue</b></figcaption>
+ <a class="vv-plate" href="assets/galaxies/vv705-split-5.png" aria-label="Enlarge split 5">
+ <span><img loading="lazy" src="assets/galaxies/vv705-split-5.png" width="1848" height="677" alt="Split 5 of VV 705. The orange branch has 114 spaxels and the blue branch has 552. Dendrogram, map, median spectra and Hα detail."></span>
+ <span aria-hidden="true"><img loading="lazy" src="assets/galaxies/vv705-split-5.png" width="1848" height="677" alt=""></span></a>
+</figure>
+</div>
+ <p class="gl-minor">Each curve gives the median flux density per spaxel, in 10⁻¹⁷ erg s⁻¹ cm⁻² Å⁻¹. The enlargement shows Hα and [N II]. Both plots share an inverse hyperbolic sine scale within each split. The scale changes between splits.</p>
+ <p class="gl-minor">This is a new segmentation of the <a href="https://dr17.sdss.org/marvin/galaxy/7443-12703/">MaNGA DR17 cube</a> for the merger in <a href="https://arxiv.org/pdf/2410.21962#page=6">Figures 3 and 4</a>. We used median-centred spectra between 3,700 and 8,000 Å in the rest frame, with no stellar continuum subtraction. The six regions differ from the published partition.</p>
+</section>
 <section class="gl-roster" hidden><h2>The MaNGA sample</h2><div id="gallery"></div></section>
 <section id="comparison" class="gl-secondary gl-compare">
  <div><p class="kicker">MNRAS 2025 · Figure 2</p><h2>Two ways to divide a galaxy</h2>

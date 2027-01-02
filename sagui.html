@@ -12,6 +12,8 @@
 <link rel="stylesheet" href="galaxies.css?v=20270101-7">
 <script defer src="script.js?v=20270101-7"></script>
 <script defer src="assets/vendor/d3.v5.9.2.min.js"></script>
+<link rel="stylesheet" href="splits.css?v=20270101-7">
+<script defer src="splits.js?v=20270101-7"></script>
 <script defer src="galaxies.js?v=20270101-7"></script>
 </head>
 <body data-page="sagui">
@@ -26,7 +28,7 @@
 <!-- generated:site-header:end -->
 <main id="main" class="frame gl">
 <header class="gl-heading"><div><p class="kicker">JWST · JADES GOODS–South</p><h1>SAGUI</h1></div>
- <div><p>In SAGUI-8, region 8 spans 252 pixels and region 20 only six. Compare their flux densities through the NIRCam filters, first in total and then per pixel.</p><nav aria-label="Related work"><a href="https://doi.org/10.1093/mnras/stag1062">Read the paper</a><a href="#threshold">Change the S/N target</a><a class="lab-guide" href="https://rafaelsdesouza.com.br/sagui/articles/getting-started.html">Tutorial</a><a href="https://github.com/RafaelSdeSouza/sagui">Code</a></nav></div>
+ <div><p>In SAGUI-8, region 8 spans 252 pixels and region 20 only six. Compare their flux densities through the NIRCam filters, first in total and then per pixel.</p><nav aria-label="Related work"><a href="https://doi.org/10.1093/mnras/stag1062">Read the paper</a><a href="#threshold">Change the S/N target</a><a href="#splits">Explore SED splits</a><a class="lab-guide" href="https://rafaelsdesouza.com.br/sagui/articles/getting-started.html">Tutorial</a><a href="https://github.com/RafaelSdeSouza/sagui">Code</a></nav></div>
 </header>
 <section aria-label="Photometry by region" id="workspace">
 <p id="gl-status" role="status">Loading the regional measurements…</p>
@@ -55,6 +57,29 @@
 <nav class="gl-links" aria-label="Explore and save"><a id="download" download>Download CSV</a><button id="share">Copy view link</button>
 <a href="#methods">Data and methods</a></nav>
 </div></section>
+<section class="splits" id="splits" aria-labelledby="sed-heading">
+ <p class="kicker">JWST · NIRCam</p>
+ <h2 id="sed-heading">How do the regional SEDs separate?</h2>
+ <p>Two regions can have similar colours even when one is much brighter. Choose a branch point in the tree to see where its two groups lie in the field and compare their photometry. The numbers on the tree are the region IDs in the regional viewer for the same field.</p>
+ <p id="sed-loading" role="status">Loading the regional SEDs…</p>
+ <div id="sed-body" hidden>
+  <div class="gl-tools">
+   <label class="gl-field">Field<select id="sed-field"></select></label>
+   <label class="gl-field">Split<select id="sed-split"></select></label>
+   <label class="gl-field">Compare<select id="sed-mode"><option value="mean">Flux per pixel</option><option value="sum">Total flux density</option><option value="shape">SED shape</option></select></label>
+   <button type="button" id="sed-reset">Reset</button>
+  </div>
+  <div class="sed-grid">
+   <div id="sed-tree"></div>
+   <div id="sed-map"></div>
+   <div id="sed-plot"></div>
+  </div>
+  <div id="sed-summary" aria-live="polite"></div>
+  <details><summary>Measurements by filter</summary><div id="sed-table"></div></details>
+ </div>
+ <p class="gl-minor">This tree compares the 20 regions already defined in each field. We scale each regional SED to unit length and use Ward clustering with equal weight per region. The tree shows similarities in the measured colours. It is a separate analysis from the original SAGUI pixel segmentation.</p>
+ <p class="gl-minor">For each branch we sum the measured flux densities in each filter. The per-pixel view divides by the total pixel count. The shape view divides the summed SED by its Euclidean length. Lines connect the measurements to guide the eye. For individual uncertainties and the SAGUI-8 region 8 fit, see the <a href="#workspace">regional viewer</a>.</p>
+</section>
 <section class="gl-roster" hidden><h2>All eight JADES fields</h2><div id="gallery"></div></section>
 <section id="threshold" class="gl-secondary">
  <div><p class="kicker">SAGUI-10 · Signal to noise</p><h2>Trading detail for signal</h2>
